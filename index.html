@@ -569,6 +569,133 @@
   @media (prefers-reduced-motion: reduce){
     .speech.shout,.speech.furious,.pimple .halo,.stars.on,.stage.punch{animation:none}
   }
+  /* ---------- story opening + playable chase ---------- */
+  .menu-actions{grid-template-columns:repeat(2,1fr)}
+  #introOverlay{position:fixed;inset:0;z-index:80;display:none;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,#1d5a4c 0%,#0d2b26 62%,#071d19 100%);
+    color:#eafaf3;padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #introOverlay.on{display:flex}
+  .intro-shell{margin:auto;width:min(680px,100%);display:flex;flex-direction:column;align-items:center;gap:8px;max-height:100%}
+  .intro-top{width:min(100%,calc((100dvh - 196px)*.8));min-width:min(300px,100%);
+    display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .intro-title{font-family:"Secular One","Rubik",sans-serif;font-size:clamp(19px,5vw,26px);line-height:1.1}
+  .intro-title .pop{color:#ffb020}
+  .intro-dots{display:flex;gap:6px}
+  .intro-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28);display:block}
+  .intro-dots i.on{background:#ffb020;transform:scale(1.25)}
+  .intro-scene{position:relative;width:min(100%,calc((100dvh - 196px)*.8));min-width:min(300px,100%);
+    aspect-ratio:4/5;border:5px solid #17352e;border-radius:26px;overflow:hidden;background:#f6d7ae;
+    box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 0 0 4px rgba(255,255,255,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+  .intro-scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .intro-bubble{pointer-events:none;position:absolute;top:12px;inset-inline:14px;z-index:6;margin:0 auto;width:fit-content;max-width:92%;
+    background:#fff;color:#17352e;border:3px solid #17352e;border-radius:18px;padding:9px 16px 10px;text-align:center;
+    font-weight:900;font-size:clamp(15.5px,4.3vw,21px);line-height:1.22;box-shadow:0 5px 0 rgba(23,53,46,.45)}
+  .intro-bubble .who{display:block;font-size:12px;color:#c40f00;letter-spacing:.02em;margin-bottom:1px}
+  .intro-bubble.partner .who{color:#b97a00}
+  .intro-bubble.pop{animation:intro-pop .32s cubic-bezier(.2,1.7,.4,1)}
+  @keyframes intro-pop{from{transform:scale(.82) rotate(-2deg)}to{transform:scale(1) rotate(0)}}
+  .intro-caption{position:absolute;bottom:0;inset-inline:0;z-index:6;padding:22px 16px 12px;text-align:center;
+    background:linear-gradient(transparent,rgba(9,32,27,.82) 45%);color:#fff;font-weight:800;
+    font-size:clamp(14px,4vw,18px);line-height:1.35;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none}
+  .intro-flash{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:rgba(9,32,27,.45);
+    opacity:0;pointer-events:none;transition:opacity .25s}
+  .intro-flash.on{opacity:1}
+  .intro-flash span{font-family:"Secular One","Rubik",sans-serif;font-size:clamp(38px,11vw,64px);color:#ffb020;
+    text-shadow:0 4px 0 #17352e,0 10px 28px rgba(0,0,0,.55);transform:rotate(-3deg)}
+  /* chase HUD + controls */
+  .chase-hud{width:min(100%,calc((100dvh - 196px)*.8));min-width:min(300px,100%);display:none;
+    align-items:center;gap:8px;font-weight:900;font-size:13px}
+  #introOverlay.chasing .chase-hud{display:flex}
+  #introOverlay.chasing .intro-dots{display:none}
+  .chase-hud .stam{flex:1;height:16px;border-radius:999px;background:rgba(255,255,255,.18);
+    border:2px solid rgba(255,255,255,.45);overflow:hidden}
+  .chase-hud .stam i{display:block;height:100%;width:100%;border-radius:999px;
+    background:linear-gradient(90deg,#ff5a4e,#ffb020);transition:width .3s}
+  .chase-hud .time{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);
+    border-radius:999px;padding:3px 10px}
+  .chase-controls{width:min(100%,calc((100dvh - 196px)*.8));min-width:min(300px,100%);display:none;
+    align-items:center;justify-content:space-between;gap:12px}
+  #introOverlay.chasing .chase-controls{display:flex}
+  .joy-base{position:relative;flex:0 0 auto;width:104px;height:104px;border-radius:50%;
+    background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.4);touch-action:none}
+  .joy-base:before,.joy-base:after{content:"";position:absolute;background:rgba(255,255,255,.22);border-radius:999px}
+  .joy-base:before{left:50%;top:10px;bottom:10px;width:3px;margin-left:-1.5px}
+  .joy-base:after{top:50%;left:10px;right:10px;height:3px;margin-top:-1.5px}
+  .joy-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;
+    background:radial-gradient(circle at 36% 30%,#ffd9d4,#ff5a4e 62%,#c22e1c);border:3px solid #17352e;
+    box-shadow:0 4px 0 rgba(0,0,0,.45);pointer-events:none;z-index:2}
+  .chase-hint{flex:1;text-align:center;font-weight:800;font-size:13.5px;line-height:1.45;color:#cdeee2}
+  .jump-btn{flex:0 0 auto;width:104px;height:104px;border-radius:50%;border:3px solid #17352e;
+    background:radial-gradient(circle at 36% 28%,#ffe9a8,#ffb020 62%,#d98a00);color:#4a3200;
+    font-family:"Secular One","Rubik",sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.5);touch-action:none}
+  .jump-btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+  .story-foot{font-weight:800;color:#cdeee2;font-size:14px;text-align:center;min-height:20px}
+  #introOverlay.chasing .story-foot{display:none}
+  .chase-paused{position:absolute;inset:0;z-index:9;display:none;place-items:center;background:rgba(9,32,27,.62)}
+  .chase-paused.on{display:grid}
+  .chase-paused .box{background:var(--card);color:var(--ink);border:4px solid var(--card-line);border-radius:24px;
+    padding:22px 26px;text-align:center;box-shadow:var(--shadow);max-width:86%}
+  .chase-paused h2{margin:0 0 6px;font-size:32px}
+  .chase-paused p{margin:0 0 14px;font-weight:600;color:var(--muted)}
+  .chase-paused button{border:3px solid var(--card-line);border-radius:16px;padding:12px 26px;
+    font-family:"Secular One","Rubik",sans-serif;font-size:22px;background:var(--accent);color:#fff;
+    box-shadow:0 5px 0 rgba(23,53,46,.85)}
+  /* story scene actors */
+  #storyScene .actor{transition:transform .95s cubic-bezier(.3,.9,.3,1),opacity .45s}
+  #storyPartner{transform:translate(716px,664px);opacity:0}
+  #storyScene[data-beat="1"] #storyPartner{transform:translate(528px,664px);opacity:1}
+  #storyScene[data-beat="2"] #storyPartner{transform:translate(452px,668px);opacity:1}
+  #storyManStand{transform:translate(330px,664px) rotate(-5deg);opacity:0}
+  #storyScene[data-beat="2"] #storyManStand{opacity:1}
+  #storyManLounge{transition:opacity .3s}
+  #storyScene[data-beat="2"] #storyManLounge{opacity:0}
+  #storyDoorPanel{transform-origin:516px 560px;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+  #storyScene[data-beat="1"] #storyDoorPanel,#storyScene[data-beat="2"] #storyDoorPanel{transform:rotate(-24deg)}
+  .eyes-open{opacity:0;transition:opacity .3s}
+  #storyScene[data-beat="1"] .eyes-open,#storyScene[data-beat="2"] .eyes-open{opacity:1}
+  #storyScene[data-beat="1"] .eyes-closed,#storyScene[data-beat="2"] .eyes-closed{opacity:0}
+  .pimple-zoom{opacity:0;transform-origin:150px 330px;transform:scale(.6);transition:opacity .35s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+  #storyScene[data-beat="1"] .pimple-zoom{opacity:1;transform:scale(1)}
+  .sparkles{opacity:0}
+  #storyScene[data-beat="1"] .sparkles{opacity:1;animation:sparkle-pulse .5s ease-in-out infinite alternate}
+  @keyframes sparkle-pulse{from{transform:scale(.92)}to{transform:scale(1.1)}}
+  .sparkles{transform-origin:262px 492px}
+  .popcorn-fly{opacity:0}
+  #storyScene[data-beat="2"] .popcorn-fly{opacity:1;animation:popcorn-fly .8s ease-out forwards}
+  @keyframes popcorn-fly{from{transform:translateY(26px)}to{transform:translateY(-14px)}}
+  .reach-arms{transform-origin:0 -104px}
+  #storyScene[data-beat="2"] .reach-arms{animation:reach-wiggle .32s ease-in-out infinite alternate}
+  @keyframes reach-wiggle{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+  .foot-wiggle{transform-origin:486px 528px;animation:foot-wiggle 1.1s ease-in-out infinite alternate}
+  @keyframes foot-wiggle{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+  .zzz{animation:zzz-float 2.2s ease-in-out infinite}
+  @keyframes zzz-float{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-9px);opacity:1}}
+  .tv-glow{animation:tv-flicker 1.4s steps(2) infinite}
+  @keyframes tv-flicker{50%{opacity:.55}}
+  /* chase actors */
+  .chase-char .leg{transform-origin:0 -34px}
+  .chase-char.running .leg-a{animation:leg-swing .34s ease-in-out infinite alternate}
+  .chase-char.running .leg-b{animation:leg-swing .34s ease-in-out infinite alternate-reverse}
+  @keyframes leg-swing{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+  .chase-char .arm{transform-origin:0 -62px}
+  .chase-char.running .arm-a{animation:leg-swing .34s ease-in-out infinite alternate-reverse}
+  .chase-char.running .arm-b{animation:leg-swing .34s ease-in-out infinite alternate}
+  .chase-char.reaching .arm-a{transform:rotate(-72deg)}
+  .chase-char.reaching .arm-b{transform:rotate(-58deg)}
+  .sweat-drops{opacity:0;transition:opacity .5s}
+  .chase-char.tired .sweat-drops,.chase-char.scared .sweat-drops{opacity:1}
+  .speed-lines{opacity:0}
+  .chase-char.dashing .speed-lines{opacity:.85}
+  .man-hair{fill:var(--man-hair,#4a2c17)}
+  .man-skin{fill:var(--man-skin,#f0bd93)}
+  .man-shirt{fill:var(--man-shirt,#12808a);stroke:rgba(23,53,46,.55);stroke-width:3}
+  .man-beard{fill:var(--man-beard,#4a2c17);opacity:var(--man-beard-op,0)}
+  #introOverlay[data-hair="bald"] .man-hair{opacity:.25}
+  @media (prefers-reduced-motion: reduce){
+    #storyScene .actor,#storyDoorPanel,.pimple-zoom{transition:none}
+    .foot-wiggle,.zzz,.tv-glow,.reach-arms,.sparkles{animation:none}
+  }
+
 </style>
 </head>
 <body>
@@ -578,7 +705,7 @@
   <main id="menu">
     <div class="clinic-sign"><span class="dot"></span> קליניקת הפנים · טיפול מקצועי, אפס רחמים</div>
     <h1 class="tagline">מוכנים ל<span class="pop">פוצץ</span> חצ'קונים?</h1>
-    <p class="sub">טיפול פנים אמיתי: בדקו, שלפו שערה, צבטו לאט — אספו כוכבים, פתחו דמויות וכלים, ועלו בדרגה.</p>
+    <p class="sub">קודם תופסים אותו בבית, אחר כך מטפלים בפנים: בדקו, שלפו שערה, צבטו לאט — אספו כוכבים, פתחו דמויות וכלים, ועלו בדרגה.</p>
     <section class="career" id="careerCard" aria-label="התקדמות בקליניקה"></section>
 
     <h2 class="step-title"><span class="step-num">1</span> בחרו פרצוף</h2>
@@ -591,17 +718,19 @@
     <div class="levels" id="levelCards"></div>
     <div class="level-desc" id="levelDesc"></div>
 
-    <button class="start-btn" id="startBtn">יאללה, לפוצץ!</button>
+    <button class="start-btn" id="startBtn">יאללה, למרדף!</button>
     <div class="best" id="bestLine"></div>
     <div class="menu-actions">
       <button id="soundTestBtn" type="button">בדיקת צרחה</button>
       <button id="fullscreenBtn" type="button">מסך מלא</button>
       <button id="glToggleBtn" type="button">פרצוף תלת־ממד</button>
+      <button id="replayStoryBtn" type="button">הסיפור והמרדף מההתחלה</button>
     </div>
 
     <section class="how">
       <h2>איך משחקים?</h2>
       <ol>
+        <li><b>המרדף:</b> המשחק נפתח בספה — בת הזוג קולטת חצ'קון, הוא בורח, ואתם שולטים בה בתופסת אמיתית בבית ובגינה. גררו את הג'ויסטיק או את המסך כדי לרוץ, קפצו מעל ספה, שולחן וכיסאות, ותפסו אותו כדי להתחיל בטיפול. במחשב: חצים / WASD ורווח לקפיצה.</li>
         <li><b>מגע ובדיקה:</b> געו בחצ'קון כדי לשמוע את הסיפור שלו — כמה ימים הוא שם, מה גרם לו ומה כדאי לעשות. אפשר גם סתם ללחוץ ולהציק לו. הוא לא יאהב את זה.</li>
         <li><b>פינצטה:</b> לפעמים יש שערה תקועה בחצ'קון. תפסו אותה ומשכו לאט החוצה — אחרת הצביטה תכאב הרבה יותר.</li>
         <li><b>צביטה:</b> ברירת המחדל היא <b>שתי אצבעות בו־זמנית</b> משני צידי החצ'קון — סגירה מעלה את הלחץ ופתיחה מורידה אותו מיד, בדיוק לפי המרחק בין האצבעות. אפשר לעבור למצב <b>אצבע אחת</b> בבורר שמתחת לכלי הטיפול; במחשב העכבר ממשיך לעבוד בלחיצה והחזקה. הישארו ב<b>אזור הירוק</b> (ובמרכזו <span class="gold-t"><b>אזור הזהב</b></span>) והמוגלה תצא לאט לאט, כמו חוט. אל תמהרו.</li>
@@ -624,7 +753,7 @@
     <p class="credits">הצרחות והסקוויש הרטוב הם הקלטות אמיתיות: Oculus Audio Pack 1, © Oculus VR, LLC,
       ברישיון <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
       דרך מאגר <a href="https://github.com/facebookincubator/Meta-open-sound" target="_blank" rel="noopener">Meta-open-sound</a> ב־GitHub. הפרצוף התלת־ממדי: Vitruvian מבית CharMorph (Sean Buckley ו־Olaf Delgado-Friedrichs), ברישיון CC0, דרך <a href="https://github.com/ibrews/VitruvianGodot" target="_blank" rel="noopener">VitruvianGodot</a>.</p>
-    <p class="version">גרסה 3.1 · פרצוף תלת־ממד עם הבעות, מד עצבים, כוכבים ומטרות · הסאונד בתוך הקובץ · עובד בטלפון ובמחשב</p>
+    <p class="version">גרסה 3.2 · סיפור פתיחה, מרדף תופסת בבית, פרצוף תלת־ממד עם הבעות, מד עצבים, כוכבים ומטרות · הסאונד בתוך הקובץ · עובד בטלפון ובמחשב</p>
   </main>
 
   <!-- ======= GAME ======= -->
@@ -760,6 +889,382 @@
     <button class="btn ghost" id="pauseMenuBtn">חזרה לתפריט</button>
   </div>
 </div>
+<!-- ======= STORY OPENING + PLAYABLE CHASE ======= -->
+<div id="introOverlay" role="dialog" aria-modal="true" aria-label="סיפור הפתיחה והמרדף בבית">
+  <div class="intro-shell">
+    <div class="intro-top">
+      <div class="intro-title" id="introTitle">ערב שקט <span class="pop">בבית…</span></div>
+      <div class="intro-dots" id="introDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="chase-hud" aria-live="off">
+      <span>כוח הבריחה שלו</span>
+      <span class="stam"><i id="chaseStamFill"></i></span>
+      <span class="time" id="chaseTime">0:00</span>
+    </div>
+
+    <div class="intro-scene" id="storyScene" data-beat="0">
+      <svg viewBox="0 0 640 800" aria-hidden="true">
+        <rect width="640" height="572" fill="#f6d7ae"/>
+        <rect y="572" width="640" height="228" fill="#b97748"/>
+        <g stroke="#9a5c33" stroke-width="4" opacity=".55">
+          <path d="M0,622 H640 M0,676 H640 M0,732 H640"/>
+          <path d="M120,572 V622 M330,572 V622 M520,572 V622 M210,622 V676 M430,622 V676 M110,676 V732 M350,676 V732 M560,676 V732"/>
+        </g>
+        <rect y="548" width="640" height="26" fill="#e8bd85"/>
+        <!-- TV -->
+        <polygon class="tv-glow" points="218,92 218,190 430,300 430,420" fill="#bfe8dd" opacity=".35"/>
+        <rect x="24" y="72" width="198" height="126" rx="14" fill="#17352e"/>
+        <rect x="36" y="84" width="174" height="102" rx="8" fill="#2e9e5b"/>
+        <g stroke="#eafaf3" stroke-width="4" fill="none" opacity=".9">
+          <path d="M123,84 V186"/><circle cx="123" cy="135" r="24"/>
+          <rect x="36" y="108" width="34" height="54"/><rect x="176" y="108" width="34" height="54"/>
+        </g>
+        <circle cx="150" cy="150" r="9" fill="#fff" stroke="#17352e" stroke-width="3"/>
+        <path d="M92,214 h62 l10,18 h-82 Z" fill="#7a4a21"/>
+        <!-- window -->
+        <rect x="266" y="58" width="146" height="168" rx="12" fill="#173a5e" stroke="#7a4a21" stroke-width="10"/>
+        <path d="M339,58 V226 M266,142 H412" stroke="#7a4a21" stroke-width="7"/>
+        <circle cx="376" cy="96" r="19" fill="#ffe9a8"/>
+        <g fill="#fff"><circle cx="300" cy="92" r="3.4"/><circle cx="322" cy="176" r="3"/><circle cx="386" cy="182" r="3.4"/><circle cx="292" cy="196" r="2.6"/></g>
+        <path d="M252,48 q30,90 4,190 l34,0 q-14,-96 -6,-190 Z" fill="#ff5a4e"/>
+        <path d="M426,48 q-30,90 -4,190 l-34,0 q14,-96 6,-190 Z" fill="#ff5a4e"/>
+        <!-- clock + picture -->
+        <circle cx="472" cy="104" r="34" fill="#fffdf4" stroke="#17352e" stroke-width="6"/>
+        <path d="M472,104 L472,82 M472,104 L490,114" stroke="#17352e" stroke-width="6" stroke-linecap="round"/>
+        <rect x="438" y="168" width="62" height="78" rx="6" fill="#dff5ee" stroke="#7a4a21" stroke-width="7"/>
+        <circle cx="469" cy="198" r="13" fill="#ffb020"/>
+        <path d="M444,240 L466,214 L482,232 L494,220 L494,240 Z" fill="#22b573"/>
+        <!-- kitchen fridge -->
+        <rect x="22" y="300" width="98" height="252" rx="14" fill="#dff5ee" stroke="#8fb8aa" stroke-width="5"/>
+        <path d="M22,382 H120" stroke="#8fb8aa" stroke-width="5"/>
+        <path d="M106,330 v34 M106,404 v44" stroke="#5f8a7c" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="52" cy="338" r="8" fill="#ff5a4e"/><circle cx="78" cy="356" r="7" fill="#ffb020"/>
+        <rect x="42" y="420" width="42" height="54" rx="4" fill="#fff" stroke="#c9d8d2" stroke-width="3" transform="rotate(-5 63 447)"/>
+        <path d="M50,438 h26 M50,452 h20" stroke="#9db8ae" stroke-width="4" stroke-linecap="round"/>
+        <!-- door -->
+        <rect x="508" y="182" width="112" height="380" rx="8" fill="#5b3a1e"/>
+        <rect x="518" y="192" width="92" height="360" fill="#2b1c10"/>
+        <g id="storyDoorPanel">
+          <rect x="516" y="190" width="96" height="364" rx="7" fill="#a9713d" stroke="#7a4a21" stroke-width="5"/>
+          <rect x="534" y="220" width="60" height="118" rx="8" fill="none" stroke="#7a4a21" stroke-width="6"/>
+          <rect x="534" y="372" width="60" height="118" rx="8" fill="none" stroke="#7a4a21" stroke-width="6"/>
+          <circle cx="596" cy="378" r="9" fill="#ffb020" stroke="#7a4a21" stroke-width="3"/>
+        </g>
+        <!-- rug + couch -->
+        <ellipse cx="320" cy="706" rx="252" ry="66" fill="#12808a" opacity=".85"/>
+        <ellipse cx="320" cy="706" rx="208" ry="50" fill="none" stroke="#ffb020" stroke-width="7" stroke-dasharray="18 14"/>
+        <rect x="138" y="450" width="364" height="142" rx="42" fill="#0b5a62"/>
+        <rect x="158" y="468" width="156" height="104" rx="30" fill="#12808a"/>
+        <rect x="326" y="468" width="156" height="104" rx="30" fill="#12808a"/>
+        <rect x="150" y="548" width="340" height="84" rx="30" fill="#15919c"/>
+        <path d="M320,552 V628" stroke="#0b5a62" stroke-width="7"/>
+        <rect x="112" y="500" width="66" height="142" rx="30" fill="#0b5a62"/>
+        <rect x="462" y="500" width="66" height="142" rx="30" fill="#0b5a62"/>
+        <rect x="152" y="502" width="54" height="54" rx="15" fill="#ffb020" transform="rotate(-9 179 529)"/>
+        <rect x="404" y="490" width="58" height="58" rx="16" fill="#ff5a4e" transform="rotate(8 433 519)"/>
+        <path d="M168,642 v24 M472,642 v24" stroke="#5b3a1e" stroke-width="13" stroke-linecap="round"/>
+
+        <!-- man lounging -->
+        <g id="storyManLounge">
+          <path d="M352,540 L478,516" stroke="#2b3a67" stroke-width="34" stroke-linecap="round"/>
+          <path d="M346,562 L466,548" stroke="#22304f" stroke-width="32" stroke-linecap="round"/>
+          <g class="foot-wiggle">
+            <ellipse cx="496" cy="510" rx="21" ry="13" fill="#fff" stroke="#c9d8d2" stroke-width="3" transform="rotate(-18 496 510)"/>
+            <path d="M482,500 l10,16" stroke="#ff5a4e" stroke-width="6"/>
+          </g>
+          <ellipse cx="484" cy="546" rx="20" ry="12" fill="#fff" stroke="#c9d8d2" stroke-width="3" transform="rotate(-8 484 546)"/>
+          <path d="M262,520 Q318,486 368,522 Q386,556 350,574 Q292,578 262,552 Z" class="man-shirt"/>
+          <ellipse cx="322" cy="548" rx="42" ry="27" class="man-shirt"/>
+          <path d="M252,500 Q214,462 196,486 Q206,522 244,526" fill="none" stroke="var(--man-skin,#f0bd93)" stroke-width="21" stroke-linecap="round"/>
+          <path d="M330,548 Q372,572 402,556" fill="none" stroke="var(--man-skin,#f0bd93)" stroke-width="20" stroke-linecap="round"/>
+          <rect x="398" y="540" width="34" height="15" rx="6" fill="#17352e" transform="rotate(-16 415 547)"/>
+          <circle cx="238" cy="492" r="38" class="man-skin"/>
+          <circle cx="202" cy="496" r="10" class="man-skin"/>
+          <path d="M202,486 Q204,448 240,446 Q276,448 276,484 Q258,462 238,464 Q216,462 202,486 Z" class="man-hair"/>
+          <path d="M210,516 Q238,542 268,514 Q262,540 238,542 Q214,540 210,516 Z" class="man-beard"/>
+          <g class="eyes-closed" stroke="#17352e" stroke-width="5" fill="none" stroke-linecap="round">
+            <path d="M216,492 q9,8 18,0"/><path d="M248,492 q9,8 18,0"/>
+          </g>
+          <g class="eyes-open">
+            <circle cx="225" cy="492" r="8" fill="#fff"/><circle cx="257" cy="492" r="8" fill="#fff"/>
+            <circle cx="229" cy="492" r="4" fill="#17352e"/><circle cx="261" cy="492" r="4" fill="#17352e"/>
+            <path d="M214,476 l20,-6 M248,470 l20,6" stroke="#17352e" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M240,494 q7,10 -2,15" fill="none" stroke="#c98d5f" stroke-width="4" stroke-linecap="round"/>
+          <path d="M226,520 Q242,532 258,518" fill="none" stroke="#8a4a3a" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="266" cy="510" r="11" fill="#f2543f"/>
+          <circle cx="266" cy="507" r="5.5" fill="#ffec9e"/>
+          <g class="sparkles" stroke="#ffb020" stroke-width="6" stroke-linecap="round">
+            <path d="M266,478 v-16 M292,492 l14,-10 M292,528 l15,8 M240,478 l-12,-14"/>
+          </g>
+          <g class="zzz" font-family="Secular One,Rubik,sans-serif" fill="#12808a">
+            <text x="176" y="438" font-size="30">Z</text>
+            <text x="150" y="408" font-size="40">Z</text>
+          </g>
+          <!-- snack bowl on couch -->
+          <path d="M150,586 h76 q-8,34 -38,34 q-30,0 -38,-34 Z" fill="#ff5a4e" stroke="#c22e1c" stroke-width="4"/>
+          <g fill="#fff3c4" stroke="#e8bd6a" stroke-width="3">
+            <circle cx="166" cy="582" r="13"/><circle cx="190" cy="574" r="15"/><circle cx="212" cy="582" r="13"/>
+          </g>
+        </g>
+
+        <!-- pimple zoom inset -->
+        <g class="pimple-zoom">
+          <circle cx="150" cy="330" r="86" fill="var(--man-skin,#f0bd93)" stroke="#17352e" stroke-width="7"/>
+          <circle cx="150" cy="330" r="46" fill="#f96a50"/>
+          <circle cx="150" cy="322" r="24" fill="#ffec9e"/>
+          <circle cx="140" cy="312" r="8" fill="#fff" opacity=".85"/>
+          <g stroke="#ffb020" stroke-width="8" stroke-linecap="round">
+            <path d="M150,222 v-24 M228,262 l20,-16 M72,262 l-20,-16"/>
+          </g>
+        </g>
+
+        <!-- man standing, caught in the act -->
+        <g id="storyManStand" class="actor">
+          <path d="M-9,-80 L-24,-10" stroke="#2b3a67" stroke-width="25" stroke-linecap="round"/>
+          <path d="M11,-80 L28,-12" stroke="#22304f" stroke-width="25" stroke-linecap="round"/>
+          <ellipse cx="-30" cy="-4" rx="19" ry="9" fill="#fff" stroke="#c9d8d2" stroke-width="3"/>
+          <ellipse cx="36" cy="-4" rx="19" ry="9" fill="#fff" stroke="#c9d8d2" stroke-width="3"/>
+          <path d="M-34,-128 Q0,-146 34,-128 L28,-70 Q0,-58 -28,-70 Z" class="man-shirt"/>
+          <path d="M-30,-118 Q-66,-96 -60,-62" fill="none" stroke="var(--man-skin,#f0bd93)" stroke-width="20" stroke-linecap="round"/>
+          <path d="M30,-118 Q64,-132 74,-104" fill="none" stroke="var(--man-skin,#f0bd93)" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="0" cy="-164" r="37" class="man-skin"/>
+          <circle cx="-36" cy="-160" r="10" class="man-skin"/><circle cx="36" cy="-160" r="10" class="man-skin"/>
+          <path d="M-37,-172 Q-34,-208 0,-210 Q34,-208 37,-172 Q20,-192 0,-192 Q-22,-192 -37,-172 Z" class="man-hair"/>
+          <path d="M-27,-140 Q0,-114 27,-140 Q22,-112 0,-112 Q-22,-112 -27,-140 Z" class="man-beard"/>
+          <circle cx="-14" cy="-164" r="9" fill="#fff"/><circle cx="15" cy="-164" r="9" fill="#fff"/>
+          <circle cx="-9" cy="-164" r="4.4" fill="#17352e"/><circle cx="20" cy="-164" r="4.4" fill="#17352e"/>
+          <path d="M-26,-184 l22,8 M26,-184 l-22,8" stroke="#17352e" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="2" cy="-132" rx="10" ry="13" fill="#7a2e22"/>
+          <circle cx="27" cy="-146" r="11" fill="#f2543f"/><circle cx="27" cy="-149" r="5.5" fill="#ffec9e"/>
+          <path d="M-48,-196 q-8,16 0,24 q8,-8 0,-24" fill="#57b8e8"/>
+        </g>
+
+        <!-- partner -->
+        <g id="storyPartner" class="actor">
+          <path d="M-30,-206 Q-52,-110 -38,-52 L36,-52 Q50,-120 30,-206 Q0,-226 -30,-206 Z" fill="#3a2114"/>
+          <path d="M-10,-78 L-20,-10" stroke="#17352e" stroke-width="23" stroke-linecap="round"/>
+          <path d="M12,-78 L24,-10" stroke="#0d2b26" stroke-width="23" stroke-linecap="round"/>
+          <ellipse cx="-26" cy="-4" rx="18" ry="9" fill="#ffb020" stroke="#b97a00" stroke-width="3"/>
+          <ellipse cx="32" cy="-4" rx="18" ry="9" fill="#ffb020" stroke="#b97a00" stroke-width="3"/>
+          <path d="M-32,-130 Q0,-148 32,-130 L40,-66 Q0,-50 -40,-66 Z" fill="#ff5a4e"/>
+          <path d="M-40,-66 Q0,-50 40,-66 L34,-52 Q0,-38 -34,-52 Z" fill="#c22e1c"/>
+          <g class="reach-arms">
+            <path d="M-28,-118 Q-72,-112 -92,-88" fill="none" stroke="#f4c69c" stroke-width="19" stroke-linecap="round"/>
+            <path d="M-28,-102 Q-66,-88 -80,-62" fill="none" stroke="#eebd93" stroke-width="18" stroke-linecap="round"/>
+            <g stroke="#f4c69c" stroke-width="7" stroke-linecap="round">
+              <path d="M-92,-88 l-16,-8 M-94,-80 l-17,0 M-90,-72 l-14,9"/>
+              <path d="M-80,-62 l-15,-5 M-82,-54 l-15,3"/>
+            </g>
+          </g>
+          <circle cx="0" cy="-166" r="36" fill="#f4c69c"/>
+          <path d="M-37,-174 Q-36,-214 2,-214 Q38,-212 37,-170 Q24,-196 -2,-194 Q-28,-192 -37,-174 Z" fill="#3a2114"/>
+          <circle cx="-14" cy="-166" r="8.6" fill="#fff"/><circle cx="14" cy="-166" r="8.6" fill="#fff"/>
+          <circle cx="-18" cy="-166" r="4.2" fill="#17352e"/><circle cx="10" cy="-166" r="4.2" fill="#17352e"/>
+          <path d="M-27,-186 l22,7 M27,-186 l-22,7" stroke="#17352e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-24,-176 l-8,-5 M24,-176 l8,-5" stroke="#17352e" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-15,-136 Q2,-124 19,-138" fill="none" stroke="#a52a1c" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="-24" cy="-148" r="8" fill="#ff9d8a" opacity=".65"/>
+          <circle cx="25" cy="-148" r="8" fill="#ff9d8a" opacity=".65"/>
+        </g>
+
+        <!-- coffee table foreground -->
+        <ellipse cx="320" cy="742" rx="150" ry="34" fill="#7a4a21"/>
+        <ellipse cx="320" cy="730" rx="150" ry="34" fill="#a9713d"/>
+        <rect x="262" y="716" width="52" height="17" rx="7" fill="#17352e" transform="rotate(-8 288 724)"/>
+        <path d="M392,688 h34 l-5,42 h-24 Z" fill="#57b8e8" opacity=".9"/>
+        <path d="M414,688 l14,-30" stroke="#ff5a4e" stroke-width="7" stroke-linecap="round"/>
+        <g class="popcorn-fly" fill="#fff3c4" stroke="#e8bd6a" stroke-width="3">
+          <circle cx="286" cy="640" r="13"/><circle cx="330" cy="612" r="15"/><circle cx="374" cy="642" r="12"/>
+          <circle cx="306" cy="586" r="11"/><circle cx="356" cy="580" r="12"/>
+        </g>
+      </svg>
+      <div class="intro-bubble" id="storyBubble"><span class="who" id="storyWho"></span><span id="storyText"></span></div>
+      <div class="intro-caption" id="storyCaption"></div>
+      <div class="intro-flash" id="introFlash"><span id="introFlashText">המרדף מתחיל!</span></div>
+    </div>
+
+    <div class="intro-scene" id="chaseScene" style="display:none">
+      <svg viewBox="0 0 640 800" aria-hidden="true">
+        <!-- garden -->
+        <rect width="640" height="190" fill="#57b368"/>
+        <g fill="#3f9150" opacity=".7">
+          <ellipse cx="90" cy="140" rx="90" ry="30"/><ellipse cx="330" cy="66" rx="120" ry="34"/>
+          <ellipse cx="570" cy="150" rx="90" ry="28"/>
+        </g>
+        <g fill="#8a5a33">
+          <path d="M0,44 L22,22 L44,44 V58 H0 Z M52,44 L74,22 L96,44 V58 H52 Z M104,44 L126,22 L148,44 V58 H104 Z M156,44 L178,22 L200,44 V58 H156 Z M208,44 L230,22 L252,44 V58 H208 Z M260,44 L282,22 L304,44 V58 H260 Z M312,44 L334,22 L356,44 V58 H312 Z M364,44 L386,22 L408,44 V58 H364 Z M416,44 L438,22 L460,44 V58 H416 Z M468,44 L490,22 L512,44 V58 H468 Z M520,44 L542,22 L564,44 V58 H520 Z M572,44 L594,22 L616,44 V58 H572 Z"/>
+        </g>
+        <rect y="52" width="640" height="9" fill="#6e4525"/>
+        <g stroke="#2e7d46" stroke-width="5" stroke-linecap="round">
+          <path d="M60,168 l-6,-16 M76,170 l2,-18 M250,150 l-6,-16 M268,152 l3,-18 M420,120 l-6,-16 M600,176 l-5,-15"/>
+        </g>
+        <g><circle cx="180" cy="128" r="7" fill="#ffb020"/><circle cx="206" cy="142" r="6" fill="#ff5a4e"/>
+        <circle cx="392" cy="96" r="7" fill="#fff"/><circle cx="620" cy="110" r="6" fill="#ffb020"/></g>
+        <!-- tree + bush -->
+        <rect x="98" y="78" width="24" height="52" rx="9" fill="#7a4a21"/>
+        <circle cx="110" cy="72" r="52" fill="#2e7d46"/>
+        <circle cx="76" cy="92" r="34" fill="#359754"/><circle cx="146" cy="92" r="34" fill="#359754"/>
+        <circle cx="94" cy="58" r="7" fill="#ff5a4e"/><circle cx="132" cy="80" r="7" fill="#ff5a4e"/><circle cx="112" cy="98" r="6" fill="#ffb020"/>
+        <ellipse cx="522" cy="96" rx="66" ry="38" fill="#2e7d46"/>
+        <ellipse cx="492" cy="82" rx="38" ry="27" fill="#359754"/><ellipse cx="552" cy="82" rx="38" ry="27" fill="#359754"/>
+        <circle cx="506" cy="92" r="6" fill="#ff8fb2"/><circle cx="540" cy="104" r="6" fill="#ffb020"/>
+        <!-- path to door -->
+        <g fill="#e8d9b8"><ellipse cx="484" cy="206" rx="34" ry="13"/><ellipse cx="484" cy="172" rx="32" ry="12"/>
+        <ellipse cx="484" cy="138" rx="30" ry="11"/><ellipse cx="470" cy="106" rx="27" ry="10"/></g>
+        <!-- house wall with door gap -->
+        <rect y="164" width="452" height="28" fill="#e8bd85"/>
+        <rect x="516" y="164" width="124" height="28" fill="#e8bd85"/>
+        <rect y="164" width="452" height="8" fill="#c98d4b"/>
+        <rect x="516" y="164" width="124" height="8" fill="#c98d4b"/>
+        <rect x="448" y="158" width="10" height="42" fill="#7a4a21"/>
+        <rect x="512" y="158" width="10" height="42" fill="#7a4a21"/>
+        <path d="M516,192 L574,228 L560,244 L512,208 Z" fill="#a9713d" stroke="#7a4a21" stroke-width="4"/>
+        <!-- interior floor -->
+        <rect y="192" width="640" height="608" fill="#c98d5a"/>
+        <g stroke="#a9713d" stroke-width="4" opacity=".55">
+          <path d="M0,292 H640 M0,392 H640 M0,492 H640 M0,592 H640 M0,692 H640"/>
+          <path d="M160,192 V292 M420,192 V292 M90,292 V392 M330,292 V392 M560,292 V392 M210,492 V592 M470,592 V692"/>
+        </g>
+        <!-- kitchen -->
+        <rect x="8" y="192" width="216" height="66" fill="#dff5ee"/>
+        <rect x="14" y="200" width="204" height="54" rx="10" fill="#8fb8aa"/>
+        <rect x="26" y="210" width="72" height="34" rx="8" fill="#5f8a7c"/>
+        <circle cx="140" cy="218" r="13" fill="#17352e"/><circle cx="178" cy="218" r="13" fill="#17352e"/>
+        <circle cx="140" cy="240" r="10" fill="#17352e"/><circle cx="178" cy="240" r="10" fill="#17352e"/>
+        <rect x="14" y="262" width="84" height="92" rx="12" fill="#dff5ee" stroke="#8fb8aa" stroke-width="5"/>
+        <path d="M14,296 H98" stroke="#8fb8aa" stroke-width="5"/>
+        <circle cx="38" cy="280" r="7" fill="#ff5a4e"/><circle cx="62" cy="284" r="6" fill="#ffb020"/>
+        <ellipse cx="150" cy="362" rx="52" ry="24" fill="#57b8e8" opacity=".45"/>
+        <path d="M118,356 q32,-14 64,0" stroke="#dff3ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- mirror corner -->
+        <rect x="524" y="192" width="116" height="112" fill="#bfe8dd"/>
+        <rect x="548" y="200" width="76" height="86" rx="34" fill="#dff5ee" stroke="#7a4a21" stroke-width="7"/>
+        <path d="M566,268 L604,216" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".75"/>
+        <g fill="#ffb020"><circle cx="548" cy="214" r="6"/><circle cx="548" cy="244" r="6"/><circle cx="548" cy="274" r="6"/>
+        <circle cx="624" cy="214" r="6"/><circle cx="624" cy="244" r="6"/><circle cx="624" cy="274" r="6"/></g>
+        <ellipse cx="570" cy="326" rx="30" ry="17" fill="#ff5a4e"/>
+        <path d="M552,338 v18 M588,338 v18" stroke="#7a4a21" stroke-width="8" stroke-linecap="round"/>
+        <!-- boxes -->
+        <rect x="14" y="600" width="72" height="72" rx="8" fill="#d9a45f" stroke="#a9713d" stroke-width="5"/>
+        <path d="M14,636 H86 M50,600 V672" stroke="#a9713d" stroke-width="5"/>
+        <!-- dining -->
+        <g fill="#12808a" stroke="#0b5a62" stroke-width="4">
+          <rect x="52" y="452" width="36" height="36" rx="10"/><rect x="236" y="452" width="36" height="36" rx="10"/>
+          <rect x="130" y="400" width="36" height="36" rx="10"/><rect x="130" y="542" width="36" height="36" rx="10"/>
+        </g>
+        <rect x="78" y="438" width="158" height="96" rx="24" fill="#a9713d" stroke="#7a4a21" stroke-width="6"/>
+        <ellipse cx="157" cy="486" rx="52" ry="30" fill="#c98d5a"/>
+        <circle cx="128" cy="478" r="17" fill="#fff"/><circle cx="188" cy="496" r="17" fill="#fff"/>
+        <circle cx="128" cy="478" r="9" fill="#ffb020"/><circle cx="188" cy="496" r="9" fill="#ff5a4e"/>
+        <!-- rug + couch + coffee table -->
+        <ellipse cx="386" cy="560" rx="212" ry="118" fill="#12808a" opacity=".8"/>
+        <ellipse cx="386" cy="560" rx="178" ry="94" fill="none" stroke="#ffb020" stroke-width="6" stroke-dasharray="16 13"/>
+        <rect x="252" y="436" width="268" height="108" rx="34" fill="#0b5a62"/>
+        <rect x="272" y="452" width="104" height="66" rx="22" fill="#12808a"/>
+        <rect x="388" y="452" width="104" height="66" rx="22" fill="#12808a"/>
+        <rect x="252" y="500" width="268" height="44" rx="20" fill="#15919c"/>
+        <rect x="238" y="462" width="42" height="82" rx="19" fill="#0b5a62"/>
+        <rect x="492" y="462" width="42" height="82" rx="19" fill="#0b5a62"/>
+        <rect x="292" y="466" width="46" height="46" rx="13" fill="#ffb020" transform="rotate(-9 315 489)"/>
+        <rect x="436" y="466" width="46" height="46" rx="13" fill="#ff5a4e" transform="rotate(8 459 489)"/>
+        <rect x="306" y="568" width="160" height="58" rx="24" fill="#7a4a21"/>
+        <rect x="316" y="576" width="140" height="42" rx="19" fill="#a9713d"/>
+        <path d="M352,584 h52 q-6,24 -26,24 q-20,0 -26,-24 Z" fill="#ff5a4e"/>
+        <g fill="#fff3c4"><circle cx="364" cy="582" r="9"/><circle cx="380" cy="576" r="10"/><circle cx="396" cy="582" r="9"/></g>
+        <!-- armchair, shelf, plant, toys, TV -->
+        <rect x="532" y="436" width="92" height="96" rx="28" fill="#8a2440"/>
+        <rect x="550" y="452" width="56" height="52" rx="18" fill="#a92f4f"/>
+        <rect x="532" y="492" width="92" height="40" rx="17" fill="#b83a5c"/>
+        <rect x="592" y="560" width="48" height="132" fill="#7a4a21"/>
+        <g><rect x="600" y="572" width="12" height="44" fill="#ff5a4e"/><rect x="614" y="572" width="12" height="44" fill="#ffb020"/>
+        <rect x="600" y="630" width="12" height="44" fill="#12808a"/><rect x="614" y="630" width="12" height="44" fill="#22b573"/></g>
+        <ellipse cx="185" cy="665" rx="60" ry="38" fill="#ffb020" opacity=".35"/>
+        <circle cx="158" cy="656" r="15" fill="#ff5a4e"/><path d="M146,646 q12,10 24,0" stroke="#fff" stroke-width="5" fill="none"/>
+        <rect x="196" y="648" width="30" height="30" rx="6" fill="#2b5fc7" transform="rotate(14 211 663)"/>
+        <circle cx="216" cy="686" r="11" fill="#22b573"/>
+        <rect x="206" y="736" width="228" height="52" rx="12" fill="#5b3a1e"/>
+        <rect x="222" y="742" width="196" height="38" rx="8" fill="#173a5e"/>
+        <path d="M238,772 L320,748 L402,772" stroke="#57b8e8" stroke-width="6" fill="none" opacity=".8"/>
+        <path d="M556,748 h48 l-7,42 h-34 Z" fill="#c2543a"/>
+        <g stroke="#2e7d46" stroke-width="11" stroke-linecap="round" fill="none">
+          <path d="M580,748 Q552,706 528,700 M580,748 Q580,700 566,682 M580,748 Q606,706 632,700"/>
+        </g>
+        <g id="dustLayer"></g>
+
+        <!-- fleeing man -->
+        <g id="chaseMan" class="chase-char">
+          <ellipse class="shadow" cx="0" cy="4" rx="31" ry="10" fill="rgba(23,53,46,.35)"/>
+          <g class="speed-lines" stroke="#fff" stroke-width="6" stroke-linecap="round">
+            <path d="M40,-86 h34 M46,-62 h40 M40,-38 h30"/>
+          </g>
+          <g id="chaseManBody">
+            <g class="leg leg-a"><path d="M-9,-36 L-15,-4" stroke="#2b3a67" stroke-width="19" stroke-linecap="round"/>
+              <ellipse cx="-19" cy="-2" rx="14" ry="7" fill="#fff" stroke="#c9d8d2" stroke-width="3"/></g>
+            <g class="leg leg-b"><path d="M10,-36 L17,-4" stroke="#22304f" stroke-width="19" stroke-linecap="round"/>
+              <ellipse cx="22" cy="-2" rx="14" ry="7" fill="#fff" stroke="#c9d8d2" stroke-width="3"/></g>
+            <g class="arm arm-a"><path d="M-24,-64 Q-44,-44 -40,-22" fill="none" stroke="var(--man-skin,#f0bd93)" stroke-width="16" stroke-linecap="round"/></g>
+            <g class="arm arm-b"><path d="M24,-64 Q44,-82 52,-62" fill="none" stroke="var(--man-skin,#f0bd93)" stroke-width="16" stroke-linecap="round"/></g>
+            <path d="M-27,-76 Q0,-90 27,-76 L23,-32 Q0,-23 -23,-32 Z" class="man-shirt"/>
+            <circle cx="0" cy="-102" r="29" class="man-skin"/>
+            <circle cx="-28" cy="-99" r="8" class="man-skin"/><circle cx="28" cy="-99" r="8" class="man-skin"/>
+            <path d="M-29,-108 Q-27,-136 0,-138 Q27,-136 29,-108 Q15,-124 0,-124 Q-17,-124 -29,-108 Z" class="man-hair"/>
+            <path d="M-21,-84 Q0,-64 21,-84 Q17,-62 0,-62 Q-17,-62 -21,-84 Z" class="man-beard"/>
+            <circle cx="-11" cy="-103" r="7.4" fill="#fff"/><circle cx="12" cy="-103" r="7.4" fill="#fff"/>
+            <circle cx="-7" cy="-103" r="3.6" fill="#17352e"/><circle cx="16" cy="-103" r="3.6" fill="#17352e"/>
+            <path d="M-20,-118 l17,6 M20,-118 l-17,6" stroke="#17352e" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="1" cy="-80" rx="8" ry="10" fill="#7a2e22"/>
+            <circle cx="21" cy="-90" r="9" fill="#f2543f"/><circle cx="21" cy="-92" r="4.6" fill="#ffec9e"/>
+            <g class="sweat-drops" fill="#57b8e8">
+              <path d="M-38,-122 q-8,15 0,22 q8,-7 0,-22"/>
+              <path d="M40,-116 q-8,15 0,22 q8,-7 0,-22"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- partner, controlled by the player -->
+        <g id="chasePartner" class="chase-char">
+          <ellipse class="shadow" cx="0" cy="4" rx="31" ry="10" fill="rgba(23,53,46,.35)"/>
+          <g id="chasePartnerBody">
+            <path d="M-25,-128 Q-40,-64 -30,-30 L30,-30 Q40,-70 25,-128 Q0,-144 -25,-128 Z" fill="#3a2114"/>
+            <g class="leg leg-a"><path d="M-9,-36 L-15,-4" stroke="#17352e" stroke-width="18" stroke-linecap="round"/>
+              <ellipse cx="-19" cy="-2" rx="14" ry="7" fill="#ffb020" stroke="#b97a00" stroke-width="3"/></g>
+            <g class="leg leg-b"><path d="M10,-36 L17,-4" stroke="#0d2b26" stroke-width="18" stroke-linecap="round"/>
+              <ellipse cx="22" cy="-2" rx="14" ry="7" fill="#ffb020" stroke="#b97a00" stroke-width="3"/></g>
+            <g class="arm arm-a"><path d="M-24,-64 Q-46,-52 -52,-32" fill="none" stroke="#f4c69c" stroke-width="15" stroke-linecap="round"/></g>
+            <g class="arm arm-b"><path d="M24,-64 Q46,-78 54,-58" fill="none" stroke="#f4c69c" stroke-width="15" stroke-linecap="round"/></g>
+            <path d="M-26,-78 Q0,-92 26,-78 L33,-30 Q0,-19 -33,-30 Z" fill="#ff5a4e"/>
+            <circle cx="0" cy="-104" r="28" fill="#f4c69c"/>
+            <path d="M-29,-110 Q-28,-140 1,-140 Q29,-138 28,-108 Q16,-128 -2,-126 Q-22,-124 -29,-110 Z" fill="#3a2114"/>
+            <circle cx="-11" cy="-105" r="7.2" fill="#fff"/><circle cx="12" cy="-105" r="7.2" fill="#fff"/>
+            <circle cx="-7" cy="-105" r="3.5" fill="#17352e"/><circle cx="16" cy="-105" r="3.5" fill="#17352e"/>
+            <path d="M-21,-120 l18,6 M21,-120 l-18,6" stroke="#17352e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-12,-82 Q2,-72 15,-84" fill="none" stroke="#a52a1c" stroke-width="5.4" stroke-linecap="round"/>
+            <circle cx="-19" cy="-92" r="6.6" fill="#ff9d8a" opacity=".65"/>
+            <circle cx="20" cy="-92" r="6.6" fill="#ff9d8a" opacity=".65"/>
+          </g>
+        </g>
+      </svg>
+      <div class="intro-bubble" id="chaseBubble"><span class="who" id="chaseWho"></span><span id="chaseText"></span></div>
+      <div class="intro-caption" id="chaseCaption"></div>
+      <div class="chase-paused" id="chasePaused">
+        <div class="box">
+          <h2>הפסקה במרדף</h2>
+          <p>הוא מתנשף מאחורי הספה. ממשיכים?</p>
+          <button id="chaseResumeBtn" type="button">ממשיכים לרדוף</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-foot" id="storyFoot">הסיפור מתחיל…</div>
+    <div class="chase-controls">
+      <div class="joy-base" id="joyBase" aria-label="ג'ויסטיק תנועה"><div class="joy-knob" id="joyKnob"></div></div>
+      <div class="chase-hint">גררו את הג'ויסטיק או את המסך כדי לרוץ<br>במחשב: חצים / WASD ורווח לקפיצה</div>
+      <button class="jump-btn" id="jumpBtn" type="button" aria-label="קפיצה מעל רהיטים">קפיצה!</button>
+    </div>
+  </div>
+</div>
+
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <!-- three.js r158 bundled locally (MIT) so the 3D face works offline and in
@@ -7206,6 +7711,531 @@ function setPaused(on,silent){
   if (!silent) clickSnd();
 }
 
+
+/* ================= story opening + playable chase =================
+   Short sofa scene (no skip), then a real tag game: the player is the
+   partner chasing the fleeing man around the house and garden. Catching
+   him is the only way into the pimple treatment. */
+const IN = {
+  active:false, phase:"idle", paused:false, timers:[], raf:0, lastT:0, onDone:null,
+  keys:new Set(), joy:{x:0,y:0,mag:0,id:null,ox:0,oy:0},
+  player:null, man:null, stamina:100, time:0, mode:"flee", waypoints:[],
+  gardenAt:9, gardenCd:0, dashT:0, dashDir:{x:1,y:0}, dashCd:0, panicCd:0, jumpCd:0,
+  tangent:1, tangentT:0, stuckT:0, manDir:{x:1,y:0}, lastManPos:null, lineCd:0, nearCd:0,
+  stepAcc:0, manStepAcc:0, tiredSaid:0, dust:[], hudT:0,
+};
+const CHASE_OBSTACLES = [
+  {x:0,y:164,w:452,h:28}, {x:516,y:164,w:124,h:28},              /* house wall, door gap */
+  {x:14,y:200,w:204,h:54,jump:true}, {x:14,y:262,w:84,h:92},     /* kitchen counter, fridge */
+  {x:14,y:600,w:72,h:72,jump:true},                               /* boxes */
+  {x:52,y:452,w:36,h:36,jump:true}, {x:236,y:452,w:36,h:36,jump:true},
+  {x:130,y:400,w:36,h:36,jump:true}, {x:130,y:542,w:36,h:36,jump:true},
+  {x:78,y:438,w:158,h:96,jump:true},                              /* dining table */
+  {x:252,y:436,w:268,h:108,jump:true},                            /* couch */
+  {x:306,y:568,w:160,h:58,jump:true},                             /* coffee table */
+  {x:532,y:436,w:92,h:96,jump:true},                              /* armchair */
+  {x:592,y:560,w:48,h:132},                                       /* bookshelf */
+  {x:206,y:736,w:228,h:52},                                       /* TV stand */
+  {x:548,y:700,w:64,h:64,jump:true},                              /* plant */
+  {x:92,y:70,w:36,h:44},                                          /* tree trunk */
+  {x:540,y:308,w:60,h:42,jump:true},                              /* mirror stool */
+];
+const CHASE_SLOW = [
+  {x:522,y:96,rx:68,ry:40},    /* garden bush */
+  {x:185,y:665,rx:62,ry:42},   /* scattered toys */
+  {x:150,y:362,rx:54,ry:28},   /* kitchen spill */
+];
+function introLater(fn,ms){ IN.timers.push(setTimeout(fn,ms)); }
+function introSnd(fn){ try{ fn(); }catch(e){} }
+function setStoryLine(who,text,caption){
+  const b=$("storyBubble");
+  $("storyWho").textContent=who; $("storyText").textContent=text;
+  $("storyCaption").textContent=caption||"";
+  b.className="intro-bubble"+(who==="בת הזוג"?" partner":"");
+  void b.offsetWidth; b.classList.add("pop");
+}
+function setChaseLine(who,text,caption,force){
+  if (!force && IN.lineCd>0) return;
+  IN.lineCd=3.2;
+  const b=$("chaseBubble");
+  $("chaseWho").textContent=who; $("chaseText").textContent=text;
+  if (caption!==undefined) $("chaseCaption").textContent=caption;
+  b.className="intro-bubble"+(who==="בת הזוג"?" partner":"");
+  void b.offsetWidth; b.classList.add("pop");
+}
+function playIntro(onDone){
+  const c=char(), ov=$("introOverlay");
+  IN.active=true; IN.phase="story"; IN.paused=false; IN.onDone=onDone||null;
+  IN.timers.forEach(clearTimeout); IN.timers=[];
+  ov.style.setProperty("--man-skin",c.skin);
+  ov.style.setProperty("--man-hair",c.hair);
+  ov.style.setProperty("--man-shirt",c.shirt);
+  ov.style.setProperty("--man-beard",c.beardColor);
+  ov.style.setProperty("--man-beard-op",c.beard==="full"?.95:(c.beard==="stubble"?.32:0));
+  ov.dataset.hair=c.hairStyle;
+  ov.classList.remove("chasing"); ov.classList.add("on");
+  $("storyScene").style.display="block"; $("chaseScene").style.display="none";
+  $("introFlash").classList.remove("on");
+  $("introTitle").innerHTML='ערב שקט <span class="pop">בבית…</span>';
+  $("storyFoot").textContent="הסיפור מתחיל…";
+  const beats=[
+    {who:c.name,text:"אחח… ספה, חטיף, טלוויזיה. החיים יפים.",cap:"ערב שקט בבית. הוא לא חושד בכלום.",dur:2400,
+     snd:()=>{ tone(392,392,.14,"triangle",.05); tone(523,523,.14,"triangle",.05,.18); tone(659,659,.2,"triangle",.05,.36); }},
+    {who:"בת הזוג",text:"רגע… מה זה על הלחי שלך?! חצ'קון!",cap:"היא נכנסת, רואה שכיף לו — וקולטת את החצ'קון.",dur:2700,
+     snd:()=>{ tone(180,90,.5,"sawtooth",.035); tone(1174,1174,.16,"sine",.1,.35);
+       tone(1568,1568,.2,"sine",.1,.52); tone(2093,2093,.3,"sine",.09,.7); }},
+    {who:"בת הזוג",text:"בוא הנה, "+c.name+". זה ייקח שנייה אחת.",cap:c.name+": לא! אני מכיר את המבט הזה!",dur:2400,
+     snd:()=>{ tone(98,98,.5,"triangle",.12); tone(104,104,.5,"triangle",.12,.45);
+       tone(160,560,.34,"sine",.14,.95); noiseHit(.18,"bandpass",900,.08,1.0,2400,2); }},
+  ];
+  let at=60;
+  beats.forEach((b,i)=>{
+    introLater(()=>{
+      $("storyScene").dataset.beat=i;
+      document.querySelectorAll("#introDots i").forEach((d,j)=>d.classList.toggle("on",j<=i));
+      setStoryLine(b.who,b.text,b.cap);
+      introSnd(b.snd);
+    },at);
+    at+=b.dur;
+  });
+  introLater(()=>{
+    $("introFlashText").textContent="המרדף מתחיל!";
+    $("introFlash").classList.add("on");
+    introSnd(()=>{ tone(523,523,.14,"triangle",.12); tone(659,659,.14,"triangle",.12,.14);
+      tone(784,1046,.3,"triangle",.14,.28); buzz(45); });
+  },at);
+  introLater(startChase,at+820);
+}
+function chaseEntity(x,y){ return {x:x,y:y,vx:0,vy:0,z:0,vz:0,dir:1,moving:false,bob:Math.random()*6}; }
+function startChase(){
+  IN.phase="chase"; IN.paused=false;
+  $("storyScene").style.display="none"; $("chaseScene").style.display="block";
+  $("introOverlay").classList.add("chasing");
+  $("introTitle").innerHTML='תופסת בבית! <span class="pop">תפסו אותו</span>';
+  $("chasePaused").classList.remove("on");
+  IN.player=chaseEntity(112,696); IN.man=chaseEntity(462,362);
+  IN.player.dir=1; IN.man.dir=-1;
+  IN.stamina=100; IN.time=0; IN.mode="flee"; IN.waypoints=[];
+  IN.gardenAt=3.4; IN.gardenCd=0; IN.dashT=0; IN.dashCd=0; IN.panicCd=0; IN.jumpCd=0;
+  IN.tangent=1; IN.tangentT=2.6; IN.stuckT=0; IN.lastManPos=null; IN.manDir={x:1,y:-.3};
+  IN.lineCd=0; IN.nearCd=0; IN.tiredSaid=0; IN.dust=[];
+  $("dustLayer").innerHTML="";
+  IN.keys.clear(); resetJoy();
+  setChaseLine("בת הזוג","בוא הנה! זה לטובתך!","אתם בת הזוג — רוצו אחריו ותפסו אותו. קפצו מעל ספה, שולחן וכיסאות!",true);
+  renderChase(0);
+  IN.lastT=performance.now();
+  cancelAnimationFrame(IN.raf);
+  IN.raf=requestAnimationFrame(chaseLoop);
+}
+function chaseLoop(t){
+  if (!IN.active || (IN.phase!=="chase" && IN.phase!=="caught")) return;
+  let dt=Math.min(.033,(t-IN.lastT)/1000||0);
+  IN.lastT=t;
+  if (!IN.paused && dt>0) updateChase(dt);
+  IN.raf=requestAnimationFrame(chaseLoop);
+}
+function slowFactor(e){
+  if (e.z>14) return 1;
+  for (const s of CHASE_SLOW){
+    const dx=(e.x-s.x)/s.rx, dy=(e.y-s.y)/s.ry;
+    if (dx*dx+dy*dy<1) return .46;
+  }
+  return 1;
+}
+function pointInObstacle(x,y,pad,onlySolid){
+  for (const o of CHASE_OBSTACLES){
+    if (onlySolid && o.jump) continue;
+    if (x>o.x-pad && x<o.x+o.w+pad && y>o.y-pad && y<o.y+o.h+pad) return o;
+  }
+  return null;
+}
+function collide(e){
+  const r=23;
+  e.x=clamp(e.x,26,614); e.y=clamp(e.y,64,774);
+  for (const o of CHASE_OBSTACLES){
+    if (o.jump && e.z>20) continue;
+    const cx=clamp(e.x,o.x,o.x+o.w), cy=clamp(e.y,o.y,o.y+o.h);
+    let dx=e.x-cx, dy=e.y-cy;
+    const d2=dx*dx+dy*dy;
+    if (d2>=r*r) continue;
+    if (d2>0.01){
+      const d=Math.sqrt(d2);
+      e.x=cx+dx/d*r; e.y=cy+dy/d*r;
+    } else {
+      const left=e.x-o.x, right=o.x+o.w-e.x, top=e.y-o.y, bottom=o.y+o.h-e.y;
+      const m=Math.min(left,right,top,bottom);
+      if (m===left) e.x=o.x-r; else if (m===right) e.x=o.x+o.w+r;
+      else if (m===top) e.y=o.y-r; else e.y=o.y+o.h+r;
+    }
+  }
+  e.x=clamp(e.x,26,614); e.y=clamp(e.y,64,774);
+}
+function entityJump(e,isMan){
+  if (e.z>0) return false;
+  e.vz=435;
+  spawnDust(e.x,e.y,5,"rgba(255,255,255,.75)");
+  introSnd(()=>tone(isMan?300:240,isMan?620:540,.22,"sine",.07));
+  return true;
+}
+function spawnDust(x,y,n,color){
+  const layer=$("dustLayer"); if (!layer) return;
+  for (let i=0;i<n;i++){
+    const el=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    const r=rand(4,10);
+    el.setAttribute("r",r); el.setAttribute("fill",color||"rgba(255,244,220,.8)");
+    layer.appendChild(el);
+    IN.dust.push({el:el,x:x+rand(-16,16),y:y+rand(-6,4),vx:rand(-42,42),vy:rand(-46,-8),life:rand(.35,.7),t:0,r:r});
+  }
+}
+function manDesiredDir(dt){
+  const m=IN.man,p=IN.player;
+  const dx=m.x-p.x, dy=m.y-p.y;
+  const dist=Math.max(1,Math.hypot(dx,dy));
+  const away={x:dx/dist,y:dy/dist};
+  let dir;
+  if (IN.waypoints.length){
+    const w=IN.waypoints[0];
+    const wx=w[0]-m.x, wy=w[1]-m.y, wd=Math.hypot(wx,wy);
+    if (wd<34){ IN.waypoints.shift(); return manDesiredDir(dt); }
+    dir={x:wx/wd,y:wy/wd};
+    if (dist<86){ /* she is right there: weave away while still heading for the door */
+      dir={x:dir.x*.45+away.x*.85,y:dir.y*.45+away.y*.85};
+    }
+  } else {
+    IN.tangentT-=dt;
+    if (IN.tangentT<=0){ IN.tangentT=rand(2.2,3.8); if (Math.random()<.65) IN.tangent*=-1; }
+    /* score 24 escape directions: distance from her, furniture clearance,
+       wall clearance and momentum — he weaves around the couch and table
+       instead of pinning himself in a corner */
+    const velL=Math.hypot(m.vx,m.vy)||1;
+    const vel={x:m.vx/velL,y:m.vy/velL};
+    const tang={x:-away.y*IN.tangent,y:away.x*IN.tangent};
+    let best=null,bestScore=-1e9;
+    for (let i=0;i<24;i++){
+      const a=i/24*Math.PI*2;
+      const cand={x:Math.cos(a),y:Math.sin(a)};
+      const fx=m.x+cand.x*108, fy=m.y+cand.y*108;
+      /* capped distance: running to the farthest corner must not beat
+         keeping escape routes open around the furniture */
+      const fd=Math.hypot(fx-p.x,fy-p.y);
+      let score=(fd<232?fd:232+(fd-232)*.3)+(cand.x*away.x+cand.y*away.y)*58;
+      const near=pointInObstacle(m.x+cand.x*56,m.y+cand.y*56,15,false);
+      if (near) score-=(near.jump&&IN.jumpCd<=0)?34:210;
+      if (pointInObstacle(fx,fy,12,false)) score-=110;
+      for (let k=0;k<8;k++){
+        const oa=k/8*Math.PI*2;
+        if (!pointInObstacle(fx+Math.cos(oa)*62,fy+Math.sin(oa)*62,10,false)) score+=13;
+      }
+      if (fx<80) score-=(80-fx)*2.4; if (fx>560) score-=(fx-560)*2.4;
+      if (fy<110) score-=(110-fy)*1.8; if (fy>700) score-=(fy-700)*2.4;
+      if (fy<306) score-=(306-fy)*1.5;                  /* stay in the main room while fleeing */
+      if (fx<118 && fy<392) score-=70;
+      score+=(cand.x*vel.x+cand.y*vel.y)*24;
+      score+=(cand.x*tang.x+cand.y*tang.y)*11;
+      score+=Math.sin(IN.time*2.6+i)*3;
+      if (score>bestScore){ bestScore=score; best=cand; }
+    }
+    dir=best;
+    /* keep big furniture between them: orbit the couch/table so she has
+       to jump over it or loop around, like real tag */
+    if (dist<320){
+      const shields=[{x:386,y:492,r:205},{x:157,y:486,r:155},{x:386,y:600,r:150}];
+      let shieldDir=null,shieldScore=-1e9;
+      shields.forEach(sh=>{
+        const px=sh.x-p.x, py=sh.y-p.y, pl=Math.hypot(px,py)||1;
+        const tx=sh.x+px/pl*sh.r, ty=sh.y+py/pl*sh.r;
+        const dx2=tx-m.x, dy2=ty-m.y, dl2=Math.hypot(dx2,dy2)||1;
+        const sc=-dl2-Math.hypot(tx-p.x,ty-p.y)*-.35;
+        if (sc>shieldScore){ shieldScore=sc; shieldDir={x:dx2/dl2,y:dy2/dl2}; }
+      });
+      if (shieldDir){
+        const bx=shieldDir.x*1.2+away.x*.5+tang.x*.22;
+        const by=shieldDir.y*1.2+away.y*.5+tang.y*.22;
+        const bl=Math.hypot(bx,by)||1;
+        dir={x:bx/bl,y:by/bl};
+      }
+    }
+  }
+  const dl=Math.max(.001,Math.hypot(dir.x,dir.y));
+  dir={x:dir.x/dl,y:dir.y/dl};
+  /* obstacle avoidance: probe ahead, pick the clearest turn */
+  const probe=pointInObstacle(m.x+dir.x*60,m.y+dir.y*60,16,false);
+  if (probe && m.z===0){
+    if (probe.jump && IN.jumpCd<=0 && dist<175){
+      entityJump(m,true); IN.jumpCd=1.1;
+      setChaseLine(char().name,"הספה לא תעצור אותי!");
+    } else {
+      let best=dir,bestScore=-1e9;
+      [50,-50,95,-95,140,-140].forEach(deg=>{
+        const a=deg*Math.PI/180, cs=Math.cos(a), sn=Math.sin(a);
+        const cand={x:dir.x*cs-dir.y*sn,y:dir.x*sn+dir.y*cs};
+        const blocked=pointInObstacle(m.x+cand.x*66,m.y+cand.y*66,16,false)?1:0;
+        const score=(cand.x*away.x+cand.y*away.y)-blocked*2.2;
+        if (score>bestScore){ bestScore=score; best=cand; }
+      });
+      dir=best;
+    }
+  }
+  return {dir:dir,dist:dist,away:away};
+}
+function maybeGardenEscape(dist){
+  const m=IN.man;
+  if (IN.mode!=="flee" || IN.time<IN.gardenAt || m.y<215) return;
+  const cornered=(m.x<100||m.x>540||m.y>680) && dist<190;
+  if (dist<108 && !cornered) return;
+  IN.mode="garden";
+  const farLeft=IN.player.x>320;
+  IN.waypoints=[[484,240],[484,148],[farLeft?388:584,118],[484,132]];
+  setChaseLine(char().name,"החוצה! לגינה!","הוא בורח לגינה — אחריו דרך הדלת!",true);
+  introSnd(()=>{ tone(880,1320,.18,"sine",.06); tone(1174,1568,.2,"sine",.05,.16); });
+}
+function updateChase(dt){
+  const p=IN.player,m=IN.man;
+  if (IN.phase==="caught"){ updateDust(dt); renderChase(dt); return; }
+  IN.time+=dt;
+  IN.lineCd-=dt; IN.nearCd-=dt; IN.dashCd-=dt; IN.panicCd-=dt; IN.jumpCd-=dt;
+  if (IN.gardenCd>0) IN.gardenCd-=dt;
+  /* stamina: running and dashing wear him down, so the catch always comes */
+  if (m.moving) IN.stamina=clamp(IN.stamina-dt*1.28,0,100);
+  if (IN.stamina<56 && IN.tiredSaid===0){ IN.tiredSaid=1;
+    setChaseLine(char().name,"אני… לא בנוי למרדפים…","הוא מתחיל להתעייף. עוד קצת!"); }
+  if (IN.stamina<27 && IN.tiredSaid===1){ IN.tiredSaid=2;
+    setChaseLine("בת הזוג","עוד רגע תפסתי אותך!","הוא כמעט גמור — סגרו עליו!"); }
+
+  /* --- player input --- */
+  let ix=IN.joy.x*IN.joy.mag, iy=IN.joy.y*IN.joy.mag;
+  if (IN.keys.has("left")) ix-=1; if (IN.keys.has("right")) ix+=1;
+  if (IN.keys.has("up")) iy-=1; if (IN.keys.has("down")) iy+=1;
+  const il=Math.hypot(ix,iy);
+  if (il>1){ ix/=il; iy/=il; }
+  const pSpeed=240*slowFactor(p)*(p.z>0?1.1:1);
+  const accel=p.z>0?3.2:8.6;
+  p.vx+=(ix*pSpeed-p.vx)*Math.min(1,accel*dt);
+  p.vy+=(iy*pSpeed-p.vy)*Math.min(1,accel*dt);
+
+  /* --- fleeing man AI --- */
+  const brain=manDesiredDir(dt);
+  maybeGardenEscape(brain.dist);
+  if (IN.mode==="garden" && p.y<196 && m.y<210 && IN.waypoints.length>1){
+    IN.waypoints=[[484,148],[484,256]];
+    setChaseLine(char().name,"היא אחריי! חזרה פנימה!");
+  }
+  if (IN.mode==="garden" && !IN.waypoints.length){
+    IN.mode="return";
+    IN.waypoints=[[484,148],[484,256]];
+    setChaseLine(char().name,"קר בחוץ! חוזר פנימה!");
+  } else if (IN.mode==="return" && !IN.waypoints.length){
+    IN.mode="flee"; IN.gardenAt=IN.time+17;
+  }
+  /* dodge dash when she closes in */
+  if (brain.dist<138 && m.z===0 && IN.stamina>7 &&
+      (IN.dashCd<=0 || (brain.dist<76 && IN.stamina>24 && IN.panicCd<=0))){
+    /* dash sideways, choosing the side with real clearance */
+    let bestDash=null,bestDashScore=-1e9;
+    [1,-1].forEach(side=>{
+      const perp={x:-brain.away.y*side,y:brain.away.x*side};
+      let ddx=brain.away.x*.55+perp.x, ddy=brain.away.y*.55+perp.y;
+      const dl=Math.hypot(ddx,ddy)||1; ddx/=dl; ddy/=dl;
+      const fx=m.x+ddx*120, fy=m.y+ddy*120;
+      let sc=Math.hypot(fx-p.x,fy-p.y);
+      if (pointInObstacle(m.x+ddx*58,m.y+ddy*58,14,false)) sc-=220;
+      if (fx<70||fx>570) sc-=140;
+      if (fy<250||fy>716) sc-=140;
+      if (sc>bestDashScore){ bestDashScore=sc; bestDash={x:ddx,y:ddy}; }
+    });
+    IN.dashDir=bestDash;
+    IN.dashT=.34; IN.dashCd=rand(1.55,2.2); IN.panicCd=2.8; IN.stamina=clamp(IN.stamina-6.5,0,100);
+    spawnDust(m.x,m.y,8);
+    introSnd(()=>noiseHit(.22,"bandpass",700,.09,0,2200,1.4));
+    if (Math.random()<.5) setChaseLine(char().name,pick(["לא תתפסי אותי!","אני רק רציתי לנוח!","זה חצ'קון אחד קטן!"]));
+  }
+  /* smooth his heading so he runs in arcs instead of jittering in place,
+     and ease off when she is far away (he taunts, then bolts) */
+  const dk=Math.min(1,dt*11);
+  IN.manDir.x+=(brain.dir.x-IN.manDir.x)*dk;
+  IN.manDir.y+=(brain.dir.y-IN.manDir.y)*dk;
+  const mdl=Math.hypot(IN.manDir.x,IN.manDir.y)||1;
+  IN.manDir.x/=mdl; IN.manDir.y/=mdl;
+  const stamF=.62+.38*(IN.stamina/100);
+  const distF=IN.waypoints.length?1:clamp((brain.dist-60)/300,.78,1);
+  let mSpeed=254*stamF*distF*slowFactor(m)*(m.z>0?1.08:1);
+  if (IN.mode==="garden") mSpeed*=1.07;
+  let mvx,mvy;
+  if (IN.dashT>0){
+    IN.dashT-=dt;
+    const ds=344*(.78+.22*(IN.stamina/100))*slowFactor(m);
+    mvx=IN.dashDir.x*ds; mvy=IN.dashDir.y*ds;
+  } else { mvx=IN.manDir.x*mSpeed; mvy=IN.manDir.y*mSpeed; }
+  const mAccel=m.z>0?5.2:10;
+  m.vx+=(mvx-m.vx)*Math.min(1,mAccel*dt);
+  m.vy+=(mvy-m.vy)*Math.min(1,mAccel*dt);
+
+  /* --- integrate + collide --- */
+  [p,m].forEach(e=>{
+    e.x+=e.vx*dt; e.y+=e.vy*dt;
+    collide(e);
+    if (e.z>0 || e.vz>0){
+      e.z+=e.vz*dt; e.vz-=1260*dt;
+      if (e.z<=0){ e.z=0; e.vz=0; spawnDust(e.x,e.y,4); collide(e); }
+    }
+    const sp=Math.hypot(e.vx,e.vy);
+    e.moving=sp>26;
+    if (Math.abs(e.vx)>14) e.dir=e.vx>0?1:-1;
+    if (e.moving) e.bob+=dt*sp*.055;
+  });
+  /* stuck against furniture: hop or swerve */
+  if (IN.lastManPos){
+    const moved=Math.hypot(m.x-IN.lastManPos.x,m.y-IN.lastManPos.y);
+    if (moved<dt*36 && m.z===0){
+      IN.stuckT+=dt;
+      if (IN.stuckT>.45){
+        IN.stuckT=0; IN.tangent*=-1;
+        if (!entityJump(m,true)) IN.dashCd=0;
+      }
+    } else IN.stuckT=0;
+  }
+  IN.lastManPos={x:m.x,y:m.y};
+
+  /* footsteps */
+  IN.stepAcc+=Math.hypot(p.vx,p.vy)*dt;
+  if (IN.stepAcc>74 && p.z===0){ IN.stepAcc=0; introSnd(()=>noiseHit(.06,"lowpass",420,.035)); }
+  IN.manStepAcc+=Math.hypot(m.vx,m.vy)*dt;
+  if (IN.manStepAcc>86 && m.z===0){ IN.manStepAcc=0; introSnd(()=>noiseHit(.05,"lowpass",520,.022)); }
+
+  const dist=Math.hypot(m.x-p.x,m.y-p.y);
+  if (dist<86 && IN.nearCd<=0){
+    IN.nearCd=5;
+    setChaseLine("בת הזוג","כמעט!");
+    introSnd(()=>tone(740,990,.14,"triangle",.08));
+  }
+  updateDust(dt);
+  renderChase(dt,dist);
+  IN.hudT-=dt;
+  if (IN.hudT<=0){
+    IN.hudT=.15;
+    $("chaseStamFill").style.width=IN.stamina+"%";
+    $("chaseTime").textContent=fmtTime(IN.time);
+  }
+  if (dist<44 && Math.abs(m.z-p.z)<34) caughtMan();
+}
+function updateDust(dt){
+  IN.dust=IN.dust.filter(d=>{
+    d.t+=dt;
+    if (d.t>=d.life){ d.el.remove(); return false; }
+    d.x+=d.vx*dt; d.y+=d.vy*dt; d.vy-=26*dt;
+    const k=1-d.t/d.life;
+    d.el.setAttribute("cx",d.x); d.el.setAttribute("cy",d.y);
+    d.el.setAttribute("r",d.r*(1.6-k*.6));
+    d.el.setAttribute("opacity",k*.85);
+    return true;
+  });
+}
+function renderChase(dt,dist){
+  const p=IN.player,m=IN.man; if (!p||!m) return;
+  const place=(g,body,e)=>{
+    g.setAttribute("transform","translate("+e.x.toFixed(1)+" "+e.y.toFixed(1)+") scale("+e.dir+" 1)");
+    const bob=e.moving&&e.z===0?Math.abs(Math.sin(e.bob))*5:0;
+    body.setAttribute("transform","translate(0 "+(-e.z*.72-bob).toFixed(1)+")");
+    const sh=g.querySelector(".shadow");
+    if (sh){ sh.setAttribute("rx",Math.max(15,31-e.z*.2)); sh.setAttribute("opacity",Math.max(.35,1-e.z/110)); }
+    g.classList.toggle("running",e.moving&&e.z===0);
+  };
+  place($("chaseMan"),$("chaseManBody"),m);
+  place($("chasePartner"),$("chasePartnerBody"),p);
+  const d=dist!==undefined?dist:Math.hypot(m.x-p.x,m.y-p.y);
+  $("chasePartner").classList.toggle("reaching",d<108||IN.phase==="caught");
+  $("chaseMan").classList.toggle("scared",d<150);
+  $("chaseMan").classList.toggle("tired",IN.stamina<56);
+  $("chaseMan").classList.toggle("dashing",IN.dashT>0);
+}
+function caughtMan(){
+  IN.phase="caught";
+  IN.player.vx=IN.player.vy=IN.man.vx=IN.man.vy=0;
+  IN.man.dir=IN.player.x<IN.man.x?-1:1;
+  IN.player.dir=IN.man.x<IN.player.x?-1:1;
+  resetJoy(); IN.keys.clear();
+  spawnDust(IN.man.x,IN.man.y-40,16,"rgba(255,176,32,.9)");
+  spawnDust(IN.man.x,IN.man.y,10);
+  setChaseLine("בת הזוג","נתפסת!","עכשיו למראה. בלי לזוז — מתחילים בטיפול.",true);
+  introSnd(()=>{ tone(523,523,.16,"triangle",.14); tone(659,659,.16,"triangle",.14,.15);
+    tone(784,784,.16,"triangle",.14,.3); tone(1046,1318,.42,"triangle",.16,.45);
+    noiseHit(.16,"lowpass",500,.12,0,180); buzz([50,40,90]); });
+  renderChase(0,0);
+  introLater(()=>{
+    IN.active=false; IN.phase="idle";
+    cancelAnimationFrame(IN.raf);
+    $("introOverlay").classList.remove("on","chasing");
+    const done=IN.onDone; IN.onDone=null;
+    if (done) done();
+  },2100);
+}
+/* --- chase controls: joystick / drag anywhere / keyboard --- */
+function resetJoy(){
+  IN.joy.x=0; IN.joy.y=0; IN.joy.mag=0; IN.joy.id=null;
+  const knob=$("joyKnob"); if (knob) knob.style.transform="translate(0,0)";
+}
+function joyFromEvent(e){
+  const dx=e.clientX-IN.joy.ox, dy=e.clientY-IN.joy.oy;
+  const d=Math.hypot(dx,dy), max=46;
+  if (d<6){ IN.joy.x=0; IN.joy.y=0; IN.joy.mag=0; }
+  else{
+    IN.joy.x=dx/d; IN.joy.y=dy/d;
+    IN.joy.mag=clamp(d/max,.3,1);
+  }
+  const k=Math.min(d,max);
+  const kx=d?dx/d*k:0, ky=d?dy/d*k:0;
+  $("joyKnob").style.transform="translate("+kx+"px,"+ky+"px)";
+}
+function joyStart(e,originEl){
+  if (!IN.active || IN.phase!=="chase" || IN.paused) return;
+  if (IN.joy.id!==null) return;
+  IN.joy.id=e.pointerId;
+  if (originEl){
+    const r=originEl.getBoundingClientRect();
+    IN.joy.ox=r.left+r.width/2; IN.joy.oy=r.top+r.height/2;
+  } else { IN.joy.ox=e.clientX; IN.joy.oy=e.clientY; }
+  joyFromEvent(e);
+  e.preventDefault();
+}
+$("joyBase").addEventListener("pointerdown",e=>joyStart(e,$("joyBase")));
+$("chaseScene").addEventListener("pointerdown",e=>{
+  if (e.target.closest("button")) return;
+  joyStart(e,null);
+});
+window.addEventListener("pointermove",e=>{
+  if (IN.joy.id===e.pointerId) joyFromEvent(e);
+},{passive:true});
+["pointerup","pointercancel"].forEach(ev=>window.addEventListener(ev,e=>{
+  if (IN.joy.id===e.pointerId) resetJoy();
+}));
+$("jumpBtn").addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  if (IN.active && IN.phase==="chase" && !IN.paused) entityJump(IN.player,false);
+});
+function setChasePaused(on){
+  if (IN.phase!=="chase") return;
+  IN.paused=on;
+  $("chasePaused").classList.toggle("on",on);
+  if (on){ resetJoy(); IN.keys.clear(); }
+  IN.lastT=performance.now();
+}
+$("chaseResumeBtn").onclick=()=>{ clickSnd(); setChasePaused(false); };
+window.addEventListener("keydown",e=>{
+  if (!IN.active || IN.phase!=="chase") return;
+  const map={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",
+             ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down"};
+  if (e.code==="Escape" || e.code==="KeyP"){ setChasePaused(!IN.paused); return; }
+  if (IN.paused) return;
+  if (map[e.code]){ IN.keys.add(map[e.code]); e.preventDefault(); }
+  else if (e.code==="Space"){ e.preventDefault(); if (!e.repeat) entityJump(IN.player,false); }
+});
+window.addEventListener("keyup",e=>{
+  const map={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",
+             ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down"};
+  if (map[e.code]) IN.keys.delete(map[e.code]);
+});
+
+
 /* ================= wiring ================= */
 function loop(t){
   let dt = Math.min(.05,(t-(S.lastT||t))/1000);
@@ -7216,18 +8246,24 @@ function loop(t){
   drawParticles(dt);
   S.raf=requestAnimationFrame(loop);
 }
-$("startBtn").onclick=()=>{
-  if (!charUnlocked(S.charIdx)||S.levelIdx>S.unlockedLevel){
-    toast("עוד לא פתוח","השלימו שלבים קודמים כדי לפתוח את הבחירה הזאת."); return;
-  }
-  audio(); ensureSqueezeLoop(); clickSnd();
+function beginGame(){
   S.score=0;
   $("menu").style.display="none";
   $("game").style.display="block";
   document.body.classList.add("playing"); /* big-stage layout */
   setupLevel();
   window.scrollTo(0,0);
-};
+}
+function startWithStory(){
+  if (!charUnlocked(S.charIdx)||S.levelIdx>S.unlockedLevel){
+    toast("עוד לא פתוח","השלימו שלבים קודמים כדי לפתוח את הבחירה הזאת."); return;
+  }
+  audio(); ensureSqueezeLoop(); clickSnd();
+  window.scrollTo(0,0);
+  playIntro(beginGame); /* sofa scene, then the chase; catching him starts treatment */
+}
+$("startBtn").onclick=startWithStory;
+$("replayStoryBtn").onclick=startWithStory;
 function toMenu(){
   clickSnd();
   cancelSqueezeInput(false);
