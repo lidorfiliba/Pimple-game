@@ -696,6 +696,49 @@
     .foot-wiggle,.zzz,.tv-glow,.reach-arms,.sparkles{animation:none}
   }
 
+
+  /* ---------- realism upgrade: quality tiers + cinematic light ---------- */
+  .quality-card{background:var(--card);border-radius:18px;padding:13px 16px;margin-top:12px;
+    box-shadow:0 4px 0 rgba(23,53,46,.35)}
+  .quality-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-family:"Secular One","Rubik",sans-serif;font-size:19px;margin-bottom:9px}
+  .quality-status{font-family:"Rubik";font-weight:900;font-size:12.5px;color:#0d7a45;
+    background:rgba(34,181,115,.16);border-radius:999px;padding:3px 11px;white-space:nowrap}
+  @media (prefers-color-scheme:dark){ .quality-status{color:#4fe3a5} }
+  .quality-segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;
+    border-radius:999px;background:rgba(23,53,46,.1)}
+  @media (prefers-color-scheme:dark){ .quality-segmented{background:rgba(255,255,255,.1)} }
+  .quality-btn{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+    font-weight:900;font-size:14.5px;padding:6px 8px;transition:background .12s,color .12s}
+  .quality-btn.sel{background:var(--accent);color:#fff;box-shadow:0 2px 0 rgba(23,53,46,.45)}
+  .quality-note{margin:9px 2px 0;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5}
+  .setting-row .quality-segmented{flex:1}
+  .setting-row .quality-btn{min-height:36px;font-size:13.5px}
+  /* cinematic grade over the mirror: window light + vignette + film grain.
+     Sits above the 3D canvas, below pimples/speech, never eats touches. */
+  .stage:before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+    background:
+      radial-gradient(118% 92% at 50% 42%,transparent 54%,rgba(16,36,30,.30) 100%),
+      linear-gradient(108deg,rgba(255,243,210,.20),transparent 44%),
+      linear-gradient(0deg,rgba(20,40,34,.14),transparent 26%)}
+  body.q-medium .stage:before{opacity:.55}
+  .stage:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+  body.q-medium .stage:after{display:none}
+  /* medium tier drops the expensive decorative SVG layers in the chase */
+  body.q-medium .q-detail{display:none!important}
+  .light-shaft{animation:shaft-drift 7s ease-in-out infinite alternate}
+  @keyframes shaft-drift{from{opacity:.32}to{opacity:.58}}
+  .dust-mote{animation:mote-float 6s ease-in-out infinite alternate}
+  @keyframes mote-float{from{transform:translate(0,0)}to{transform:translate(9px,-16px)}}
+  .chase-char .hair-sway{transform-origin:0 -118px}
+  .chase-char .cloth-fold{fill:none;stroke:rgba(10,30,26,.28);stroke-width:3.4;stroke-linecap:round}
+  .chase-char .hair-strand{fill:none;stroke-linecap:round}
+  @media (prefers-reduced-motion: reduce){
+    .light-shaft,.dust-mote{animation:none}
+    .stage:after{display:none}
+  }
 </style>
 </head>
 <body>
@@ -727,6 +770,16 @@
       <button id="replayStoryBtn" type="button">הסיפור והמרדף מההתחלה</button>
     </div>
 
+    <section class="quality-card" aria-label="איכות גרפיקה">
+      <div class="quality-head"><span>איכות גרפיקה</span><span class="quality-status" id="qualityStatus"></span></div>
+      <div class="quality-segmented" role="group" aria-label="בחירת איכות גרפיקה">
+        <button class="quality-btn" type="button" data-quality="auto" aria-pressed="true">אוטומטי</button>
+        <button class="quality-btn" type="button" data-quality="high" aria-pressed="false">גבוהה</button>
+        <button class="quality-btn" type="button" data-quality="medium" aria-pressed="false">בינונית</button>
+      </div>
+      <p class="quality-note">גבוהה: עור עם נקבוביות וברק שומני, שיער מפורט בקווצות, צללים רכים ותאורה קולנועית. במצב אוטומטי המשחק מוריד איכות לבד אם הטלפון מתקשה, כדי שלא ייתקע באמצע מרדף או צביטה.</p>
+    </section>
+
     <section class="how">
       <h2>איך משחקים?</h2>
       <ol>
@@ -753,7 +806,7 @@
     <p class="credits">הצרחות והסקוויש הרטוב הם הקלטות אמיתיות: Oculus Audio Pack 1, © Oculus VR, LLC,
       ברישיון <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
       דרך מאגר <a href="https://github.com/facebookincubator/Meta-open-sound" target="_blank" rel="noopener">Meta-open-sound</a> ב־GitHub. הפרצוף התלת־ממדי: Vitruvian מבית CharMorph (Sean Buckley ו־Olaf Delgado-Friedrichs), ברישיון CC0, דרך <a href="https://github.com/ibrews/VitruvianGodot" target="_blank" rel="noopener">VitruvianGodot</a>.</p>
-    <p class="version">גרסה 3.2 · סיפור פתיחה, מרדף תופסת בבית, פרצוף תלת־ממד עם הבעות, מד עצבים, כוכבים ומטרות · הסאונד בתוך הקובץ · עובד בטלפון ובמחשב</p>
+    <p class="version">גרסה 3.3 · ריאליזם מקסימלי לטלפון: עור עם נקבוביות וברק שומני, שיער בקווצות, תאורה קולנועית וצללים רכים, בית וגינה מפורטים, מוגלה נוזלית ובורר איכות עם התאמה אוטומטית לביצועים</p>
   </main>
 
   <!-- ======= GAME ======= -->
@@ -884,6 +937,12 @@
       <button class="toggle-btn on" id="hapticsBtn" aria-pressed="true">פועל</button></div>
     <div class="setting-row"><span>מוגלה מלאה</span>
       <button class="toggle-btn on" id="goreBtn" aria-pressed="true">מלאה</button></div>
+    <div class="setting-row"><span>איכות גרפיקה</span>
+      <div class="quality-segmented" role="group" aria-label="בחירת איכות גרפיקה">
+        <button class="quality-btn" type="button" data-quality="auto" aria-pressed="true">אוטומטי</button>
+        <button class="quality-btn" type="button" data-quality="high" aria-pressed="false">גבוהה</button>
+        <button class="quality-btn" type="button" data-quality="medium" aria-pressed="false">בינונית</button>
+      </div></div>
     <button class="btn" id="resumeBtn">ממשיכים לטפל</button>
     <button class="btn ghost" id="pauseRetryBtn">להתחיל את השלב מחדש</button>
     <button class="btn ghost" id="pauseMenuBtn">חזרה לתפריט</button>
@@ -904,8 +963,33 @@
 
     <div class="intro-scene" id="storyScene" data-beat="0">
       <svg viewBox="0 0 640 800" aria-hidden="true">
-        <rect width="640" height="572" fill="#f6d7ae"/>
-        <rect y="572" width="640" height="228" fill="#b97748"/>
+        <defs>
+          <linearGradient id="stWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f9e2bc"/><stop offset=".6" stop-color="#f2cd9c"/>
+            <stop offset="1" stop-color="#e3ae72"/></linearGradient>
+          <linearGradient id="stFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c98a52"/><stop offset="1" stop-color="#8f5a2e"/></linearGradient>
+          <linearGradient id="stCouch" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a8a96"/><stop offset=".55" stop-color="#0f6a74"/>
+            <stop offset="1" stop-color="#083f47"/></linearGradient>
+          <radialGradient id="stLampGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/>
+            <stop offset=".55" stop-color="#ffe9a8" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="stSoftShadow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="rgba(40,22,6,.46)"/>
+            <stop offset=".7" stop-color="rgba(40,22,6,.18)"/>
+            <stop offset="1" stop-color="rgba(40,22,6,0)"/></radialGradient>
+          <radialGradient id="stVignette" cx=".5" cy=".44" r=".8">
+            <stop offset=".6" stop-color="rgba(30,18,6,0)"/>
+            <stop offset="1" stop-color="rgba(30,18,6,.36)"/></radialGradient>
+          <pattern id="stFabric" width="13" height="13" patternUnits="userSpaceOnUse">
+            <path d="M0,3 H13 M0,9 H13" stroke="rgba(255,255,255,.07)" stroke-width="2.4"/>
+            <path d="M3,0 V13 M9,0 V13" stroke="rgba(0,0,0,.09)" stroke-width="2.4"/>
+          </pattern>
+        </defs>
+        <rect width="640" height="572" fill="url(#stWall)"/>
+        <rect y="572" width="640" height="228" fill="url(#stFloor)"/>
         <g stroke="#9a5c33" stroke-width="4" opacity=".55">
           <path d="M0,622 H640 M0,676 H640 M0,732 H640"/>
           <path d="M120,572 V622 M330,572 V622 M520,572 V622 M210,622 V676 M430,622 V676 M110,676 V732 M350,676 V732 M560,676 V732"/>
@@ -953,7 +1037,7 @@
         <!-- rug + couch -->
         <ellipse cx="320" cy="706" rx="252" ry="66" fill="#12808a" opacity=".85"/>
         <ellipse cx="320" cy="706" rx="208" ry="50" fill="none" stroke="#ffb020" stroke-width="7" stroke-dasharray="18 14"/>
-        <rect x="138" y="450" width="364" height="142" rx="42" fill="#0b5a62"/>
+        <ellipse class="q-detail" cx="320" cy="656" rx="250" ry="36" fill="url(#stSoftShadow)"/><rect x="138" y="450" width="364" height="142" rx="42" fill="url(#stCouch)"/><rect class="q-detail" x="138" y="450" width="364" height="142" rx="42" fill="url(#stFabric)"/><rect class="q-detail" x="152" y="458" width="336" height="20" rx="10" fill="rgba(255,255,255,.15)"/>
         <rect x="158" y="468" width="156" height="104" rx="30" fill="#12808a"/>
         <rect x="326" y="468" width="156" height="104" rx="30" fill="#12808a"/>
         <rect x="150" y="548" width="340" height="84" rx="30" fill="#15919c"/>
@@ -1068,6 +1152,16 @@
           <circle cx="25" cy="-148" r="8" fill="#ff9d8a" opacity=".65"/>
         </g>
 
+        <g class="q-detail" pointer-events="none">
+          <circle cx="339" cy="142" r="190" fill="url(#stLampGlow)" opacity=".5"/>
+          <polygon class="light-shaft" points="280,70 400,70 560,470 380,520" fill="#fff3c4" opacity=".2"/>
+          <circle cx="123" cy="135" r="150" fill="url(#stLampGlow)" opacity=".45"/>
+          <g fill="#fff8dc">
+            <circle class="dust-mote" cx="330" cy="300" r="3" opacity=".65"/>
+            <circle class="dust-mote" cx="420" cy="400" r="2.4" opacity=".55" style="animation-delay:-2.5s"/>
+            <circle class="dust-mote" cx="250" cy="430" r="2.6" opacity=".5" style="animation-delay:-4.5s"/>
+          </g>
+        </g>
         <!-- coffee table foreground -->
         <ellipse cx="320" cy="742" rx="150" ry="34" fill="#7a4a21"/>
         <ellipse cx="320" cy="730" rx="150" ry="34" fill="#a9713d"/>
@@ -1078,6 +1172,7 @@
           <circle cx="286" cy="640" r="13"/><circle cx="330" cy="612" r="15"/><circle cx="374" cy="642" r="12"/>
           <circle cx="306" cy="586" r="11"/><circle cx="356" cy="580" r="12"/>
         </g>
+        <rect width="640" height="800" fill="url(#stVignette)" pointer-events="none"/>
       </svg>
       <div class="intro-bubble" id="storyBubble"><span class="who" id="storyWho"></span><span id="storyText"></span></div>
       <div class="intro-caption" id="storyCaption"></div>
@@ -1086,8 +1181,67 @@
 
     <div class="intro-scene" id="chaseScene" style="display:none">
       <svg viewBox="0 0 640 800" aria-hidden="true">
+        <defs>
+          <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#74c47a"/><stop offset=".55" stop-color="#4da65c"/>
+            <stop offset="1" stop-color="#337544"/></linearGradient>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#dda96c"/><stop offset=".5" stop-color="#c98d5a"/>
+            <stop offset="1" stop-color="#a96f3e"/></linearGradient>
+          <linearGradient id="couchGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a8a96"/><stop offset=".55" stop-color="#0f6a74"/>
+            <stop offset="1" stop-color="#083f47"/></linearGradient>
+          <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#cf9a63"/><stop offset=".55" stop-color="#a9713d"/>
+            <stop offset="1" stop-color="#7e5027"/></linearGradient>
+          <radialGradient id="canopyGrad" cx=".38" cy=".28" r=".9">
+            <stop offset="0" stop-color="#57b96e"/><stop offset=".6" stop-color="#359754"/>
+            <stop offset="1" stop-color="#1f5c33"/></radialGradient>
+          <radialGradient id="softShadow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="rgba(32,20,8,.44)"/>
+            <stop offset=".68" stop-color="rgba(32,20,8,.18)"/>
+            <stop offset="1" stop-color="rgba(32,20,8,0)"/></radialGradient>
+          <radialGradient id="sunGlow" cx=".8" cy=".06" r="1">
+            <stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/>
+            <stop offset=".45" stop-color="#fff3c4" stop-opacity=".15"/>
+            <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+          <radialGradient id="vignetteGrad" cx=".5" cy=".46" r=".78">
+            <stop offset=".62" stop-color="rgba(10,30,24,0)"/>
+            <stop offset="1" stop-color="rgba(10,30,24,.34)"/></radialGradient>
+          <pattern id="grassTex" width="52" height="38" patternUnits="userSpaceOnUse">
+            <g stroke-linecap="round" fill="none">
+              <path d="M6,36 q-2,-13 -6,-19 M14,37 q1,-14 5,-21 M24,36 q-1,-11 -5,-16 M34,37 q2,-15 7,-22 M45,36 q0,-12 -4,-18" stroke="#2e7d46" stroke-width="3"/>
+              <path d="M10,37 q2,-10 6,-15 M29,37 q-2,-12 -6,-17 M40,37 q3,-11 7,-15" stroke="#7ed08a" stroke-width="2.4"/>
+            </g>
+            <ellipse cx="18" cy="24" rx="9" ry="4" fill="rgba(24,80,40,.25)"/>
+            <ellipse cx="42" cy="12" rx="8" ry="3.6" fill="rgba(190,240,170,.22)"/>
+          </pattern>
+          <pattern id="plankTex" width="160" height="100" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke-linecap="round">
+              <path d="M0,26 Q40,20 80,26 T160,24" stroke="rgba(122,74,33,.4)" stroke-width="3"/>
+              <path d="M0,58 Q44,64 86,57 T160,60" stroke="rgba(122,74,33,.32)" stroke-width="2.6"/>
+              <path d="M0,84 Q50,78 96,85 T160,82" stroke="rgba(255,224,170,.35)" stroke-width="3"/>
+              <path d="M0,10 Q60,15 160,8" stroke="rgba(255,224,170,.28)" stroke-width="2.4"/>
+            </g>
+            <ellipse cx="112" cy="42" rx="10" ry="5.5" fill="none" stroke="rgba(100,58,24,.5)" stroke-width="2.6"/>
+            <ellipse cx="112" cy="42" rx="4" ry="2.2" fill="rgba(100,58,24,.45)"/>
+          </pattern>
+          <pattern id="fabricTex" width="13" height="13" patternUnits="userSpaceOnUse">
+            <path d="M0,3 H13 M0,9 H13" stroke="rgba(255,255,255,.07)" stroke-width="2.4"/>
+            <path d="M3,0 V13 M9,0 V13" stroke="rgba(0,0,0,.09)" stroke-width="2.4"/>
+          </pattern>
+          <pattern id="tileTex" width="36" height="36" patternUnits="userSpaceOnUse">
+            <rect width="36" height="36" fill="none" stroke="rgba(95,138,124,.55)" stroke-width="2.4"/>
+            <rect x="2" y="2" width="14" height="9" fill="rgba(255,255,255,.35)"/>
+          </pattern>
+          <pattern id="rugTex" width="46" height="46" patternUnits="userSpaceOnUse">
+            <path d="M23,4 L42,23 L23,42 L4,23 Z" fill="none" stroke="rgba(255,210,120,.4)" stroke-width="2.6"/>
+            <circle cx="23" cy="23" r="3.4" fill="rgba(255,210,120,.45)"/>
+          </pattern>
+        </defs>
         <!-- garden -->
-        <rect width="640" height="190" fill="#57b368"/>
+        <rect width="640" height="190" fill="url(#grassGrad)"/>
+        <rect class="q-detail" width="640" height="190" fill="url(#grassTex)"/>
         <g fill="#3f9150" opacity=".7">
           <ellipse cx="90" cy="140" rx="90" ry="30"/><ellipse cx="330" cy="66" rx="120" ry="34"/>
           <ellipse cx="570" cy="150" rx="90" ry="28"/>
@@ -1103,10 +1257,10 @@
         <circle cx="392" cy="96" r="7" fill="#fff"/><circle cx="620" cy="110" r="6" fill="#ffb020"/></g>
         <!-- tree + bush -->
         <rect x="98" y="78" width="24" height="52" rx="9" fill="#7a4a21"/>
-        <circle cx="110" cy="72" r="52" fill="#2e7d46"/>
-        <circle cx="76" cy="92" r="34" fill="#359754"/><circle cx="146" cy="92" r="34" fill="#359754"/>
+        <circle cx="110" cy="72" r="52" fill="url(#canopyGrad)"/>
+        <circle cx="76" cy="92" r="34" fill="url(#canopyGrad)"/><circle cx="146" cy="92" r="34" fill="url(#canopyGrad)"/><g class="q-detail" fill="rgba(220,255,205,.5)"><circle cx="92" cy="48" r="9"/><circle cx="126" cy="40" r="7"/><circle cx="66" cy="78" r="6"/><circle cx="150" cy="74" r="6"/></g>
         <circle cx="94" cy="58" r="7" fill="#ff5a4e"/><circle cx="132" cy="80" r="7" fill="#ff5a4e"/><circle cx="112" cy="98" r="6" fill="#ffb020"/>
-        <ellipse cx="522" cy="96" rx="66" ry="38" fill="#2e7d46"/>
+        <ellipse cx="522" cy="96" rx="66" ry="38" fill="url(#canopyGrad)"/>
         <ellipse cx="492" cy="82" rx="38" ry="27" fill="#359754"/><ellipse cx="552" cy="82" rx="38" ry="27" fill="#359754"/>
         <circle cx="506" cy="92" r="6" fill="#ff8fb2"/><circle cx="540" cy="104" r="6" fill="#ffb020"/>
         <!-- path to door -->
@@ -1121,13 +1275,14 @@
         <rect x="512" y="158" width="10" height="42" fill="#7a4a21"/>
         <path d="M516,192 L574,228 L560,244 L512,208 Z" fill="#a9713d" stroke="#7a4a21" stroke-width="4"/>
         <!-- interior floor -->
-        <rect y="192" width="640" height="608" fill="#c98d5a"/>
+        <rect y="192" width="640" height="608" fill="url(#floorGrad)"/>
+        <rect class="q-detail" y="192" width="640" height="608" fill="url(#plankTex)"/>
         <g stroke="#a9713d" stroke-width="4" opacity=".55">
           <path d="M0,292 H640 M0,392 H640 M0,492 H640 M0,592 H640 M0,692 H640"/>
           <path d="M160,192 V292 M420,192 V292 M90,292 V392 M330,292 V392 M560,292 V392 M210,492 V592 M470,592 V692"/>
         </g>
         <!-- kitchen -->
-        <rect x="8" y="192" width="216" height="66" fill="#dff5ee"/>
+        <rect x="8" y="192" width="216" height="66" fill="#dff5ee"/><rect class="q-detail" x="8" y="192" width="216" height="66" fill="url(#tileTex)"/>
         <rect x="14" y="200" width="204" height="54" rx="10" fill="#8fb8aa"/>
         <rect x="26" y="210" width="72" height="34" rx="8" fill="#5f8a7c"/>
         <circle cx="140" cy="218" r="13" fill="#17352e"/><circle cx="178" cy="218" r="13" fill="#17352e"/>
@@ -1153,14 +1308,14 @@
           <rect x="52" y="452" width="36" height="36" rx="10"/><rect x="236" y="452" width="36" height="36" rx="10"/>
           <rect x="130" y="400" width="36" height="36" rx="10"/><rect x="130" y="542" width="36" height="36" rx="10"/>
         </g>
-        <rect x="78" y="438" width="158" height="96" rx="24" fill="#a9713d" stroke="#7a4a21" stroke-width="6"/>
+        <rect x="78" y="438" width="158" height="96" rx="24" fill="url(#woodGrad)" stroke="#7a4a21" stroke-width="6"/><rect class="q-detail" x="78" y="438" width="158" height="96" rx="24" fill="url(#plankTex)" opacity=".55"/>
         <ellipse cx="157" cy="486" rx="52" ry="30" fill="#c98d5a"/>
         <circle cx="128" cy="478" r="17" fill="#fff"/><circle cx="188" cy="496" r="17" fill="#fff"/>
         <circle cx="128" cy="478" r="9" fill="#ffb020"/><circle cx="188" cy="496" r="9" fill="#ff5a4e"/>
         <!-- rug + couch + coffee table -->
-        <ellipse cx="386" cy="560" rx="212" ry="118" fill="#12808a" opacity=".8"/>
+        <ellipse cx="386" cy="560" rx="212" ry="118" fill="#12808a" opacity=".8"/><ellipse class="q-detail" cx="386" cy="560" rx="212" ry="118" fill="url(#rugTex)" opacity=".8"/>
         <ellipse cx="386" cy="560" rx="178" ry="94" fill="none" stroke="#ffb020" stroke-width="6" stroke-dasharray="16 13"/>
-        <rect x="252" y="436" width="268" height="108" rx="34" fill="#0b5a62"/>
+        <rect x="252" y="436" width="268" height="108" rx="34" fill="url(#couchGrad)"/><rect class="q-detail" x="252" y="436" width="268" height="108" rx="34" fill="url(#fabricTex)"/><rect class="q-detail" x="262" y="442" width="248" height="16" rx="8" fill="rgba(255,255,255,.16)"/>
         <rect x="272" y="452" width="104" height="66" rx="22" fill="#12808a"/>
         <rect x="388" y="452" width="104" height="66" rx="22" fill="#12808a"/>
         <rect x="252" y="500" width="268" height="44" rx="20" fill="#15919c"/>
@@ -1173,7 +1328,7 @@
         <path d="M352,584 h52 q-6,24 -26,24 q-20,0 -26,-24 Z" fill="#ff5a4e"/>
         <g fill="#fff3c4"><circle cx="364" cy="582" r="9"/><circle cx="380" cy="576" r="10"/><circle cx="396" cy="582" r="9"/></g>
         <!-- armchair, shelf, plant, toys, TV -->
-        <rect x="532" y="436" width="92" height="96" rx="28" fill="#8a2440"/>
+        <rect x="532" y="436" width="92" height="96" rx="28" fill="#8a2440"/><rect class="q-detail" x="532" y="436" width="92" height="96" rx="28" fill="url(#fabricTex)"/>
         <rect x="550" y="452" width="56" height="52" rx="18" fill="#a92f4f"/>
         <rect x="532" y="492" width="92" height="40" rx="17" fill="#b83a5c"/>
         <rect x="592" y="560" width="48" height="132" fill="#7a4a21"/>
@@ -1190,6 +1345,25 @@
         <g stroke="#2e7d46" stroke-width="11" stroke-linecap="round" fill="none">
           <path d="M580,748 Q552,706 528,700 M580,748 Q580,700 566,682 M580,748 Q606,706 632,700"/>
         </g>
+        <g class="q-detail" pointer-events="none">
+          <ellipse cx="392" cy="556" rx="196" ry="34" fill="url(#softShadow)"/>
+          <ellipse cx="392" cy="640" rx="118" ry="24" fill="url(#softShadow)"/>
+          <ellipse cx="160" cy="546" rx="112" ry="26" fill="url(#softShadow)"/>
+          <ellipse cx="580" cy="542" rx="66" ry="20" fill="url(#softShadow)"/>
+          <ellipse cx="116" cy="140" rx="76" ry="20" fill="url(#softShadow)"/>
+          <ellipse cx="524" cy="140" rx="78" ry="20" fill="url(#softShadow)"/>
+          <ellipse cx="52" cy="362" rx="58" ry="16" fill="url(#softShadow)"/>
+          <ellipse cx="320" cy="796" rx="150" ry="20" fill="url(#softShadow)"/>
+          <polygon class="light-shaft" points="452,196 512,196 596,420 500,452" fill="#fff3c4" opacity=".2"/>
+          <polygon class="light-shaft" points="0,196 210,196 330,470 90,520" fill="#fff8dc" opacity=".13"/>
+          <g fill="#fff8dc">
+            <circle class="dust-mote" cx="300" cy="300" r="3" opacity=".7"/>
+            <circle class="dust-mote" cx="420" cy="380" r="2.4" opacity=".6" style="animation-delay:-2s"/>
+            <circle class="dust-mote" cx="180" cy="430" r="2.6" opacity=".55" style="animation-delay:-4s"/>
+            <circle class="dust-mote" cx="520" cy="300" r="2.2" opacity=".6" style="animation-delay:-1s"/>
+            <circle class="dust-mote" cx="350" cy="560" r="2.8" opacity=".5" style="animation-delay:-3s"/>
+          </g>
+        </g>
         <g id="dustLayer"></g>
 
         <!-- fleeing man -->
@@ -1205,15 +1379,15 @@
               <ellipse cx="22" cy="-2" rx="14" ry="7" fill="#fff" stroke="#c9d8d2" stroke-width="3"/></g>
             <g class="arm arm-a"><path d="M-24,-64 Q-44,-44 -40,-22" fill="none" stroke="var(--man-skin,#f0bd93)" stroke-width="16" stroke-linecap="round"/></g>
             <g class="arm arm-b"><path d="M24,-64 Q44,-82 52,-62" fill="none" stroke="var(--man-skin,#f0bd93)" stroke-width="16" stroke-linecap="round"/></g>
-            <path d="M-27,-76 Q0,-90 27,-76 L23,-32 Q0,-23 -23,-32 Z" class="man-shirt"/>
+            <path d="M-27,-76 Q0,-90 27,-76 L23,-32 Q0,-23 -23,-32 Z" class="man-shirt"/><path class="cloth-fold q-detail" d="M-16,-66 Q-10,-50 -14,-36 M14,-68 Q9,-52 13,-38 M-4,-72 Q0,-56 -3,-40"/><path class="q-detail" d="M-24,-74 Q0,-86 24,-74" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3.4" stroke-linecap="round"/>
             <circle cx="0" cy="-102" r="29" class="man-skin"/>
             <circle cx="-28" cy="-99" r="8" class="man-skin"/><circle cx="28" cy="-99" r="8" class="man-skin"/>
-            <path d="M-29,-108 Q-27,-136 0,-138 Q27,-136 29,-108 Q15,-124 0,-124 Q-17,-124 -29,-108 Z" class="man-hair"/>
+            <path d="M-29,-108 Q-27,-136 0,-138 Q27,-136 29,-108 Q15,-124 0,-124 Q-17,-124 -29,-108 Z" class="man-hair"/><g class="q-detail" fill="none" stroke-linecap="round"><path class="hair-strand" d="M-22,-122 Q-12,-132 -2,-133 M-16,-116 Q-6,-126 6,-127 M-6,-112 Q4,-120 16,-119" stroke="rgba(0,0,0,.4)" stroke-width="2.6"/><path class="hair-strand" d="M-24,-126 Q-14,-135 -4,-136 M2,-131 Q12,-130 20,-122" stroke="rgba(255,220,180,.4)" stroke-width="2.2"/></g>
             <path d="M-21,-84 Q0,-64 21,-84 Q17,-62 0,-62 Q-17,-62 -21,-84 Z" class="man-beard"/>
             <circle cx="-11" cy="-103" r="7.4" fill="#fff"/><circle cx="12" cy="-103" r="7.4" fill="#fff"/>
             <circle cx="-7" cy="-103" r="3.6" fill="#17352e"/><circle cx="16" cy="-103" r="3.6" fill="#17352e"/>
             <path d="M-20,-118 l17,6 M20,-118 l-17,6" stroke="#17352e" stroke-width="5" stroke-linecap="round"/>
-            <ellipse cx="1" cy="-80" rx="8" ry="10" fill="#7a2e22"/>
+            <path class="q-detail" d="M2,-96 q5,7 -1,11" fill="none" stroke="rgba(160,95,55,.75)" stroke-width="3" stroke-linecap="round"/><circle class="q-detail" cx="-19" cy="-88" r="6" fill="rgba(255,140,110,.4)"/><ellipse cx="1" cy="-80" rx="8" ry="10" fill="#7a2e22"/>
             <circle cx="21" cy="-90" r="9" fill="#f2543f"/><circle cx="21" cy="-92" r="4.6" fill="#ffec9e"/>
             <g class="sweat-drops" fill="#57b8e8">
               <path d="M-38,-122 q-8,15 0,22 q8,-7 0,-22"/>
@@ -1233,9 +1407,9 @@
               <ellipse cx="22" cy="-2" rx="14" ry="7" fill="#ffb020" stroke="#b97a00" stroke-width="3"/></g>
             <g class="arm arm-a"><path d="M-24,-64 Q-46,-52 -52,-32" fill="none" stroke="#f4c69c" stroke-width="15" stroke-linecap="round"/></g>
             <g class="arm arm-b"><path d="M24,-64 Q46,-78 54,-58" fill="none" stroke="#f4c69c" stroke-width="15" stroke-linecap="round"/></g>
-            <path d="M-26,-78 Q0,-92 26,-78 L33,-30 Q0,-19 -33,-30 Z" fill="#ff5a4e"/>
+            <path d="M-26,-78 Q0,-92 26,-78 L33,-30 Q0,-19 -33,-30 Z" fill="#ff5a4e"/><path class="cloth-fold q-detail" d="M-15,-68 Q-9,-50 -16,-34 M15,-68 Q9,-50 16,-34 M0,-74 Q2,-54 0,-36"/><path class="q-detail" d="M-23,-76 Q0,-88 23,-76" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3.4" stroke-linecap="round"/>
             <circle cx="0" cy="-104" r="28" fill="#f4c69c"/>
-            <path d="M-29,-110 Q-28,-140 1,-140 Q29,-138 28,-108 Q16,-128 -2,-126 Q-22,-124 -29,-110 Z" fill="#3a2114"/>
+            <path d="M-29,-110 Q-28,-140 1,-140 Q29,-138 28,-108 Q16,-128 -2,-126 Q-22,-124 -29,-110 Z" fill="#3a2114"/><g class="hair-sway q-detail" fill="none" stroke-linecap="round"><path class="hair-strand" d="M-24,-122 Q-30,-92 -26,-58 M24,-122 Q30,-92 26,-58 M-14,-132 Q-18,-100 -15,-70 M14,-132 Q18,-100 15,-70" stroke="rgba(0,0,0,.45)" stroke-width="2.8"/><path class="hair-strand" d="M-20,-128 Q-25,-98 -21,-66 M20,-128 Q25,-98 21,-66" stroke="rgba(255,205,160,.35)" stroke-width="2.2"/></g>
             <circle cx="-11" cy="-105" r="7.2" fill="#fff"/><circle cx="12" cy="-105" r="7.2" fill="#fff"/>
             <circle cx="-7" cy="-105" r="3.5" fill="#17352e"/><circle cx="16" cy="-105" r="3.5" fill="#17352e"/>
             <path d="M-21,-120 l18,6 M21,-120 l-18,6" stroke="#17352e" stroke-width="5" stroke-linecap="round"/>
@@ -1244,6 +1418,8 @@
             <circle cx="20" cy="-92" r="6.6" fill="#ff9d8a" opacity=".65"/>
           </g>
         </g>
+        <rect class="q-detail" width="640" height="800" fill="url(#sunGlow)" pointer-events="none"/>
+        <rect width="640" height="800" fill="url(#vignetteGrad)" pointer-events="none"/>
       </svg>
       <div class="intro-bubble" id="chaseBubble"><span class="who" id="chaseWho"></span><span id="chaseText"></span></div>
       <div class="intro-caption" id="chaseCaption"></div>
@@ -5695,6 +5871,85 @@ function updateFaceFX(shake){
   apply3D(dx,dy,tilt);
 }
 
+/* ================= graphics quality: auto / high / medium =================
+   High = max realism the phone can carry (pore-level skin, strand hair,
+   soft shadows, cinematic light, full particles). Auto starts from the
+   device's cores/memory and watches real frame times during play and the
+   chase: sustained slow frames drop it to medium on their own, so the
+   game never stutters mid-pinch. Manual high/medium always win. */
+const QUALITY={mode:"auto",tier:"high",ema:16.7,slowMs:0,autoDropped:false};
+function detectTier(){
+  const cores=navigator.hardwareConcurrency||4;
+  const mem=navigator.deviceMemory||4;
+  const save=!!(navigator.connection&&navigator.connection.saveData);
+  return (save||cores<=4||mem<=3)?"medium":"high";
+}
+QUALITY.tier=detectTier();
+const qHigh=()=>QUALITY.tier==="high";
+const qDprCap=()=>qHigh()?2:1.3;
+const qParticleScale=()=>qHigh()?1:.55;
+function renderQualityUI(){
+  document.querySelectorAll("[data-quality]").forEach(b=>{
+    const sel=b.dataset.quality===QUALITY.mode;
+    b.classList.toggle("sel",sel);
+    b.setAttribute("aria-pressed",sel);
+  });
+  const st=$("qualityStatus");
+  if (st) st.textContent=QUALITY.mode==="auto"
+    ? (qHigh()?"אוטומטי · גבוהה":"אוטומטי · בינונית"+(QUALITY.autoDropped?" · הורד לביצועים":""))
+    : (qHigh()?"גבוהה":"בינונית");
+}
+function applyQuality(){
+  document.body.classList.toggle("q-high",qHigh());
+  document.body.classList.toggle("q-medium",!qHigh());
+  if (GL3D.renderer){
+    GL3D.renderer.setPixelRatio(Math.min(qDprCap(),window.devicePixelRatio||1));
+    if (GL3D.keyLight){
+      const sz=qHigh()?1024:512;
+      if (GL3D.keyLight.shadow.mapSize.x!==sz){
+        GL3D.keyLight.shadow.mapSize.set(sz,sz);
+        if (GL3D.keyLight.shadow.map){
+          GL3D.keyLight.shadow.map.dispose();
+          GL3D.keyLight.shadow.map=null;
+        }
+      }
+    }
+    if (GL3D.hairStrands)
+      GL3D.hairStrands.geometry.setDrawRange(0,
+        qHigh()?GL3D.hairStrandCount:Math.floor(GL3D.hairStrandCount*.36));
+    size3D();
+  }
+  renderQualityUI();
+}
+function setQualityMode(mode,user){
+  QUALITY.mode=mode;
+  QUALITY.autoDropped=false; QUALITY.slowMs=0; QUALITY.ema=16.7;
+  QUALITY.tier=mode==="auto"?detectTier():mode;
+  applyQuality();
+  if (user){
+    clickSnd();
+    toast("איכות גרפיקה",
+      mode==="auto"?"אוטומטי — מתאים את עצמו לטלפון תוך כדי משחק."
+      : mode==="high"?"גבוהה — ריאליזם מקסימלי: עור, שיער, צללים ותאורה."
+      : "בינונית — חלק ומהיר, עדיין תלת־ממדי ומציאותי.");
+  }
+}
+function perfSample(frameMs){
+  if (!frameMs||frameMs>250||document.hidden) return;
+  QUALITY.ema=QUALITY.ema*.92+frameMs*.08;
+  if (QUALITY.mode!=="auto"||!qHigh()) return;
+  if (QUALITY.ema>25){
+    QUALITY.slowMs+=frameMs;
+    if (QUALITY.slowMs>2600){
+      QUALITY.tier="medium"; QUALITY.autoDropped=true; QUALITY.slowMs=0;
+      applyQuality();
+      toast("האיכות הותאמה לטלפון",
+        "עברנו לאיכות בינונית כדי שהמשחק ירוץ חלק. אפשר לשנות בתפריט או בהשהיה.");
+    }
+  } else QUALITY.slowMs=Math.max(0,QUALITY.slowMs-frameMs*2);
+}
+document.body.classList.add(qHigh()?"q-high":"q-medium");
+
 /* ================= 3D face: Vitruvian (CC0) via three.js, 2D face is the fallback ================= */
 const FX3D = { blush:[...document.querySelectorAll(".blush3d")],
                sweat:[...document.querySelectorAll(".sweat3d")],
@@ -5703,6 +5958,8 @@ const GL3D = { ready:false, loading:false, failed:false, renderer:null, scene:nu
   head:null, inner:null, morphMeshes:[], eyes:[], weights:{}, browL:null, browR:null, browMat:null,
   skinMat:null, scleraMats:[], shirtMat:null, collarMat:null, baseTint:null, red:null,
   hairMat:null, hairCap:null, hairTufts:null, hairSides:null, pimpleGroup:null, pimpleSrc:null,
+  keyLight:null, backdrop:null, hairStrands:null, hairStrandMat:null, hairStrandCount:0,
+  skinBump:null, haloTex:null,
   lastW:0, lastH:0 };
 function glStatus(t){ const el=$("glStatus"); if (el) el.textContent=t; }
 function updateGlBtn(){
@@ -5735,20 +5992,254 @@ function tubeFromPoints(pts,radius,mat){
   mesh.frustumCulled=false;
   return mesh;
 }
+/* ---- procedural realism textures (no downloads, generated once) ---- */
+function canvasTex(w,h,draw,repeat){
+  const c=document.createElement("canvas"); c.width=w; c.height=h;
+  draw(c.getContext("2d"),w,h);
+  const t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  if (repeat) t.repeat.set(repeat,repeat);
+  t.anisotropy=qHigh()?8:4;
+  return t;
+}
+/* skin micro-detail: pores + fine creases (bump) and an oiliness map
+   (roughness: dark = shiny T-zone film, light = matte cheeks) */
+function skinDetailMaps(){
+  const size=qHigh()?1024:512;
+  const bump=canvasTex(size,size,(x,s)=>{
+    x.fillStyle="#808080"; x.fillRect(0,0,s,s);
+    const rnd=seeded(1234567);
+    for (let i=0;i<240;i++){ /* soft tonal blotches */
+      const px=rnd()*s,py=rnd()*s,r=10+rnd()*44;
+      const g=x.createRadialGradient(px,py,0,px,py,r);
+      g.addColorStop(0,rnd()<.5?"rgba(92,92,92,.20)":"rgba(192,192,192,.18)");
+      g.addColorStop(1,"rgba(128,128,128,0)");
+      x.fillStyle=g; x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+    }
+    const pores=qHigh()?30000:14000;
+    for (let i=0;i<pores;i++){
+      const px=rnd()*s,py=rnd()*s,r=.6+rnd()*1.8;
+      x.fillStyle=rnd()<.55?"rgba(48,48,48,.55)":"rgba(208,208,208,.45)";
+      x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+    }
+    x.strokeStyle="rgba(68,68,68,.30)"; x.lineWidth=.8;
+    for (let i=0;i<1100;i++){ /* fine skin lines */
+      const px=rnd()*s,py=rnd()*s,a=rnd()*6.28,l=4+rnd()*15;
+      x.beginPath(); x.moveTo(px,py);
+      x.quadraticCurveTo(px+Math.cos(a)*l*.5,py+Math.sin(a)*l*.5+2.2,
+                         px+Math.cos(a)*l,py+Math.sin(a)*l);
+      x.stroke();
+    }
+  },3);
+  const rough=canvasTex(size,size,(x,s)=>{
+    x.fillStyle="#9c9c9c"; x.fillRect(0,0,s,s);
+    const rnd=seeded(7654321);
+    for (let i=0;i<460;i++){ /* oily patches shine under the key light */
+      const px=rnd()*s,py=rnd()*s,r=12+rnd()*58;
+      const g=x.createRadialGradient(px,py,0,px,py,r);
+      g.addColorStop(0,"rgba(34,34,34,.78)");
+      g.addColorStop(1,"rgba(34,34,34,0)");
+      x.fillStyle=g; x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+    }
+    for (let i=0;i<6000;i++){
+      x.fillStyle=rnd()<.5?"rgba(58,58,58,.35)":"rgba(214,214,214,.30)";
+      x.fillRect(rnd()*s,rnd()*s,1.7,1.7);
+    }
+  },3);
+  return {bump,rough};
+}
+function hairBumpTex(){
+  return canvasTex(512,512,(x,s)=>{
+    x.fillStyle="#808080"; x.fillRect(0,0,s,s);
+    const rnd=seeded(424242);
+    for (let i=0;i<2600;i++){
+      const px=rnd()*s,py=rnd()*s,l=26+rnd()*60,wob=(rnd()-.5)*10;
+      x.strokeStyle=rnd()<.5?"rgba(40,40,40,.6)":"rgba(215,215,215,.55)";
+      x.lineWidth=.9+rnd()*1.3;
+      x.beginPath(); x.moveTo(px,py);
+      x.quadraticCurveTo(px+wob,py+l*.55,px+wob*.4,py+l);
+      x.stroke();
+    }
+  },4);
+}
+function fabricBumpTex(){
+  return canvasTex(256,256,(x,s)=>{
+    x.fillStyle="#808080"; x.fillRect(0,0,s,s);
+    for (let i=0;i<s;i+=4){
+      x.fillStyle=i%8?"rgba(60,60,60,.5)":"rgba(200,200,200,.5)";
+      x.fillRect(i,0,2,s); x.fillRect(0,i,s,2);
+    }
+  },6);
+}
+/* bathroom backdrop behind the head: tiles, a bright window, shelf
+   silhouettes and bokeh — the head casts a soft shadow onto it */
+function backdropTex(){
+  const t=canvasTex(1024,1024,(x,s)=>{
+    const g=x.createLinearGradient(0,0,0,s);
+    g.addColorStop(0,"#e9f6ef"); g.addColorStop(.55,"#c4e6d8"); g.addColorStop(1,"#93c4ae");
+    x.fillStyle=g; x.fillRect(0,0,s,s);
+    x.strokeStyle="rgba(110,160,145,.5)"; x.lineWidth=3;
+    for (let i=0;i<=s;i+=86){
+      x.beginPath(); x.moveTo(i,0); x.lineTo(i,s); x.stroke();
+      x.beginPath(); x.moveTo(0,i); x.lineTo(s,i); x.stroke();
+    }
+    /* window with daylight, upper left */
+    const wg=x.createRadialGradient(240,240,30,240,240,430);
+    wg.addColorStop(0,"rgba(255,250,224,.98)");
+    wg.addColorStop(.55,"rgba(255,244,200,.55)");
+    wg.addColorStop(1,"rgba(255,244,200,0)");
+    x.fillStyle=wg; x.fillRect(0,0,s,s);
+    x.fillStyle="rgba(255,252,236,.92)";
+    x.beginPath(); x.roundRect(96,84,300,392,26); x.fill();
+    x.strokeStyle="rgba(122,90,55,.85)"; x.lineWidth=15;
+    x.beginPath(); x.roundRect(96,84,300,392,26); x.stroke();
+    x.lineWidth=10;
+    x.beginPath(); x.moveTo(246,84); x.lineTo(246,476);
+    x.moveTo(96,280); x.lineTo(396,280); x.stroke();
+    /* shelf with bottles, right side, softly out of focus */
+    x.fillStyle="rgba(90,130,118,.55)";
+    x.beginPath(); x.roundRect(700,470,300,20,9); x.fill();
+    const bottle=(bx,bw,bh,col)=>{ x.fillStyle=col;
+      x.beginPath(); x.roundRect(bx,470-bh,bw,bh,12); x.fill();
+      x.beginPath(); x.roundRect(bx+bw*.32,470-bh-26,bw*.36,30,7); x.fill(); };
+    bottle(724,52,128,"rgba(255,150,130,.75)");
+    bottle(792,44,102,"rgba(120,200,235,.75)");
+    bottle(852,58,146,"rgba(255,205,110,.8)");
+    bottle(926,42,94,"rgba(150,225,180,.75)");
+    /* plant silhouette, lower right */
+    x.strokeStyle="rgba(46,110,70,.65)"; x.lineWidth=15; x.lineCap="round";
+    for (let i=0;i<6;i++){
+      const a=-.4-i*.34;
+      x.beginPath(); x.moveTo(900,1024);
+      x.quadraticCurveTo(900+Math.sin(a)*150,860,900+Math.sin(a)*235,760-Math.cos(a)*60);
+      x.stroke();
+    }
+    /* bokeh */
+    const rnd=seeded(98765);
+    for (let i=0;i<42;i++){
+      const px=rnd()*s,py=rnd()*s,r=7+rnd()*30;
+      const bg=x.createRadialGradient(px,py,0,px,py,r);
+      bg.addColorStop(0,"rgba(255,255,246,.5)");
+      bg.addColorStop(1,"rgba(255,255,246,0)");
+      x.fillStyle=bg; x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+    }
+    const vg=x.createRadialGradient(512,470,300,512,512,780);
+    vg.addColorStop(0,"rgba(20,50,42,0)");
+    vg.addColorStop(1,"rgba(20,50,42,.34)");
+    x.fillStyle=vg; x.fillRect(0,0,s,s);
+  });
+  t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;
+  t.colorSpace=THREE.SRGBColorSpace;
+  return t;
+}
+function haloTexture(){
+  if (GL3D.haloTex) return GL3D.haloTex;
+  const t=canvasTex(256,256,(x,s)=>{
+    const g=x.createRadialGradient(128,128,8,128,128,128);
+    g.addColorStop(0,"rgba(226,52,30,.62)");
+    g.addColorStop(.45,"rgba(226,52,30,.34)");
+    g.addColorStop(.75,"rgba(226,52,30,.10)");
+    g.addColorStop(1,"rgba(226,52,30,0)");
+    x.fillStyle=g; x.fillRect(0,0,s,s);
+    const rnd=seeded(13579);
+    for (let i=0;i<130;i++){ /* broken capillaries */
+      const a=rnd()*6.28,r0=30+rnd()*40,r1=r0+22+rnd()*52;
+      x.strokeStyle="rgba(196,32,20,.4)"; x.lineWidth=1.1;
+      x.beginPath();
+      x.moveTo(128+Math.cos(a)*r0,128+Math.sin(a)*r0);
+      x.quadraticCurveTo(128+Math.cos(a+.22)*(r0+r1)/2,128+Math.sin(a+.22)*(r0+r1)/2,
+                         128+Math.cos(a)*r1,128+Math.sin(a)*r1);
+      x.stroke();
+    }
+  });
+  t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;
+  GL3D.haloTex=t;
+  return t;
+}
+/* thousands of individual hair strands flowing over the cap, drawn as
+   line segments with per-strand brightness; medium tier draws a subset */
+function buildHairStrands(inner){
+  const N=2600, SEG=2;
+  const pos=new Float32Array(N*SEG*2*3);
+  const col=new Float32Array(N*SEG*2*3);
+  const rnd=seeded(24680);
+  const C={x:0,y:1.660,z:-0.019}, R={x:0.0985,y:0.118,z:0.109};
+  const tilt=-0.34, ct=Math.cos(tilt), st=Math.sin(tilt);
+  let v=0;
+  for (let i=0;i<N;i++){
+    const az=(rnd()*2-1)*Math.PI;              /* 0 = front hairline */
+    const front=Math.cos(az);
+    const phiMax=front>0 ? 0.92+0.34*Math.abs(Math.sin(az)) : 1.88;
+    const phi=phiMax*Math.pow(rnd(),0.72);
+    const dx=Math.sin(phi)*Math.sin(az), dy=Math.cos(phi), dz=Math.sin(phi)*Math.cos(az);
+    let px=C.x+dx*R.x, py=C.y+dy*R.y, pz=C.z+dz*R.z;
+    /* match the cap's backward tilt */
+    const ry=py-C.y, rz=pz-C.z;
+    py=C.y+ry*ct-rz*st; pz=C.z+ry*st+rz*ct;
+    /* flow: away from the crown, swept back, drooping with gravity */
+    let fx=dx*.85, fy=dy-.55, fz=dz*.85-.5;
+    const fl=Math.hypot(fx,fy,fz)||1; fx/=fl; fy/=fl; fz/=fl;
+    const len=0.02+rnd()*0.026+(front<0?0.012:0);
+    const curl=(rnd()-.5)*0.008;
+    const mx=px+fx*len*.52+dx*.0035, my=py+fy*len*.52+dy*.0035, mz=pz+fz*len*.52+dz*.0035;
+    const ex=px+fx*len+curl, ey=py+fy*len-len*.38, ez=pz+fz*len;
+    const bright=0.42+rnd()*0.62;              /* vertex colour = shade */
+    const warm=0.92+rnd()*0.14;
+    const pts=[[px,py,pz],[mx,my,mz],[mx,my,mz],[ex,ey,ez]];
+    for (let k=0;k<4;k++){
+      pos[v*3]=pts[k][0]; pos[v*3+1]=pts[k][1]; pos[v*3+2]=pts[k][2];
+      const b=bright*(k<2?0.78:1);
+      col[v*3]=Math.min(1,b*warm); col[v*3+1]=b*0.94; col[v*3+2]=b*0.86;
+      v++;
+    }
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+  GL3D.hairStrandMat=new THREE.LineBasicMaterial({
+    vertexColors:true,transparent:true,opacity:.88});
+  GL3D.hairStrands=new THREE.LineSegments(geo,GL3D.hairStrandMat);
+  GL3D.hairStrands.frustumCulled=false;
+  GL3D.hairStrandCount=v;
+  geo.setDrawRange(0,qHigh()?v:Math.floor(v*.36));
+  inner.add(GL3D.hairStrands);
+}
 function buildFaceExtras(inner){
   /* the CC0 head ships bald and brow-less: add brows (they carry the anger),
      lashes, shoulders and a collar in the character's colours */
-  GL3D.browMat=new THREE.MeshStandardMaterial({color:0x3a2415,roughness:.92,envMapIntensity:.4});
+  GL3D.browMat=new THREE.MeshPhysicalMaterial({color:0x3a2415,roughness:.72,
+    sheen:.6,sheenRoughness:.55,sheenColor:new THREE.Color(0x8a5a34),envMapIntensity:.5});
   const mkBrow=side=>{
     const pts=[[-0.0235,-0.001,0.009],[-0.014,0.003,0.006],[0,0.005,0.002],
                [0.014,0.002,-0.004],[0.0235,-0.004,-0.012]]
       .map(p=>[side*p[0],p[1],p[2]]);
-    const m=tubeFromPoints(pts,0.0039,GL3D.browMat);
+    const grp=new THREE.Group();
+    const m=tubeFromPoints(pts,0.0036,GL3D.browMat);
     m.scale.set(1,0.7,0.55);
-    m.position.set(side*0.0345,1.657,0.062);
-    m.userData={x:side*0.0345,y:1.657};
-    inner.add(m);
-    return m;
+    grp.add(m);
+    /* individual brow hairs angled along the brow */
+    const rnd=seeded(side>0?777:888), HN=150;
+    const hp=new Float32Array(HN*2*3), hc=new Float32Array(HN*2*3);
+    for (let i=0;i<HN;i++){
+      const t=rnd(), bx=side*(-0.0235+0.047*t);
+      const by=0.0045*Math.sin(t*Math.PI)-0.002*t+(rnd()-.5)*0.0035;
+      const bz=0.0095-0.02*t+(rnd()-.5)*0.002;
+      const ang=side*(0.5+0.7*t), hl=0.0035+rnd()*0.003;
+      hp.set([bx,by,bz,bx+Math.sin(ang)*hl,by+Math.cos(ang)*hl*.62,bz+0.0012],i*6);
+      const b=0.5+rnd()*0.55;
+      hc.set([b,b*.94,b*.86,b,b*.94,b*.86],i*6);
+    }
+    const hg=new THREE.BufferGeometry();
+    hg.setAttribute("position",new THREE.BufferAttribute(hp,3));
+    hg.setAttribute("color",new THREE.BufferAttribute(hc,3));
+    const hairs=new THREE.LineSegments(hg,
+      new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.9}));
+    hairs.frustumCulled=false;
+    grp.add(hairs);
+    grp.position.set(side*0.0345,1.657,0.062);
+    grp.userData={x:side*0.0345,y:1.657};
+    inner.add(grp);
+    return grp;
   };
   GL3D.browL=mkBrow(-1); GL3D.browR=mkBrow(1);
   [-1,1].forEach(side=>{
@@ -5763,7 +6254,10 @@ function buildFaceExtras(inner){
   });
   /* hair: the model ships bald. A tilted cap + tufts (spiky/wavy/grey) or
      side patches only (bald), coloured per character in applyChar3D. */
-  GL3D.hairMat=new THREE.MeshStandardMaterial({color:0x4a2c17,roughness:.94,envMapIntensity:.45});
+  GL3D.hairMat=new THREE.MeshPhysicalMaterial({color:0x4a2c17,roughness:.6,
+    bumpMap:hairBumpTex(),bumpScale:.5,clearcoat:.22,clearcoatRoughness:.5,
+    sheen:.85,sheenRoughness:.45,sheenColor:new THREE.Color(0xa06a3a),envMapIntensity:.65});
+  if ("anisotropy" in GL3D.hairMat) GL3D.hairMat.anisotropy=.6;
   const hairGeo=new THREE.SphereGeometry(1,40,26,0,Math.PI*2,0,Math.PI*.55);
   { /* gentle noise so the cap reads as hair, not a helmet */
     const pos=hairGeo.attributes.position, v=new THREE.Vector3();
@@ -5779,7 +6273,9 @@ function buildFaceExtras(inner){
   GL3D.hairCap.position.set(0,1.660,-0.019);
   GL3D.hairCap.rotation.x=-0.34;
   GL3D.hairCap.frustumCulled=false;
+  GL3D.hairCap.castShadow=true;
   inner.add(GL3D.hairCap);
+  buildHairStrands(inner);
   GL3D.hairTufts=new THREE.Group();
   for (let i=0;i<11;i++){
     const a=(i/10-0.5)*1.7;
@@ -5814,10 +6310,16 @@ function buildFaceExtras(inner){
   });
   GL3D.pimpleGroup=new THREE.Group();
   inner.add(GL3D.pimpleGroup);
-  GL3D.shirtMat=new THREE.MeshStandardMaterial({color:0x12808a,roughness:.85,envMapIntensity:.4});
-  GL3D.collarMat=new THREE.MeshStandardMaterial({color:0x0b5a62,roughness:.85,envMapIntensity:.4});
+  const fabric=fabricBumpTex();
+  GL3D.shirtMat=new THREE.MeshPhysicalMaterial({color:0x12808a,roughness:.82,
+    bumpMap:fabric,bumpScale:.35,sheen:.5,sheenRoughness:.7,
+    sheenColor:new THREE.Color(0x9fd8dc),envMapIntensity:.45});
+  GL3D.collarMat=new THREE.MeshPhysicalMaterial({color:0x0b5a62,roughness:.82,
+    bumpMap:fabric,bumpScale:.35,sheen:.5,sheenRoughness:.7,
+    sheenColor:new THREE.Color(0x9fd8dc),envMapIntensity:.45});
   const sh=new THREE.Mesh(new THREE.SphereGeometry(1,36,22),GL3D.shirtMat);
   sh.scale.set(0.168,0.080,0.096); sh.position.set(0,1.426,0.004); sh.frustumCulled=false;
+  sh.castShadow=true;
   inner.add(sh);
 
 }
@@ -5829,6 +6331,10 @@ function applyChar3D(){
   if (GL3D.skinMat) GL3D.skinMat.color.copy(GL3D.baseTint);
   if (GL3D.browMat) GL3D.browMat.color.set(c.hairStyle==="grey"?"#bdbdbd":c.hair);
   if (GL3D.hairMat) GL3D.hairMat.color.set(c.hair);
+  if (GL3D.hairStrandMat){
+    GL3D.hairStrandMat.color.set(c.hairStyle==="grey"?"#d8d8d8":c.hair);
+    GL3D.hairStrands.visible=c.hairStyle!=="bald";
+  }
   if (GL3D.hairCap){
     const bald=c.hairStyle==="bald";
     GL3D.hairCap.visible=!bald;
@@ -5845,26 +6351,50 @@ function init3D(){
   if (!window.THREE || !THREE.GLTFLoader){ glFail(); return; }
   GL3D.loading=true; GL3D.failed=false;
   try{
-    const renderer=new THREE.WebGLRenderer({canvas:$("glCanvas"),antialias:true,alpha:true});
-    renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+    const renderer=new THREE.WebGLRenderer({canvas:$("glCanvas"),antialias:true,alpha:true,
+      powerPreference:"high-performance"});
+    renderer.setPixelRatio(Math.min(qDprCap(),window.devicePixelRatio||1));
     renderer.outputColorSpace=THREE.SRGBColorSpace;
     renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.26;
+    renderer.toneMappingExposure=1.18;
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(30,4/5,0.05,5);
     camera.position.set(0,1.620,0.588);
     camera.lookAt(0,1.620,0);
-    /* bright clinic lighting: strong warm key, cool fill, frontal beauty
-       light so the face never falls to near-black on a phone screen */
-    scene.add(new THREE.HemisphereLight(0xfff6ea,0x7fae9d,1.15));
-    const key=new THREE.DirectionalLight(0xfff1de,3.1);
-    key.position.set(0.35,1.98,0.80); scene.add(key);
-    const fill=new THREE.DirectionalLight(0xdceeff,1.5);
-    fill.position.set(-0.60,1.62,0.60); scene.add(fill);
-    const front=new THREE.DirectionalLight(0xffffff,1.35);
+    /* cinematic clinic light: warm key with a soft shadow, cool fill,
+       frontal beauty light (the face never falls to near-black on a
+       phone), a warm rim for the fake subsurface edge, and a practical
+       lamp glow from the side */
+    scene.add(new THREE.HemisphereLight(0xfff6ea,0x6f9e8d,0.9));
+    const key=new THREE.DirectionalLight(0xffe9c8,3.4);
+    key.position.set(0.38,2.02,0.78);
+    key.castShadow=true;
+    key.shadow.mapSize.set(qHigh()?1024:512,qHigh()?1024:512);
+    key.shadow.camera.left=-0.3; key.shadow.camera.right=0.3;
+    key.shadow.camera.top=0.34; key.shadow.camera.bottom=-0.34;
+    key.shadow.camera.near=0.2; key.shadow.camera.far=3.2;
+    key.shadow.bias=-0.0002; key.shadow.normalBias=0.004;
+    key.target.position.set(0,1.62,0);
+    scene.add(key); scene.add(key.target);
+    GL3D.keyLight=key;
+    const fill=new THREE.DirectionalLight(0xdceeff,1.15);
+    fill.position.set(-0.62,1.6,0.55); scene.add(fill);
+    const front=new THREE.DirectionalLight(0xffffff,0.9);
     front.position.set(0,1.64,1.2); scene.add(front);
-    const rim=new THREE.DirectionalLight(0xffe2b8,1.5);
-    rim.position.set(0.15,1.90,-0.6); scene.add(rim);
+    const rim=new THREE.DirectionalLight(0xffd9a8,2.3);
+    rim.position.set(-0.36,1.96,-0.55); scene.add(rim);
+    const lamp=new THREE.PointLight(0xffc98a,0.14,2.2,2);
+    lamp.position.set(0.46,1.78,0.34); scene.add(lamp);
+    /* bathroom backdrop: receives the head's soft shadow */
+    const backdrop=new THREE.Mesh(new THREE.PlaneGeometry(0.66,0.83),
+      new THREE.MeshStandardMaterial({map:backdropTex(),roughness:.95,envMapIntensity:.25}));
+    backdrop.position.set(0,1.62,-0.36);
+    backdrop.receiveShadow=true;
+    backdrop.frustumCulled=false;
+    scene.add(backdrop);
+    GL3D.backdrop=backdrop;
     if (THREE.RoomEnvironment && THREE.PMREMGenerator){
       const pm=new THREE.PMREMGenerator(renderer);
       scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
@@ -5896,23 +6426,43 @@ function init3D(){
           if (o.isMesh && o.morphTargetDictionary) GL3D.morphMeshes.push(o);
           if (o.isMesh){
             o.frustumCulled=false;
+            o.castShadow=true;
             if (o.material && o.material.name==="VitSkin"){
-              GL3D.skinMat=o.material;
-              o.material.envMapIntensity=0.9;
-              o.material.roughness=0.58;
-              if (o.material.normalScale) o.material.normalScale.set(0.45,0.45);
+              const old=o.material, maps=skinDetailMaps();
+              GL3D.skinBump=maps.bump;
+              const skin=new THREE.MeshPhysicalMaterial({
+                map:old.map||null, normalMap:old.normalMap||null,
+                bumpMap:maps.bump, bumpScale:qHigh()?0.55:0.35,
+                roughnessMap:maps.rough, roughness:1,
+                metalness:0, envMapIntensity:0.72,
+                clearcoat:0.38, clearcoatRoughness:0.55,
+                sheen:0.55, sheenRoughness:0.6,
+                sheenColor:new THREE.Color(0xff9a7a),
+                specularIntensity:0.65, ior:1.4});
+              if (skin.normalScale) skin.normalScale.set(0.5,0.5);
+              o.material=skin;
+              o.receiveShadow=true; /* nose/brow/hair shadows land on skin */
+              GL3D.skinMat=skin;
+            }
+            if (o.material && /lip/i.test(o.material.name||"")){
+              o.material.roughness=0.34; o.material.envMapIntensity=1.0;
+            }
+            if (o.material && /teeth|tongue/i.test(o.material.name||"")){
+              o.material.roughness=0.24; o.material.envMapIntensity=0.9;
+              o.castShadow=false;
             }
             if (o.material && o.material.name==="VitSclera"){
-              GL3D.scleraMats.push(o.material); o.renderOrder=2;
-              o.material.roughness=0.22; o.material.envMapIntensity=0.9;
+              GL3D.scleraMats.push(o.material); o.renderOrder=2; o.castShadow=false;
+              o.material.roughness=0.18; o.material.envMapIntensity=1.0;
             }
             if (o.material && o.material.name==="VitIris"){
-              o.material.roughness=0.16; o.material.envMapIntensity=1.1;
+              o.castShadow=false;
+              o.material.roughness=0.12; o.material.envMapIntensity=1.25;
             }
             if (o.material && o.material.name==="VitCornea"){
-              o.renderOrder=3;
+              o.renderOrder=3; o.castShadow=false;
               o.material.transparent=true; o.material.opacity=0.16;
-              o.material.roughness=0.03; o.material.envMapIntensity=1.8;
+              o.material.roughness=0.03; o.material.envMapIntensity=1.9;
             }
           }
           if (o.name==="Eye_L_eyeball" || o.name==="Eye_R_eyeball") GL3D.eyes.push(o);
@@ -5933,13 +6483,19 @@ const PIMPLE_MATS={};
 function pimpleMats(){
   if (PIMPLE_MATS.dome) return PIMPLE_MATS;
   const phys=(color,rough,emissive)=>new THREE.MeshPhysicalMaterial({
-    color,roughness:rough,clearcoat:.65,clearcoatRoughness:.35,
-    emissive,emissiveIntensity:.35,envMapIntensity:.9});
-  PIMPLE_MATS.base=phys(0xd96a52,.62,0x2e0a04);
-  PIMPLE_MATS.dome=phys(0xe57a5c,.38,0x2e0803);
-  PIMPLE_MATS.domeHot=phys(0xdd3c22,.42,0x380a04);
-  PIMPLE_MATS.head=phys(0xf2cf5e,.32,0x4a3606);
-  PIMPLE_MATS.headDark=phys(0x2e1d12,.45,0x000000);
+    color,roughness:rough,clearcoat:.85,clearcoatRoughness:.28,
+    bumpMap:GL3D.skinBump||null,bumpScale:.3,
+    sheen:.7,sheenRoughness:.5,sheenColor:new THREE.Color(0xff8a66),
+    emissive,emissiveIntensity:.35,envMapIntensity:1.0,
+    specularIntensity:.8,ior:1.38});
+  PIMPLE_MATS.base=phys(0xd96a52,.58,0x2e0a04);
+  PIMPLE_MATS.dome=phys(0xe57a5c,.34,0x2e0803);
+  PIMPLE_MATS.domeHot=phys(0xdd3c22,.38,0x380a04);
+  PIMPLE_MATS.head=phys(0xf2cf5e,.26,0x4a3606);
+  PIMPLE_MATS.head.transparent=true; PIMPLE_MATS.head.opacity=.97;
+  PIMPLE_MATS.headDark=phys(0x2e1d12,.4,0x000000);
+  PIMPLE_MATS.halo=new THREE.MeshBasicMaterial({map:haloTexture(),
+    transparent:true,depthWrite:false});
   return PIMPLE_MATS;
 }
 function spotToFace(p){
@@ -5973,11 +6529,18 @@ function buildPimple3D(p){
   else if (p.type==="double"){ mkHead(-0.0048,0.0012,0.0046,M.head); mkHead(0.0048,-0.0012,0.0046,M.head); }
   else if (p.type==="inflamed") mkHead(0,0.001,0.0034,M.head);
   else mkHead(0,0.0008,0.0043,M.head);
-  g.traverse(o=>{ o.frustumCulled=false; });
+  const halo=new THREE.Mesh(new THREE.PlaneGeometry(0.052,0.052),M.halo);
+  halo.position.z=0.0012; halo.renderOrder=1;
+  g.add(halo);
+  const strand=new THREE.Mesh(new THREE.SphereGeometry(0.0033,18,14),M.head);
+  strand.position.set(0,0,0.011); strand.visible=false;
+  g.add(strand);
+  g.traverse(o=>{ o.frustumCulled=false; o.castShadow=true; });
+  halo.castShadow=false;
   const {pos,normal}=spotToFace(p);
   g.position.copy(pos).addScaledVector(normal,-0.0012);
   g.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
-  g.userData={size,dome,heads,base};
+  g.userData={size,dome,heads,base,halo,strand};
   GL3D.pimpleGroup.add(g);
   return g;
 }
@@ -6000,6 +6563,21 @@ function syncPimples3D(){
     const hs=1+prog*1.15;
     m.userData.heads.forEach(h=>h.scale.set(hs,hs,0.9*hs));
     m.userData.dome.scale.set(1+prog*.18,1+prog*.18,0.82+prog*.35);
+    if (m.userData.halo){
+      const hp=1+prog*.55+press*.3;
+      m.userData.halo.scale.set(hp,hp,1);
+      m.userData.halo.material.opacity=1;
+    }
+    if (m.userData.strand){
+      const st=m.userData.strand, on=prog>.42&&p.type!=="black";
+      st.visible=on;
+      if (on){
+        const k=(prog-.42)/.58;
+        st.scale.set(0.75+k*.5,0.75+k*1.9,0.75+k*1.5);
+        st.position.set(Math.sin(performance.now()/240+p.x*4)*0.0012*k,
+                        -0.0055*k,0.0115+k*0.004);
+      }
+    }
   });
 }
 function apply3D(dx,dy,tilt){
@@ -6034,10 +6612,16 @@ function apply3D(dx,dy,tilt){
         m.morphTargetInfluences[dict[name]]=GL3D.weights[name];
   });
   const head=GL3D.head, a=anger/100;
+  const breath=expr==="faint"?0:Math.sin(now/2600)*0.0012;
   head.position.x=dx*0.00045;
-  head.position.y=1.620+dy*0.00045;
+  head.position.y=1.620+dy*0.00045+breath;
   head.rotation.z=tilt*Math.PI/180;
-  head.rotation.x=clamp(S.pressure/100*.05+(expr==="faint"?.12:0),0,.16);
+  head.rotation.x=clamp(S.pressure/100*.05+(expr==="faint"?.12:0)
+    +Math.sin(now/3100)*0.006,0,.16);
+  if (GL3D.backdrop) GL3D.backdrop.position.x=-dx*0.00012;
+  if (GL3D.hairStrands&&GL3D.hairStrands.visible)
+    GL3D.hairStrands.rotation.z=Math.sin(now/1900)*0.004
+      +(raging()?Math.sin(now/90)*0.006:0);
   head.rotation.y=clamp(dx*.004,-.06,.06)
     + (raging()?Math.sin(now/68)*.05:anger<30&&!S.squeezing?Math.sin(now/2400)*.02:0);
   head.scale.set(1,1-S.pressure/100*.03,1);
@@ -6058,7 +6642,10 @@ function apply3D(dx,dy,tilt){
   if (GL3D.skinMat && GL3D.baseTint){
     GL3D.skinMat.color.copy(GL3D.baseTint)
       .lerp(GL3D.red,clamp(anger/100*.38+pain/100*.22,0,.5));
-    if (GL3D.skinMat.emissive) GL3D.skinMat.emissive.setRGB(a*.10,0,0);
+    if (GL3D.skinMat.emissive) GL3D.skinMat.emissive.setRGB(a*.13,pain/100*.012,0);
+    /* sweat: the oil film gets glossier as pain climbs */
+    GL3D.skinMat.clearcoat=0.38+clamp(pain/100,0,1)*0.34;
+    GL3D.skinMat.clearcoatRoughness=0.55-clamp(pain/100,0,1)*0.24;
   }
   GL3D.scleraMats.forEach(m=>
     m.color.setRGB(1.32,1.32-clamp(pain/100*.5+anger/100*.35,0,.62),
@@ -6073,7 +6660,7 @@ function apply3D(dx,dy,tilt){
 function sizeCanvases(){
   const stage = $("stage");
   const r = stage.getBoundingClientRect();
-  const dpr = Math.min(2, window.devicePixelRatio||1);
+  const dpr = Math.min(qDprCap(), window.devicePixelRatio||1);
   ["splatCanvas","fxCanvas"].forEach(id=>{
     const c = $(id);
     if (c.width !== Math.round(r.width*dpr)){
@@ -6091,13 +6678,29 @@ function splat(x,y,big,red){
   const col = a => red
     ? `rgba(${185+rand(0,55)|0},${rand(8,42)|0},${rand(5,28)|0},${a})`
     : (Math.random()<.2 ? `rgba(205,58,38,${a})` : `rgba(255,${228+rand(0,22)|0},${118+rand(0,66)|0},${a})`);
-  for (let i=0;i<Math.round((big?30:16)*(S.goreFull?1:.4));i++){
+  const blobN=Math.round((big?34:18)*(S.goreFull?1:.4)*qParticleScale());
+  for (let i=0;i<blobN;i++){
     const a = Math.random()*Math.PI*2, d = Math.pow(Math.random(),.6)*R;
     const rr = rand(3, big?17:9)*(1-d/(R*1.7));
+    const bx=x+Math.cos(a)*d, by=y+Math.sin(a)*d*1.12;
     ctx.beginPath();
-    ctx.ellipse(x+Math.cos(a)*d, y+Math.sin(a)*d*1.12, Math.max(1.4,rr), Math.max(1.2,rr*rand(.7,1)), a, 0, 7);
+    ctx.ellipse(bx, by, Math.max(1.4,rr), Math.max(1.2,rr*rand(.7,1)), a, 0, 7);
     ctx.fillStyle = col(rand(.5,.92).toFixed(2));
     ctx.fill();
+    if (rr>5){ /* wet specular on the bigger blobs */
+      ctx.beginPath();
+      ctx.ellipse(bx-rr*.34,by-rr*.4,rr*.3,rr*.17,-.6,0,7);
+      ctx.fillStyle="rgba(255,255,248,.55)"; ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(bx+rr*.3,by+rr*.42,rr*.42,rr*.2,-.6,0,7);
+      ctx.fillStyle=red?"rgba(120,8,4,.35)":"rgba(190,150,30,.35)"; ctx.fill();
+    }
+  }
+  for (let i=0;i<Math.round((big?16:9)*qParticleScale());i++){ /* satellites */
+    const a=Math.random()*Math.PI*2, d=R*rand(1.05,1.75);
+    ctx.beginPath();
+    ctx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d*1.1,rand(.9,2.8),0,7);
+    ctx.fillStyle=col(rand(.45,.8).toFixed(2)); ctx.fill();
   }
   ctx.lineCap="round";
   const liveRuns = big?5:3;
@@ -6115,16 +6718,17 @@ function splat(x,y,big,red){
     ctx.beginPath(); ctx.arc(dx,dy+len,ctx.lineWidth*.85,0,7);
     ctx.fillStyle = col(.75); ctx.fill();
   }
-  for (let i=0;i<8;i++){
+  for (let i=0;i<Math.round(12*qParticleScale());i++){
     ctx.beginPath();
-    ctx.arc(x+rand(-R,R)*.7, y+rand(-R,R)*.7, rand(1,2.6), 0, 7);
-    ctx.fillStyle="rgba(255,255,255,.4)"; ctx.fill();
+    ctx.ellipse(x+rand(-R,R)*.7, y+rand(-R,R)*.7, rand(1.4,3.4), rand(.8,1.8), -.6, 0, 7);
+    ctx.fillStyle="rgba(255,255,252,.5)"; ctx.fill();
   }
   ctx.restore();
 }
 function burst(x,y,opts){
   const o = Object.assign({n:26,colors:["#ffe98a","#fffbe8","#f5c93c","#ff8a70"],
     speed:260,size:6,grav:520,life:.85,streak:0,dir:null,spread:Math.PI*2},opts||{});
+  o.n=Math.max(4,Math.round(o.n*qParticleScale()));
   for (let i=0;i<o.n;i++){
     const a = o.dir===null ? Math.random()*Math.PI*2 : o.dir + rand(-o.spread/2,o.spread/2);
     const sp = rand(o.speed*.25,o.speed);
@@ -6147,18 +6751,24 @@ function popBurst(x,y,type,big,perfect){
   if (perfect)
     burst(x,y,{n:26,colors:["#ffd24d","#fff3b0","#f5b301"],speed:300,size:5,grav:300,life:1.1});
   /* the liquid itself: fat droplets on a ballistic arc, then sliding ooze */
-  const jet = big?17:11;
+  const jet = Math.round((big?21:14)*qParticleScale());
   for (let i=0;i<jet;i++){
-    const a=-Math.PI/2+rand(-.85,.85), sp=rand(120,big?380:300);
+    const a=-Math.PI/2+rand(-.85,.85), sp=rand(120,big?400:315);
     S.liquid.push({mode:"fly",x:x+rand(-4,4),y:y-6,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
-      r:rand(2.6,big?6.4:5),age:0,seed:rand(0,9),sx:x,sy:y});
+      r:rand(2.4,big?7:5.4),age:0,seed:rand(0,9),sx:x,sy:y});
   }
-  for (let i=0;i<(big?5:3);i++) spawnOoze(x+rand(-12,12),y+rand(-4,6),true);
-  if (S.liquid.length>110) S.liquid.splice(0,S.liquid.length-110);
+  for (let i=0;i<Math.round((big?9:6)*qParticleScale());i++){ /* micro mist */
+    const a=-Math.PI/2+rand(-1.15,1.15), sp=rand(70,220);
+    S.liquid.push({mode:"fly",x:x+rand(-3,3),y:y-5,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+      r:rand(1.1,2.2),age:0,seed:rand(0,9),sx:x,sy:y});
+  }
+  for (let i=0;i<(big?6:4);i++) spawnOoze(x+rand(-12,12),y+rand(-4,6),true);
+  const cap=qHigh()?140:85;
+  if (S.liquid.length>cap) S.liquid.splice(0,S.liquid.length-cap);
 }
 /* ---- liquid pus: viscous droplets that grow, stretch, detach and slide ---- */
 function spawnOoze(x,y,fast){
-  if (S.liquid.length>110) return;
+  if (S.liquid.length>(qHigh()?140:85)) return;
   S.liquid.push({mode:"grow",x:x+rand(-3,3),y:y-10,sx:x,sy:y-8,
     r:rand(1.6,2.6),target:rand(4.6,fast?8.4:7),vx:0,vy:0,age:0,
     slideMax:rand(20,fast?52:38),seed:rand(0,9),trail:0});
@@ -6173,7 +6783,14 @@ function paintBlob(x,y,r,alpha,red){
   else { g.addColorStop(0,`rgba(255,250,216,${alpha})`);
     g.addColorStop(.55,`rgba(248,226,130,${alpha*.92})`); g.addColorStop(1,`rgba(216,182,52,${alpha*.5})`); }
   ctx.beginPath(); ctx.ellipse(x,y,r,r*rand(.78,.95),0,0,7);
-  ctx.fillStyle=g; ctx.fill(); ctx.restore();
+  ctx.fillStyle=g; ctx.fill();
+  ctx.beginPath(); /* glossy streak + darker settling rim */
+  ctx.ellipse(x-r*.34,y-r*.42,r*.34,r*.17,-.6,0,7);
+  ctx.fillStyle="rgba(255,255,252,.6)"; ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(x+r*.26,y+r*.5,r*.5,r*.24,-.4,0,7);
+  ctx.fillStyle=red?"rgba(110,6,3,.3)":"rgba(178,140,26,.3)"; ctx.fill();
+  ctx.restore();
 }
 function drawDroplet(ctx,d){
   const wob=1+Math.sin(d.age*9+d.seed)*.07;
@@ -6193,7 +6810,18 @@ function drawDroplet(ctx,d){
       ctx.strokeStyle="rgba(255,252,230,.75)"; ctx.lineWidth=Math.max(.8,nw*.62);
       ctx.beginPath(); ctx.moveTo(d.sx-nw*.4,d.sy);
       ctx.quadraticCurveTo((d.sx+d.x)/2-nw*.4,(d.sy+d.y)/2,d.x-nw*.4,d.y);
-      ctx.stroke(); ctx.restore();
+      ctx.stroke();
+      /* beads travelling down the neck */
+      for (let bi=1;bi<=2;bi++){
+        const bt=(bi/3+ (d.age*.55)%(1/3));
+        const bx=d.sx+(d.x-d.sx)*bt+Math.sin(d.age*5+d.seed)*1.6;
+        const by=d.sy+(d.y-d.sy)*bt;
+        ctx.beginPath(); ctx.arc(bx,by,Math.max(.9,nw*(1.15-bt*.5)),0,7);
+        ctx.fillStyle="rgba(250,232,142,.95)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(bx-nw*.3,by-nw*.35,Math.max(.5,nw*.34),0,7);
+        ctx.fillStyle="rgba(255,255,252,.85)"; ctx.fill();
+      }
+      ctx.restore();
     }
   }
   ctx.save(); ctx.translate(d.x,d.y); ctx.rotate(ang);
@@ -6204,11 +6832,18 @@ function drawDroplet(ctx,d){
   g.addColorStop(.78,"rgba(233,201,74,.96)");
   g.addColorStop(1,"rgba(196,162,40,.94)");
   ctx.beginPath(); ctx.arc(0,0,d.r,0,7); ctx.fillStyle=g; ctx.fill();
-  ctx.strokeStyle="rgba(150,116,18,.4)"; ctx.lineWidth=.9; ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(-d.r*.36,-d.r*.44,d.r*.3,d.r*.18,-.6,0,7);
-  ctx.fillStyle="rgba(255,255,255,.88)"; ctx.fill();
-  ctx.beginPath(); ctx.arc(d.r*.34,d.r*.42,d.r*.16,0,7);
-  ctx.fillStyle="rgba(255,246,196,.5)"; ctx.fill();
+  ctx.beginPath(); /* dense amber core settling at the bottom */
+  ctx.ellipse(d.r*.08,d.r*.38,d.r*.58,d.r*.42,0,0,7);
+  ctx.fillStyle="rgba(214,172,44,.5)"; ctx.fill();
+  ctx.strokeStyle="rgba(150,116,18,.45)"; ctx.lineWidth=.9;
+  ctx.beginPath(); ctx.arc(0,0,d.r,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-d.r*.36,-d.r*.44,d.r*.32,d.r*.19,-.6,0,7);
+  ctx.fillStyle="rgba(255,255,255,.92)"; ctx.fill();
+  ctx.beginPath(); ctx.arc(-d.r*.52,-d.r*.6,d.r*.1,0,7);
+  ctx.fillStyle="rgba(255,255,255,.95)"; ctx.fill();
+  ctx.beginPath(); /* rim bounce-light */
+  ctx.ellipse(d.r*.42,d.r*.55,d.r*.34,d.r*.15,-.7,0,7);
+  ctx.fillStyle="rgba(255,248,205,.55)"; ctx.fill();
   ctx.restore();
 }
 function drawLiquid(ctx,w,h,dt){
@@ -6275,7 +6910,14 @@ function drawParticles(dt){
     } else {
       ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.color;
       if (p.rect) ctx.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2);
-      else { ctx.beginPath(); ctx.arc(0,0,p.r,0,7); ctx.fill(); }
+      else {
+        ctx.beginPath(); ctx.arc(0,0,p.r,0,7); ctx.fill();
+        if (p.r>2.6){ /* wet glint on pus droplets */
+          ctx.beginPath();
+          ctx.ellipse(-p.r*.36,-p.r*.42,p.r*.32,p.r*.19,-.6,0,7);
+          ctx.fillStyle="rgba(255,255,252,.85)"; ctx.fill();
+        }
+      }
     }
     ctx.restore();
     return true;
@@ -7806,7 +8448,8 @@ function playIntro(onDone){
   },at);
   introLater(startChase,at+820);
 }
-function chaseEntity(x,y){ return {x:x,y:y,vx:0,vy:0,z:0,vz:0,dir:1,moving:false,bob:Math.random()*6}; }
+function chaseEntity(x,y){ return {x:x,y:y,vx:0,vy:0,z:0,vz:0,dir:1,moving:false,
+  bob:Math.random()*6,landT:0,swingDur:0}; }
 function startChase(){
   IN.phase="chase"; IN.paused=false;
   $("storyScene").style.display="none"; $("chaseScene").style.display="block";
@@ -7829,6 +8472,7 @@ function startChase(){
 }
 function chaseLoop(t){
   if (!IN.active || (IN.phase!=="chase" && IN.phase!=="caught")) return;
+  if (!IN.paused&&IN.lastT) perfSample(t-IN.lastT);
   let dt=Math.min(.033,(t-IN.lastT)/1000||0);
   IN.lastT=t;
   if (!IN.paused && dt>0) updateChase(dt);
@@ -7879,6 +8523,7 @@ function entityJump(e,isMan){
 }
 function spawnDust(x,y,n,color){
   const layer=$("dustLayer"); if (!layer) return;
+  n=Math.max(2,Math.round(n*qParticleScale()));
   for (let i=0;i<n;i++){
     const el=document.createElementNS("http://www.w3.org/2000/svg","circle");
     const r=rand(4,10);
@@ -8076,7 +8721,7 @@ function updateChase(dt){
     collide(e);
     if (e.z>0 || e.vz>0){
       e.z+=e.vz*dt; e.vz-=1260*dt;
-      if (e.z<=0){ e.z=0; e.vz=0; spawnDust(e.x,e.y,4); collide(e); }
+      if (e.z<=0){ e.z=0; e.vz=0; e.landT=.18; spawnDust(e.x,e.y,5); collide(e); }
     }
     const sp=Math.hypot(e.vx,e.vy);
     e.moving=sp>26;
@@ -8132,13 +8777,46 @@ function updateDust(dt){
 }
 function renderChase(dt,dist){
   const p=IN.player,m=IN.man; if (!p||!m) return;
+  const now=performance.now();
   const place=(g,body,e)=>{
     g.setAttribute("transform","translate("+e.x.toFixed(1)+" "+e.y.toFixed(1)+") scale("+e.dir+" 1)");
-    const bob=e.moving&&e.z===0?Math.abs(Math.sin(e.bob))*5:0;
-    body.setAttribute("transform","translate(0 "+(-e.z*.72-bob).toFixed(1)+")");
+    const sp=Math.hypot(e.vx,e.vy), speedK=clamp(sp/255,0,1.3);
+    const running=e.moving&&e.z===0;
+    const bob=running?Math.abs(Math.sin(e.bob))*(3+speedK*4.6):0;
+    /* lean into the run, tilt with the jump arc */
+    let lean=running?speedK*7.5:clamp(sp/60,0,2.5);
+    if (e.z>0) lean+=clamp(-e.vz/64,-8,10);
+    /* squash & stretch: landing compression, jump stretch, run bounce,
+       and quiet breathing when standing (heavier when he is tired) */
+    if (e.landT>0) e.landT=Math.max(0,e.landT-(dt||0.016));
+    const landK=e.landT>0?Math.sin((e.landT/.18)*Math.PI):0;
+    let sy=1-landK*.16, sx=1+landK*.13;
+    if (e.z>0&&e.vz>170){ sy*=1.07; sx*=.94; }
+    if (running){ const sq=Math.sin(e.bob*2)*.028*speedK; sy*=1+sq; sx*=1-sq*.7; }
+    if (!e.moving&&e.z===0){
+      const tired=g.id==="chaseMan"&&IN.stamina<45;
+      sy*=1+Math.sin(now/(tired?380:640)+e.bob)*(tired?.022:.012);
+    }
+    body.setAttribute("transform",
+      "translate(0 "+(-e.z*.72-bob).toFixed(1)+") rotate("+lean.toFixed(2)+")"+
+      " scale("+sx.toFixed(3)+" "+sy.toFixed(3)+")");
     const sh=g.querySelector(".shadow");
-    if (sh){ sh.setAttribute("rx",Math.max(15,31-e.z*.2)); sh.setAttribute("opacity",Math.max(.35,1-e.z/110)); }
-    g.classList.toggle("running",e.moving&&e.z===0);
+    if (sh){
+      sh.setAttribute("rx",Math.max(14,(31-e.z*.2)*(1+speedK*.14)));
+      sh.setAttribute("ry",Math.max(4.5,10-e.z*.07));
+      sh.setAttribute("opacity",Math.max(.3,.92-e.z/105));
+    }
+    g.classList.toggle("running",running);
+    /* limb swing keeps time with actual speed */
+    const dur=running?clamp(.44-speedK*.17,.24,.44):0;
+    if (dur&&Math.abs(dur-e.swingDur)>.02){
+      e.swingDur=dur;
+      g.querySelectorAll(".leg,.arm").forEach(el=>
+        el.style.animationDuration=dur.toFixed(3)+"s");
+    }
+    const hair=g.querySelector(".hair-sway");
+    if (hair) hair.setAttribute("transform",
+      "rotate("+(Math.sin(e.bob)*(2+speedK*6)).toFixed(2)+")");
   };
   place($("chaseMan"),$("chaseManBody"),m);
   place($("chasePartner"),$("chasePartnerBody"),p);
@@ -8238,6 +8916,7 @@ window.addEventListener("keyup",e=>{
 
 /* ================= wiring ================= */
 function loop(t){
+  if (S.playing&&!S.paused&&S.lastT) perfSample(t-S.lastT);
   let dt = Math.min(.05,(t-(S.lastT||t))/1000);
   S.lastT=t;
   if (S.paused){ S.raf=requestAnimationFrame(loop); return; }
@@ -8364,7 +9043,12 @@ $("glToggleBtn").onclick=()=>{
   if (S.use3D && GL3D.ready) toast("פרצוף תלת־ממד","הבעות חיות לפי כאב ועצבים.");
   if (!S.use3D) toast("פרצוף דו־ממד","חזרתם לפרצופים המצוירים.");
 };
+document.querySelectorAll("[data-quality]").forEach(b=>{
+  b.onclick=()=>setQualityMode(b.dataset.quality,true);
+});
+renderQualityUI();
 init3D();
+applyQuality();
 updateGlBtn();
 renderMenu();
 S.raf=requestAnimationFrame(loop);
