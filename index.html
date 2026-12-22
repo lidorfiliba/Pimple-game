@@ -116,7 +116,7 @@
   .stage-outer{display:flex;justify-content:center}
   .stage{
     position:relative;
-    width:min(94vw,480px,calc((100dvh - 526px)*.8));
+    width:min(94vw,480px,calc((100dvh - 582px)*.8));
     min-width:260px;
     aspect-ratio:4/5;
     background:radial-gradient(120% 90% at 50% 20%, #f4fff9 0%, var(--mirror) 55%, #a9d8c8 100%);
@@ -296,6 +296,15 @@
   .tool-btn .badge{position:absolute;top:-7px;inset-inline-end:-5px;background:var(--accent);color:#fff;
     font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 7px;display:none;
     box-shadow:0 2px 0 rgba(23,53,46,.5)}
+  .squeeze-mode{display:flex;align-items:center;gap:8px;margin-top:8px;background:var(--card);
+    border-radius:16px;padding:6px 8px;box-shadow:0 4px 0 rgba(23,53,46,.35)}
+  .squeeze-mode-label{font-weight:900;font-size:13.5px;white-space:nowrap}
+  .squeeze-segmented{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;
+    border-radius:999px;background:rgba(23,53,46,.1)}
+  .mode-btn{min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+    font-weight:900;font-size:14px;padding:6px 8px;transition:background .12s,color .12s}
+  .mode-btn.sel{background:var(--accent);color:#fff;box-shadow:0 2px 0 rgba(23,53,46,.45)}
+  @media (prefers-color-scheme:dark){ .squeeze-segmented{background:rgba(255,255,255,.1)} }
   .inspect-card{display:none;background:var(--card);border-radius:18px;padding:13px 16px;margin-top:12px;
     box-shadow:0 4px 0 rgba(23,53,46,.35);border:3px dashed rgba(23,53,46,.35)}
   .inspect-card.on{display:block;animation:pop-in .3s cubic-bezier(.2,1.6,.4,1)}
@@ -537,7 +546,7 @@
       <ol>
         <li><b>מגע ובדיקה:</b> געו בחצ'קון כדי לשמוע את הסיפור שלו — כמה ימים הוא שם, מה גרם לו ומה כדאי לעשות. אפשר גם סתם ללחוץ ולהציק לו. הוא לא יאהב את זה.</li>
         <li><b>פינצטה:</b> לפעמים יש שערה תקועה בחצ'קון. תפסו אותה ומשכו לאט החוצה — אחרת הצביטה תכאב הרבה יותר.</li>
-        <li><b>צביטה:</b> בטלפון צבטו בשתי אצבעות סביב החצ'קון, במחשב לחצו והחזיקו. הישארו ב<b>אזור הירוק</b> (ובמרכזו <span class="gold-t"><b>אזור הזהב</b></span>) והמוגלה תצא לאט לאט, כמו חוט. אל תמהרו.</li>
+        <li><b>צביטה:</b> ברירת המחדל היא <b>שתי אצבעות בו־זמנית</b> משני צידי החצ'קון — סגירה מעלה את הלחץ ופתיחה מורידה אותו מיד, בדיוק לפי המרחק בין האצבעות. אפשר לעבור למצב <b>אצבע אחת</b> בבורר שמתחת לכלי הטיפול; במחשב העכבר ממשיך לעבוד בלחיצה והחזקה. הישארו ב<b>אזור הירוק</b> (ובמרכזו <span class="gold-t"><b>אזור הזהב</b></span>) והמוגלה תצא לאט לאט, כמו חוט. אל תמהרו.</li>
         <li><b>מפית:</b> המוגלה מלכלכת את הפנים ואת המראה. נקו עם מפית, אחרת האצבעות יחליקו והוא יישאר מטונף.</li>
         <li><b>קומפרס חם:</b> נפתח אחרי שלב 2. החזיקו אותו על חצ'קון קשה כדי לרכך אותו — הצביטה תהיה מהירה יותר וכואבת פחות. מספר הקומפרסים בכל שלב מוגבל, אז שמרו אותם לציסטות ולאף.</li>
         <li><b>התקדמות:</b> כל שלב נותן כוכבים, XP ומטרות משנה מתחלפות (+75 נק' לכל מטרה). שלבים, דמויות, כלים ושדרוגים נפתחים ככל שמתקדמים — ואפשר לחזור לשלב קודם כדי להשלים 3 כוכבים.</li>
@@ -606,10 +615,18 @@
 
     <div class="toolbar" id="toolbar" role="group" aria-label="כלי טיפול"></div>
 
+    <div class="squeeze-mode" role="group" aria-label="מצב צביטה">
+      <span class="squeeze-mode-label">מצב צביטה</span>
+      <div class="squeeze-segmented">
+        <button class="mode-btn sel" type="button" data-squeeze-mode="two" aria-pressed="true">שתי אצבעות</button>
+        <button class="mode-btn" type="button" data-squeeze-mode="one" aria-pressed="false">אצבע אחת</button>
+      </div>
+    </div>
+
     <div class="meters">
       <div class="meter-row">
         <span class="lbl">לחץ</span>
-        <div class="track" dir="ltr" role="meter" aria-label="לחץ">
+        <div class="track" id="pressureTrack" dir="ltr" role="meter" aria-label="לחץ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="zone" id="zoneEl"></div>
           <div class="zone-gold" id="goldEl"></div>
           <div class="fill" id="pressureFill"></div>
@@ -642,7 +659,7 @@
         <span class="val" id="angerVal">רגוע</span>
       </div>
     </div>
-    <p class="hint" id="hint" aria-live="polite">צבטו בשתי אצבעות סביב חצ'קון</p>
+    <p class="hint" id="hint" aria-live="polite">הניחו שתי אצבעות משני צידי חצ'קון וסגרו לאט</p>
     <section class="inspect-card" id="inspectCard" aria-live="polite"></section>
   </main>
 </div>
@@ -1017,15 +1034,16 @@ function fingerSVG(hand,uid){
 const S = {
   charIdx:0, handIdx:0, levelIdx:0,
   playing:false, over:false, score:0, scoreStart:0, best:0,
-  pain:0, maxPain:0, pressure:0, targetPressure:0,
+  pain:0, maxPain:0, pressure:0,
   anger:0, maxAnger:0, rageUntil:0, lastCalmLine:0, use3D:true,
   pimples:[], active:null, wrongSpot:null, squeezing:false, needRelease:false,
   combo:0, poppedThisLevel:0, perfects:0, startTime:0, muted:false,
   pointers:new Map(), hoverPoint:null, spaceHeld:false,
   expr:"smile", blinkUntil:0, nextBlink:0, lastScream:0, lastSpeech:0, speechKey:"",
   cfg:null, particles:[], raf:0, lastT:0, hitstopUntil:0, lastBeat:0, lastCreak:0,
-  tool:"squeeze", dirt:0, tissueDirt:0, annoy:0, awaitingClean:false,
-  toolPoint:null, grab:null, wiping:null, touchHold:null, pinchOverride:false, wrongHard:0,
+  tool:"squeeze", squeezeMode:"two", pinch:null, holdId:null,
+  dirt:0, tissueDirt:0, annoy:0, awaitingClean:false,
+  toolPoint:null, grab:null, wiping:null, touchHold:null, wrongHard:0,
   lastWipeSnd:0, lastOozeSnd:0, lastWhimper:0, inspectedEl:null,
   liquid:[], runs:[], lastVoiceAt:0,
   paused:false, pauseStart:0, pausedTotal:0, lastTimerText:"",
@@ -5717,18 +5735,46 @@ const TOOLS = [
 ];
 const TOOL_HINTS = {
   touch:"געו בחצ'קון כדי לבדוק אותו — החזקה ארוכה = הצקה",
-  squeeze:"צבטו בשתי אצבעות סביב חצ'קון — או לחצו והחזיקו",
+  squeeze:"הניחו שתי אצבעות משני צידי חצ'קון וסגרו לאט",
   tweezer:"תפסו שערה ומשכו לאט החוצה, בלי לעזוב באמצע",
   tissue:"גררו את המפית על הפנים והמראה כדי לנקות מוגלה",
   compress:"החזיקו את הקומפרס החם על חצ'קון קשה כדי לרכך אותו",
 };
+function squeezeHintText(){
+  return S.squeezeMode==="two"
+    ? "הניחו שתי אצבעות משני צידי חצ'קון וסגרו לאט — פתיחה מורידה לחץ מיד"
+    : "מצב אצבע אחת: לחצו והחזיקו על חצ'קון, ושחררו כדי להוריד לחץ";
+}
+function renderSqueezeMode(){
+  document.querySelectorAll("[data-squeeze-mode]").forEach(b=>{
+    const selected=b.dataset.squeezeMode===S.squeezeMode;
+    b.classList.toggle("sel",selected);
+    b.setAttribute("aria-pressed",selected);
+  });
+}
+function setSqueezeMode(mode,user){
+  if (mode!=="two"&&mode!=="one") return;
+  if (mode===S.squeezeMode){ renderSqueezeMode(); return; }
+  S.squeezeMode=mode;
+  cancelSqueezeInput(true);
+  renderSqueezeMode();
+  renderToolbar();
+  if (user){ audio(); clickSnd(); }
+  if (S.playing&&!S.over&&S.tool==="squeeze")
+    setHint(S.pointers.size||S.spaceHeld
+      ? "הרימו את האצבעות לגמרי, ואז התחילו במצב החדש"
+      : squeezeHintText(),"");
+}
 function renderToolbar(){
   $("toolbar").innerHTML = TOOLS.map((t,i)=>{
     const locked=t.id==="compress"&&!compressUnlocked();
+    const sub=t.id==="squeeze"
+      ? (S.squeezeMode==="two"?"שתי אצבעות":"אצבע אחת")
+      : locked?"נפתח אחרי שלב 2":t.sub;
     return `<button class="tool-btn${S.tool===t.id?" sel":""}${locked?" locked":""}" data-tool="${t.id}" aria-pressed="${S.tool===t.id}" ${locked?'aria-disabled="true"':""}>
        <span class="badge" id="badge-${t.id}"></span>
        <span class="ticon">${t.icon}</span><span class="tname">${t.name}</span>
-       <span class="tsub">${locked?"נפתח אחרי שלב 2":t.sub}</span><kbd>${i+1}</kbd>
+       <span class="tsub">${sub}</span><kbd>${i+1}</kbd>
      </button>`;
   }).join("");
   document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>setTool(b.dataset.tool,true));
@@ -5754,6 +5800,7 @@ function setTool(tool,user){
     toast("קומפרס חם נעול","השלימו את שלב 2 כדי לפתוח את הכלי הזה.");
     return;
   }
+  if (tool!==S.tool) cancelSqueezeInput(true);
   S.tool=tool;
   if (tool!=="compress") S.compressing=null;
   if (tool==="tissue") S.tissueDirt=0; /* fresh tissue each time you pick it up */
@@ -5762,7 +5809,8 @@ function setTool(tool,user){
     b.classList.toggle("sel",b.dataset.tool===tool);
     b.setAttribute("aria-pressed",b.dataset.tool===tool);
   });
-  if (S.playing&&!S.over) setHint(TOOL_HINTS[tool],"");
+  if (S.playing&&!S.over)
+    setHint(tool==="squeeze"?squeezeHintText():TOOL_HINTS[tool],"");
   updateToolBadges();
 }
 const CAUSES=["אחרי שווארמה ב־2 בלילה","כובע מלוכלך אחרי אימון","לא שטף פנים אחרי הים",
@@ -5816,7 +5864,7 @@ function pickType(w){
 function setupLevel(){
   S.cfg = levelConfig(S.levelIdx);
   S.scoreStart = S.score;
-  S.pain=0; S.maxPain=0; S.pressure=0; S.targetPressure=0;
+  S.pain=0; S.maxPain=0; S.pressure=0; S.pinch=null; S.holdId=null;
   S.anger=0; S.maxAnger=0; S.rageUntil=0; S.lastCalmLine=0;
   S.active=null; S.wrongSpot=null; S.squeezing=false; S.needRelease=false;
   S.combo=0; S.poppedThisLevel=0; S.perfects=0; S.over=false; S.playing=true;
@@ -5827,7 +5875,7 @@ function setupLevel(){
   S.objectives=[];
   S.levelStats={zone:0,squeeze:0,hairs:0,cleaned:0};
   $("pauseOverlay").classList.remove("on");
-  S.grab=null; S.wiping=null; S.touchHold=null; S.toolPoint=null; S.pinchOverride=false;
+  S.grab=null; S.wiping=null; S.touchHold=null; S.toolPoint=null;
   $("inspectCard").classList.remove("on"); S.inspectedEl=null;
   S.particles=[]; S.liquid=[]; S.runs=[]; S.pointers.clear(); S.spaceHeld=false;
   S.startTime = performance.now(); S.expr="__none";
@@ -5854,6 +5902,7 @@ function setupLevel(){
       fill="#ffd9a8" stroke="#c98d4b" stroke-width="3"/>
     <path d="M18,52 Q48,42 78,52 M22,64 Q48,56 74,64" stroke="#e8a54b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
   renderToolbar();
+  renderSqueezeMode();
   $("starsEl").classList.remove("on");
   sizeCanvases();
   ["splatCanvas","fxCanvas"].forEach(id=>{
@@ -5910,7 +5959,7 @@ function setupLevel(){
   S.pimples.forEach(p=>updatePimpleVisual(p));
   setExpr("smile"); updateFaceFX(0);
   say("intro",true);
-  setHint("מטרות השלב למטה — געו בחצ'קון לבדיקה, או צבטו אותו לאט","");
+  setHint(squeezeHintText(),"");
   updateHUD(); updateMeters();
   if (GL3D.head) GL3D.head.visible=true;
   applyChar3D(); syncGlVisibility();
@@ -5947,11 +5996,13 @@ function updateMeters(){
   f.className = "fill"+(S.pressure>zone[1]?" danger":
     S.pressure>=gold[0]&&S.pressure<=gold[1]?" ingold":
     S.pressure>=zone[0]?" inzone":"");
+  $("pressureTrack").setAttribute("aria-valuenow",Math.round(S.pressure));
   $("pressureVal").textContent =
     S.pressure<4 ? "ירוק "+Math.round(zone[0])+"–"+Math.round(zone[1]) :
-    S.pressure<zone[0] ? "חלש מדי…" :
-    S.pressure>zone[1] ? "חזק מדי!!" :
-    S.pressure>=gold[0]&&S.pressure<=gold[1] ? "אזור הזהב!" : "בדיוק! ✓";
+    Math.round(S.pressure)+"% · "+(
+      S.pressure<zone[0] ? "חלש" :
+      S.pressure>zone[1] ? "חזק מדי!" :
+      S.pressure>=gold[0]&&S.pressure<=gold[1] ? "זהב!" : "בדיוק ✓");
   $("dirtFill").style.width = S.dirt+"%";
   $("dirtVal").textContent = S.dirt<15?"פנים נקיות":S.dirt<38?"יש מריחה":S.dirt<62?"צריך מפית!":"הכול דביק!!";
   $("painFill").style.width = S.pain+"%";
@@ -6024,7 +6075,27 @@ function updatePimpleVisual(p){
 const stage = $("stage");
 function stagePoint(e){
   const r = stage.getBoundingClientRect();
-  return { x:e.clientX-r.left, y:e.clientY-r.top, w:r.width, h:r.height };
+  return { x:e.clientX-r.left, y:e.clientY-r.top, w:r.width, h:r.height,
+           type:e.pointerType||"touch" };
+}
+function fingerPointers(){
+  return [...S.pointers.entries()].filter(([,pt])=>pt.type!=="mouse");
+}
+function setPressureExact(value){
+  /* No smoothing, easing, dead zone or frame lag: the meter is set from the
+     fingers' current distance in the same pointer event that moved them. */
+  S.pressure=clamp(value,0,100);
+  updateMeters();
+  if (S.active) updatePimpleVisual(S.active);
+  updateFingers();
+}
+function cancelSqueezeInput(requireRelease){
+  endSqueezeVisual();
+  S.active=null; S.wrongSpot=null; S.squeezing=false;
+  S.pinch=null; S.holdId=null; S.wrongHard=0; S.pressure=0;
+  if (requireRelease) S.needRelease=S.pointers.size>0||S.spaceHeld;
+  updateMeters();
+  updateFingers();
 }
 function nearestPimple(pt){
   let best=null, bestD=1e9;
@@ -6037,21 +6108,27 @@ function nearestPimple(pt){
   return {p:best,d:bestD};
 }
 function beginSqueeze(pt){
-  if (!S.playing || S.over || S.needRelease) return;
+  if (!S.playing || S.over) return false;
+  if (S.needRelease){
+    setHint("שחררו את האצבעות לגמרי, ואז הניחו אותן מחדש סביב החצ'קון","bad");
+    return false;
+  }
   if (raging()){
     say("outburst");
     setHint("הוא עדיין רותח! מפית, קומפרס או המתנה — לא צביטה","bad");
-    return;
+    return false;
   }
   audio(); ensureSqueezeLoop();
   const {p,d} = nearestPimple(pt);
-  const tol = Math.max(64, pt.w*.19);
-  S.squeezing = true; S.wrongHard = 0;
+  const tol = Math.max(68, pt.w*.2);
+  S.squeezing = true; S.wrongHard = 0; S.pressure = 0;
   if (p && d<=tol){
     S.active = p; S.wrongSpot = null;
     p.el.classList.add("active");
     if (p.hair){ setHint("יש שערה תקועה! פינצטה קודם, אחרת זה יכאב כפול","bad"); updateToolBadges(); }
-    else if (!p.inspected) setHint("צבטו לאט… אפשר גם לגעת קודם עם כלי המגע","");
+    else setHint(S.squeezeMode==="two"&&pt.type!=="mouse"
+      ? "סגרו לאט — פתיחה מורידה את הלחץ מיד"
+      : "החזיקו לאט… הישארו באזור הירוק","");
   } else {
     S.active = null; S.wrongSpot = {x:pt.x,y:pt.y};
     const mark=document.createElement("div");
@@ -6060,9 +6137,45 @@ function beginSqueeze(pt){
     /* Background touch: at most a mild reaction, never a scream. He only
        screams here if the squeeze gets genuinely hard and stays hard. */
     say("wrong",true); setExpr("mild");
-    setHint("אין שם חצ'קון — צבטו סביב חצ'קון, בעדינות","");
+    setHint(S.squeezeMode==="two"&&pt.type!=="mouse"
+      ? "אין שם חצ'קון — הניחו שתי אצבעות משני צידי חצ'קון"
+      : "אין שם חצ'קון — לחצו על חצ'קון, בעדינות","");
     S.combo=0; S.wrongCount++; addAnger(1.2); updateHUD();
   }
+  updateMeters();
+  return S.squeezing;
+}
+function startPinch(){
+  const fingers=fingerPointers();
+  if (S.tool!=="squeeze"||S.squeezeMode!=="two"||fingers.length!==2) return false;
+  const [[id1,p1],[id2,p2]]=fingers;
+  const startDist=Math.hypot(p1.x-p2.x,p1.y-p2.y);
+  const mid={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2,w:p1.w,h:p1.h,type:"touch"};
+  S.toolPoint=mid;
+  if (!beginSqueeze(mid)){ S.pinch=null; setPressureExact(0); return false; }
+  /* Calibrate from the distance at which both fingers landed, so pressure
+     starts at exactly 0 with no jump. From there it is a direct linear map:
+     pressure = closedDistance / travel * 100. Travel aims for full pressure
+     as the fingertips approach each other, capped for very wide starts. */
+  S.pinch={ ids:[id1,id2], startDist,
+            travel:clamp(startDist-44,84,150),
+            dist:startDist, mid };
+  S.holdId=null;
+  setPressureExact(0);
+  return true;
+}
+function updatePinchFromPointers(){
+  if (!S.pinch||!S.squeezing) return;
+  const p1=S.pointers.get(S.pinch.ids[0]);
+  const p2=S.pointers.get(S.pinch.ids[1]);
+  if (!p1||!p2) return;
+  const dist=Math.hypot(p1.x-p2.x,p1.y-p2.y);
+  const mid={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2,w:p1.w,h:p1.h,type:"touch"};
+  S.pinch.dist=dist;
+  S.pinch.mid=mid;
+  S.toolPoint=mid;
+  if (S.wrongSpot) S.wrongSpot={x:mid.x,y:mid.y};
+  setPressureExact((S.pinch.startDist-dist)/S.pinch.travel*100);
 }
 function endSqueezeVisual(){
   if (S.active) S.active.el.classList.remove("active");
@@ -6073,7 +6186,7 @@ function pokeRing(x,y){
   ring.className="poke-ring"; ring.style.left=x+"px"; ring.style.top=y+"px";
   stage.appendChild(ring); setTimeout(()=>ring.remove(),480);
 }
-function touchDown(pt){
+function touchDown(pt,id){
   if (raging()){
     say("outburst");
     setHint("אל תיגעו בו עכשיו! מפית, קומפרס או המתנה","bad");
@@ -6096,7 +6209,7 @@ function touchDown(pt){
     else { whimperSnd(); say("touch"); }
     if (p.hair){ setHint("מצאתם שערה! עברו לפינצטה ומשכו אותה החוצה","gold"); updateToolBadges(); }
     else setHint("החזקה ארוכה תציק לו עוד. או עברו לצביטה","");
-    S.touchHold={p,pt,t:0};
+    S.touchHold={p,pt,t:0,id};
     buzz(18);
   } else {
     const mark=document.createElement("div");
@@ -6104,13 +6217,13 @@ function touchDown(pt){
     stage.appendChild(mark); setTimeout(()=>mark.remove(),1700);
     addPain(.6); addAnger(1); say("wrong",true); setExpr("mild");
     setHint("שם אין חצ'קון — נגיעה קלה לא תזיז לו","bad");
-    S.touchHold={p:null,pt,t:0};
+    S.touchHold={p:null,pt,t:0,id};
   }
   updateHUD(); updateMeters();
   if (S.pain>=100) gameOver();
 }
 /* ----- tweezers ----- */
-function tweezerDown(pt){
+function tweezerDown(pt,id){
   if (raging()){
     say("outburst");
     setHint("הפינצטה תחכה. קודם מרגיעים אותו","bad");
@@ -6120,7 +6233,7 @@ function tweezerDown(pt){
   const {p,d} = nearestPimple(pt);
   if (p && d<=Math.max(60,pt.w*.18)){
     if (p.hair){
-      S.grab={p,startX:pt.x,startY:pt.y,dist:0,warned:0};
+      S.grab={p,startX:pt.x,startY:pt.y,dist:0,warned:0,id};
       whimperSnd(); say("hairGrab",true);
       setHint("תפסתם! משכו לאט החוצה, אל תעזבו באמצע","gold");
     } else {
@@ -6225,74 +6338,133 @@ function wipeSegment(x0,y0,x1,y1,dtMs){
 }
 stage.addEventListener("pointerdown", e=>{
   e.preventDefault();
-  if (!S.playing||S.over) return;
+  if (!S.playing||S.over||S.paused) return;
+  if (e.pointerType==="mouse"&&e.button!==0) return;
   audio(); ensureSqueezeLoop();
   if (stage.setPointerCapture && e.pointerId!==undefined){
     try{ stage.setPointerCapture(e.pointerId); }catch(err){}
   }
   const pt = stagePoint(e);
   S.pointers.set(e.pointerId, pt);
+
+  if (S.tool==="squeeze"){
+    if (S.squeezing) return; /* extra pointers never disturb an active squeeze */
+    if (e.pointerType==="mouse"){
+      /* Desktop mouse keeps working in either finger mode. */
+      S.toolPoint=pt;
+      if (S.pointers.size===1&&beginSqueeze(pt)) S.holdId=e.pointerId;
+    } else if (S.squeezeMode==="one"){
+      S.toolPoint=pt;
+      if (fingerPointers().length===1&&beginSqueeze(pt)) S.holdId=e.pointerId;
+      else if (S.squeezing)
+        setHint("מצב אצבע אחת פעיל — האצבע השנייה לא משפיעה על הלחץ","");
+    } else {
+      const fingers=fingerPointers();
+      if (fingers.length===1){
+        /* One finger alone never squeezes in two-finger mode: no pressure,
+           no pain, no wrong-spot penalty. It only waits for its partner. */
+        S.toolPoint=pt;
+        S.pressure=0;
+        updateMeters(); updateFingers();
+        setHint(S.needRelease
+          ? "שחררו את האצבעות לגמרי, ואז הניחו שתי אצבעות סביב החצ'קון"
+          : "צריך שתי אצבעות בו־זמנית — הוסיפו אצבע שנייה סביב החצ'קון, או בחרו ״אצבע אחת״","bad");
+      } else if (fingers.length===2){
+        startPinch();
+      }
+      /* A third finger is ignored; the original pair keeps control. */
+    }
+    return;
+  }
+
+  /* Every other tool is a one-pointer tool. Extra fingers never turn it
+     into a squeeze and never steal the active tool. */
+  if (S.pointers.size>1) return;
   S.toolPoint = pt;
-  if (S.pointers.size===2){
-    const pts=[...S.pointers.values()];
-    const mid={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2,w:pt.w,h:pt.h};
-    endSqueezeVisual(); S.active=null; S.wrongSpot=null; S.squeezing=false;
-    S.grab=null; S.wiping=null; S.touchHold=null; S.compressing=null; S.pinchOverride=true;
-    beginSqueeze(mid);
-  } else if (S.pointers.size===1){
-    if (S.tool==="squeeze") beginSqueeze(pt);
-    else if (S.tool==="touch") touchDown(pt);
-    else if (S.tool==="tweezer") tweezerDown(pt);
-    else if (S.tool==="tissue"){
-      S.wiping={x:pt.x,y:pt.y,t:performance.now()};
-      wipeSegment(pt.x,pt.y,pt.x,pt.y,16);
-    }
-    else if (S.tool==="compress"){
-      const {p,d} = nearestPimple(pt);
-      if (!compressUnlocked()) setHint("הקומפרס נעול — השלימו את שלב 2","bad");
-      else if (S.compressUses<=0) setHint("נגמרו הקומפרסים לשלב הזה","bad");
-      else if (p && d<=Math.max(62,pt.w*.18)){
-        if (p.softened) setHint("החצ'קון הזה כבר רוכך — צבטו אותו","good");
-        else { S.compressing={p,t:0}; tone(520,760,.14,"sine",.06);
-          setHint("מחממים ומרככים… החזיקו עוד רגע","gold"); }
-      } else setHint("שימו את הקומפרס על חצ'קון","");
-    }
+  if (S.tool==="touch") touchDown(pt,e.pointerId);
+  else if (S.tool==="tweezer") tweezerDown(pt,e.pointerId);
+  else if (S.tool==="tissue"){
+    S.wiping={x:pt.x,y:pt.y,t:performance.now(),id:e.pointerId};
+    wipeSegment(pt.x,pt.y,pt.x,pt.y,16);
+  }
+  else if (S.tool==="compress"){
+    const {p,d} = nearestPimple(pt);
+    if (!compressUnlocked()) setHint("הקומפרס נעול — השלימו את שלב 2","bad");
+    else if (S.compressUses<=0) setHint("נגמרו הקומפרסים לשלב הזה","bad");
+    else if (p && d<=Math.max(62,pt.w*.18)){
+      if (p.softened) setHint("החצ'קון הזה כבר רוכך — צבטו אותו","good");
+      else { S.compressing={p,t:0,id:e.pointerId}; tone(520,760,.14,"sine",.06);
+        setHint("מחממים ומרככים… החזיקו עוד רגע","gold"); }
+    } else setHint("שימו את הקומפרס על חצ'קון","");
   }
 });
 stage.addEventListener("pointermove", e=>{
-  const pt = stagePoint(e);
-  if (S.pointers.has(e.pointerId)) S.pointers.set(e.pointerId, pt);
+  /* Use the newest coalesced sample so fast finger movement is reflected
+     at its true current position, not an older queued one. */
+  const coalesced=e.getCoalescedEvents?e.getCoalescedEvents():[];
+  const src=coalesced.length?coalesced[coalesced.length-1]:e;
+  const pt = stagePoint(src);
+  const tracked=S.pointers.has(e.pointerId);
+  if (tracked) S.pointers.set(e.pointerId, pt);
   else if (e.pointerType==="mouse") S.hoverPoint = pt;
-  if (S.tool!=="squeeze"||S.pointers.size>0) S.toolPoint=pt;
-  if (S.grab) tweezerMove(pt);
-  if (S.wiping&&S.pointers.size===1){
+
+  const actionId=S.grab?S.grab.id:S.wiping?S.wiping.id:
+                 S.touchHold?S.touchHold.id:S.compressing?S.compressing.id:null;
+  if (S.pinch&&S.pinch.ids.includes(e.pointerId)){
+    updatePinchFromPointers();
+  } else if (tracked&&(S.pointers.size===1||e.pointerId===S.holdId||e.pointerId===actionId)){
+    S.toolPoint=pt;
+  } else if (!tracked&&e.pointerType==="mouse"&&!S.pointers.size){
+    S.toolPoint=pt;
+  }
+
+  if (S.grab&&S.grab.id===e.pointerId) tweezerMove(pt);
+  if (S.wiping&&S.wiping.id===e.pointerId){
     const now=performance.now();
     wipeSegment(S.wiping.x,S.wiping.y,pt.x,pt.y,now-S.wiping.t);
-    S.wiping={x:pt.x,y:pt.y,t:now};
+    S.wiping={x:pt.x,y:pt.y,t:now,id:e.pointerId};
   }
-  if (S.touchHold) S.touchHold.pt=pt;
-  if (S.pointers.size===2){
-    const pts=[...S.pointers.values()];
-    const dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-    S.targetPressure = clamp((250-dist)/205*100,0,100);
-    if (S.wrongSpot) S.wrongSpot={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
+  if (S.touchHold&&S.touchHold.id===e.pointerId) S.touchHold.pt=pt;
+
+  /* A lone waiting finger tracks visually, but pressure stays exactly 0. */
+  if (tracked&&S.tool==="squeeze"&&S.squeezeMode==="two"&&!S.squeezing&&
+      fingerPointers().length===1){
+    S.pressure=0;
+    updateMeters(); updateFingers();
   }
 });
 function pointerEnd(e){
+  const wasPinch=!!(S.pinch&&S.pinch.ids.includes(e.pointerId));
+  const wasHold=S.holdId===e.pointerId;
+  const wasSqueezing=S.squeezing&&(wasPinch||wasHold);
   S.pointers.delete(e.pointerId);
+
+  if (wasPinch){
+    /* The pair is broken: pressure drops to 0 in this same event. The
+       remaining finger alone does nothing until a second one joins it. */
+    cancelSqueezeInput(false);
+    if (S.playing&&!S.over&&fingerPointers().length===1)
+      setHint("הצביטה נעצרה — צריך שתי אצבעות בו־זמנית. הוסיפו אצבע שנייה או הרימו את האצבע","bad");
+  } else if (wasHold){
+    cancelSqueezeInput(false);
+  }
+
+  if (S.grab&&S.grab.id===e.pointerId) tweezerUp();
+  if (S.wiping&&S.wiping.id===e.pointerId) S.wiping=null;
+  if (S.touchHold&&S.touchHold.id===e.pointerId) S.touchHold=null;
+  if (S.compressing&&S.compressing.id===e.pointerId) S.compressing=null;
+
   if (S.pointers.size===0){
-    S.squeezing=false; S.needRelease=false; S.pinchOverride=false; S.wrongHard=0;
-    tweezerUp();
-    S.wiping=null; S.touchHold=null; S.compressing=null;
+    S.needRelease=false;
+    S.pinch=null; S.holdId=null; S.squeezing=false; S.pressure=0; S.wrongHard=0;
     endSqueezeVisual();
-    if (!S.over && S.playing){
+    updateMeters(); updateFingers();
+    if (wasSqueezing&&!S.over&&S.playing&&!S.paused){
       if (raging()) say("outburst");
       else if (S.anger>=68) say("angry2");
       else if (S.anger>=40) say("angry1");
       else if (S.pain<55) say("idle");
     }
-  } else if (S.pointers.size===1){
-    S.targetPressure = Math.min(S.targetPressure, 30);
   }
 }
 stage.addEventListener("pointerup", pointerEnd);
@@ -6318,11 +6490,19 @@ window.addEventListener("keydown", e=>{
     e.preventDefault();
     const r=stage.getBoundingClientRect();
     const p=S.pimples.find(q=>!q.done);
-    if (p){ S.spaceHeld=true; beginSqueeze({x:p.x/100*r.width,y:p.y/100*r.height,w:r.width,h:r.height}); }
+    if (p){
+      S.spaceHeld=true;
+      if (beginSqueeze({x:p.x/100*r.width,y:p.y/100*r.height,w:r.width,h:r.height,type:"mouse"}))
+        S.holdId="space";
+    }
   }
 });
 window.addEventListener("keyup", e=>{
-  if (e.code==="Space"){ S.spaceHeld=false; S.squeezing=false; S.needRelease=false; endSqueezeVisual(); }
+  if (e.code!=="Space") return;
+  S.spaceHeld=false;
+  if (S.holdId==="space") cancelSqueezeInput(false);
+  if (!S.pointers.size) S.needRelease=false;
+  updateMeters(); updateFingers();
 });
 
 /* fingers + skin indents where fingertips press */
@@ -6351,6 +6531,48 @@ function updateFingers(){
     } else { fl.style.opacity=0; fr.style.opacity=0; }
     il.style.opacity=0; ir.style.opacity=0;
     return;
+  }
+  if (S.pinch&&S.squeezing){
+    const pts=S.pinch.ids.map(id=>S.pointers.get(id)).filter(Boolean)
+      .sort((a,b)=>a.x-b.x);
+    if (pts.length===2){
+      const [a,b]=pts;
+      const ang=clamp(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,-32,32);
+      fl.style.opacity=1; fr.style.opacity=1;
+      fl.style.left=(a.x-112)+"px"; fl.style.top=(a.y-40)+"px";
+      fr.style.left=(b.x-6)+"px";   fr.style.top=(b.y-40)+"px";
+      fl.style.transform=`rotate(${ang}deg)`;
+      fr.style.transform=`rotate(${ang}deg)`;
+      const indentOp=clamp(S.pressure/100*.95,0,.95);
+      const indentScale=.7+S.pressure/100*.55;
+      il.style.opacity=indentOp; ir.style.opacity=indentOp;
+      il.style.left=a.x+"px"; il.style.top=a.y+"px";
+      ir.style.left=b.x+"px"; ir.style.top=b.y+"px";
+      il.style.transform=`scale(${indentScale})`;
+      ir.style.transform=`scale(${indentScale})`;
+      return;
+    }
+  }
+  if (S.tool==="squeeze"&&S.squeezeMode==="two"&&!S.squeezing&&S.playing&&!S.over){
+    const fingers=fingerPointers();
+    if (fingers.length===1){
+      const pt=fingers[0][1];
+      const useLeft=pt.x<pt.w/2;
+      fl.style.opacity=useLeft?.95:0;
+      fr.style.opacity=useLeft?0:.95;
+      if (useLeft){
+        fl.style.left=(pt.x-112)+"px"; fl.style.top=(pt.y-40)+"px";
+        fl.style.transform="rotate(4deg)";
+      } else {
+        fr.style.left=(pt.x-6)+"px"; fr.style.top=(pt.y-40)+"px";
+        fr.style.transform="rotate(-4deg)";
+      }
+      il.style.opacity=useLeft?.22:0; ir.style.opacity=useLeft?0:.22;
+      il.style.left=pt.x+"px"; il.style.top=pt.y+"px";
+      ir.style.left=pt.x+"px"; ir.style.top=pt.y+"px";
+      il.style.transform="scale(.72)"; ir.style.transform="scale(.72)";
+      return;
+    }
   }
   const r=stage.getBoundingClientRect();
   let cx=null, cy=null;
@@ -6387,9 +6609,11 @@ function floatText(x,y,text,perfect){
   stage.appendChild(fs); setTimeout(()=>fs.remove(),1300);
 }
 function releaseGrip(){
-  S.active=null; S.squeezing=false; S.wrongHard=0;
+  endSqueezeVisual();
+  S.active=null; S.wrongSpot=null; S.squeezing=false; S.wrongHard=0;
+  S.pinch=null; S.holdId=null; S.pressure=0;
   S.needRelease = S.pointers.size>0 || S.spaceHeld;
-  S.targetPressure=0;
+  updateMeters();
 }
 function addResidue(x,y,big){
   const el=document.createElement("div");
@@ -6534,13 +6758,12 @@ function triggerOutburst(){
 }
 const MILESTONES=[45,72,88];
 function step(dt){
-  const pinchMode = S.pointers.size>=2;
-  const holdMode = (S.pointers.size===1 || S.spaceHeld) && S.squeezing;
-  if (holdMode) S.targetPressure = clamp(S.targetPressure + 45*dt, 0, 100);
-  if (!S.squeezing) S.targetPressure = clamp(S.targetPressure - 135*dt, 0, 100);
-  const rate = pinchMode ? 15 : 9;
-  S.pressure += (S.targetPressure - S.pressure) * Math.min(1, rate*dt);
-  if (S.pressure<.4 && S.targetPressure===0) S.pressure=0;
+  /* Two-finger pressure is event-driven and exact: it is set synchronously
+     from the finger distance in pointermove and is never smoothed or
+     altered here. Only one-finger / mouse / space hold ramps with time. */
+  const holdMode = S.squeezing && S.holdId!==null;
+  if (holdMode) S.pressure = clamp(S.pressure + 45*dt, 0, 100);
+  else if (!S.squeezing) S.pressure = 0;
 
   let shake=0, squelch=0, activeProg=0;
   if (S.playing && !S.over){
@@ -6603,7 +6826,8 @@ function step(dt){
       const rateMul=(p.hair?.42:1)*(p.inspected?1.12:1)*(S.dirt>55?.82:1)*(p.softened?1.35:1);
       const hairPain=(p.hair?1.5:1)*(p.softened?.75:1);
       if (S.dirt>55){
-        S.pressure=clamp(S.pressure+rand(-1,1)*dt*26*(S.dirt-55)/45,0,100);
+        /* Dirt slows the extraction (rateMul above) but never moves the
+           pressure meter: only the player's fingers do that. */
         if (Math.random()<dt*.35){ say("slip"); setHint("האצבעות מחליקות על המוגלה! נקו עם מפית","bad"); }
       }
       p.squeezeTime += dt;
@@ -6828,7 +7052,8 @@ function levelComplete(){
 }
 function gameOver(){
   if (S.over) return;
-  S.over=true; S.playing=false; S.squeezing=false; S.targetPressure=0;
+  S.over=true; S.playing=false; S.squeezing=false;
+  S.pinch=null; S.holdId=null; S.pressure=0; updateMeters();
   updateSqueezeLoop(0,0);
   const r=stage.getBoundingClientRect();
   if (S.cfg.outcome==="boom"){
@@ -6910,6 +7135,9 @@ function setPaused(on,silent){
   S.paused=on;
   if (on){
     S.pauseStart=performance.now();
+    cancelSqueezeInput(true);
+    if (S.grab&&S.grab.p.hairEl) S.grab.p.hairEl.style.transform="";
+    S.grab=null; S.wiping=null; S.touchHold=null;
     S.compressing=null; updateSqueezeLoop(0,0);
     $("pauseOverlay").classList.add("on");
     $("pauseOverlay").scrollTop=0;
@@ -6943,6 +7171,9 @@ $("startBtn").onclick=()=>{
 };
 function toMenu(){
   clickSnd();
+  cancelSqueezeInput(false);
+  S.pointers.clear(); S.spaceHeld=false; S.needRelease=false;
+  S.grab=null; S.wiping=null; S.touchHold=null; S.compressing=null;
   S.paused=false; $("pauseOverlay").classList.remove("on");
   $("overlay").classList.remove("on");
   $("game").style.display="none";
@@ -6962,6 +7193,10 @@ $("muteBtn").onclick=()=>{
   if (master) master.gain.value = S.muted?0:S.volume;
   if (!S.muted) clickSnd();
 };
+document.querySelectorAll("[data-squeeze-mode]").forEach(b=>{
+  b.onclick=()=>setSqueezeMode(b.dataset.squeezeMode,true);
+});
+renderSqueezeMode();
 $("pauseBtn").onclick=()=>setPaused(true);
 $("resumeBtn").onclick=()=>setPaused(false);
 $("pauseRetryBtn").onclick=()=>{ S.paused=false; $("pauseOverlay").classList.remove("on");
