@@ -1025,7 +1025,7 @@ const S = {
   expr:"smile", blinkUntil:0, nextBlink:0, lastScream:0, lastSpeech:0, speechKey:"",
   cfg:null, particles:[], raf:0, lastT:0, hitstopUntil:0, lastBeat:0, lastCreak:0,
   tool:"squeeze", dirt:0, tissueDirt:0, annoy:0, awaitingClean:false,
-  toolPoint:null, grab:null, wiping:null, touchHold:null, pinchOverride:false,
+  toolPoint:null, grab:null, wiping:null, touchHold:null, pinchOverride:false, wrongHard:0,
   lastWipeSnd:0, lastOozeSnd:0, lastWhimper:0, inspectedEl:null,
   liquid:[], runs:[], lastVoiceAt:0,
   paused:false, pauseStart:0, pausedTotal:0, lastTimerText:"",
@@ -4872,7 +4872,13 @@ function voiceSnd(kind){
   if (kind==="sigh") return sighSnd();
   gruntSnd();
 }
-function screamSnd(){
+function screamSnd(force){
+  /* A real scream needs a real reason: genuinely hard pressure right now,
+     or fury. Accumulated pain alone never triggers one — it only worsens
+     his expression and whimpers. Light / background touches never scream —
+     callers with their own hard-action proof (hard hair pull, prolonged
+     teasing, sustained hard squeeze, outburst) pass force. */
+  if (!force && S.pressure<82 && S.anger<85){ whimperSnd(); return; }
   const now = performance.now();
   if (now - S.lastScream < 1250) return;
   S.lastScream = now;
@@ -4997,6 +5003,7 @@ const LINES = {
   zone:["אחחח, ככה!","זה יוצא, זה יוצא!","אל תפסיק!","כןןן, בדיוק שם!"],
   gold:["אזור הזהב! אל תזוז!","בדיוק שםםם!","ככה בדיוק!"],
   high:["איייי! חזק מדי!","אחחחח! די!","אמאאא!","זה כואבבב!"],
+  toohard:["איי, קצת חזק מדי…","לאט, לאט, זה כואב…","קצת פחות חזק, בבקשה…"],
   extreme:["הראש שלי!!!","אני רואה אורות!","דייייי! תשחרר!","עוד רגע אני מתפוצץץץ!"],
   wrong:["איי! זה לא חצ'קון!","שם אין כלום! למה?!","אתה צובט לי את הפרצוף סתם!"],
   pop:["אחחח, איזו הקלה!","יצא! יצא!","וואו, זה היה גדול.","תודה, מנתח."],
@@ -5028,7 +5035,7 @@ function say(key, force){
   S.speechKey = key; S.lastSpeech = now;
   const el = $("speech");
   el.textContent = key==="intro" ? char().intro : pick(LINES[key]||LINES.idle);
-  el.classList.toggle("shout", key==="high"||key==="extreme"||key==="wrong"||key==="angry2"||key==="furious"||key==="outburst");
+  el.classList.toggle("shout", key==="high"||key==="extreme"||key==="angry2"||key==="furious"||key==="outburst");
   el.style.display = "block";
 }
 
@@ -6039,7 +6046,7 @@ function beginSqueeze(pt){
   audio(); ensureSqueezeLoop();
   const {p,d} = nearestPimple(pt);
   const tol = Math.max(64, pt.w*.19);
-  S.squeezing = true;
+  S.squeezing = true; S.wrongHard = 0;
   if (p && d<=tol){
     S.active = p; S.wrongSpot = null;
     p.el.classList.add("active");
@@ -6050,8 +6057,11 @@ function beginSqueeze(pt){
     const mark=document.createElement("div");
     mark.className="redmark"; mark.style.left=pt.x+"px"; mark.style.top=pt.y+"px";
     stage.appendChild(mark); setTimeout(()=>mark.remove(),1700);
-    say("wrong",true); S.lastScream=0; screamSnd();
-    S.combo=0; S.wrongCount++; addAnger(2.5); updateHUD();
+    /* Background touch: at most a mild reaction, never a scream. He only
+       screams here if the squeeze gets genuinely hard and stays hard. */
+    say("wrong",true); setExpr("mild");
+    setHint("אין שם חצ'קון — צבטו סביב חצ'קון, בעדינות","");
+    S.combo=0; S.wrongCount++; addAnger(1.2); updateHUD();
   }
 }
 function endSqueezeVisual(){
@@ -6086,15 +6096,15 @@ function touchDown(pt){
     else { whimperSnd(); say("touch"); }
     if (p.hair){ setHint("מצאתם שערה! עברו לפינצטה ומשכו אותה החוצה","gold"); updateToolBadges(); }
     else setHint("החזקה ארוכה תציק לו עוד. או עברו לצביטה","");
-    S.touchHold={p,pt};
+    S.touchHold={p,pt,t:0};
     buzz(18);
   } else {
     const mark=document.createElement("div");
     mark.className="redmark"; mark.style.left=pt.x+"px"; mark.style.top=pt.y+"px";
     stage.appendChild(mark); setTimeout(()=>mark.remove(),1700);
-    addPain(1); addAnger(1.6); whimperSnd(); say("wrong",true);
-    setHint("שם אין חצ'קון. אתם סתם מלטפים אותו בכוח","bad");
-    S.touchHold={p:null,pt};
+    addPain(.6); addAnger(1); say("wrong",true); setExpr("mild");
+    setHint("שם אין חצ'קון — נגיעה קלה לא תזיז לו","bad");
+    S.touchHold={p:null,pt,t:0};
   }
   updateHUD(); updateMeters();
   if (S.pain>=100) gameOver();
@@ -6134,7 +6144,7 @@ function tweezerMove(pt){
   if (p.hairEl) p.hairEl.style.transform=
     `rotate(${(dx*.45).toFixed(1)}deg) scaleY(${(1+stretch*.85).toFixed(2)})`;
   if (stretch>.35&&g.warned<1){ g.warned=1; whimperSnd(); say("hairGrab"); }
-  if (stretch>.7&&g.warned<2){ g.warned=2; S.lastScream=0; screamSnd(); setExpr("scream"); }
+  if (stretch>.7&&g.warned<2){ g.warned=2; S.lastScream=0; screamSnd(true); setExpr("scream"); }
   setHint(stretch<.5?"מושכים… לאט, לאט…":stretch<.9?"עוד קצת! היא כמעט בחוץ!":"עוד משיכה קטנה!","gold");
   updateMeters();
   if (dist>=80) pluckHair(p,pt);
@@ -6271,7 +6281,7 @@ stage.addEventListener("pointermove", e=>{
 function pointerEnd(e){
   S.pointers.delete(e.pointerId);
   if (S.pointers.size===0){
-    S.squeezing=false; S.needRelease=false; S.pinchOverride=false;
+    S.squeezing=false; S.needRelease=false; S.pinchOverride=false; S.wrongHard=0;
     tweezerUp();
     S.wiping=null; S.touchHold=null; S.compressing=null;
     endSqueezeVisual();
@@ -6377,7 +6387,7 @@ function floatText(x,y,text,perfect){
   stage.appendChild(fs); setTimeout(()=>fs.remove(),1300);
 }
 function releaseGrip(){
-  S.active=null; S.squeezing=false;
+  S.active=null; S.squeezing=false; S.wrongHard=0;
   S.needRelease = S.pointers.size>0 || S.spaceHeld;
   S.targetPressure=0;
 }
@@ -6517,7 +6527,7 @@ function triggerOutburst(){
   endSqueezeVisual();
   setExpr("furious");
   say("outburst",true);
-  S.lastScream=0; screamSnd(); buzz([90,40,90,40,160]);
+  S.lastScream=0; screamSnd(true); buzz([90,40,90,40,160]);
   stage.classList.remove("punch"); void stage.offsetWidth; stage.classList.add("punch");
   setHint("הוא התפרץ! אי אפשר לצבוט עכשיו — נקו עם מפית, שימו קומפרס, או חכו שיירגע","bad");
   unlock("rage","הוא כמעט עזב","הבאתם אותו להתפרצות עצבים מלאה.");
@@ -6543,23 +6553,50 @@ function step(dt){
     });
     if (S.touchHold && S.tool==="touch" && !S.squeezing && !raging()){
       const tp=S.touchHold.p;
+      S.touchHold.t=(S.touchHold.t||0)+dt;
+      const held=S.touchHold.t;
       if (tp && !tp.done){
         tp.prod=1; updatePimpleVisual(tp);
         addPain(3.4*sens*dt);
         addAnger(4.6*sens*dt);
-        setExpr(raging()?"furious":S.pain>45?"scream":"grimace"); shake=1.6;
-        if (Math.random()<dt*.7) whimperSnd();
-        say(raging()?"outburst":S.anger>=68?"angry2":"touchMore");
-        setHint("אתם לוחצים עליו סתם. הוא סובל. אתם נהנים.","bad");
+        /* A normal press only annoys him, however much pain he has already
+           accumulated. A scream needs prolonged teasing alone (held ~2.6s+);
+           high pain only deepens the grimace and the whimpering. */
+        const screamWorthy = held>=2.6;
+        const hurting = held>=1.1 || S.pain>=68;
+        setExpr(raging()?"furious":screamWorthy?"scream":hurting?"grimace":"mild");
+        shake = screamWorthy?2.2:hurting?1.6:.8;
+        if (screamWorthy) screamSnd(true);
+        else if (Math.random()<dt*(hurting?1.1:.55)) whimperSnd();
+        say(raging()?"outburst":S.anger>=68?"angry2":held>=1.1?"touchMore":"touch");
+        setHint(held>=1.1 ? "אתם לוחצים עליו סתם. הוא סובל. אתם נהנים."
+          : "בודקים אותו… לחיצה ארוכה תציק לו ממש","bad");
       } else {
-        addPain(1.6*sens*dt); addAnger(2.2*sens*dt); setExpr("mild"); shake=.8;
+        /* Touching plain skin / background: mild at most, never a scream. */
+        addPain(1.2*sens*dt); addAnger(1.8*sens*dt);
+        setExpr(held>=1.6?"grimace":"mild"); shake=.6;
+        if (held>=1.6 && Math.random()<dt*.5) whimperSnd();
       }
     } else if (S.squeezing && S.pressure>7 && S.wrongSpot){
-      addPain(16*sens*dt);
-      addAnger(7.5*sens*dt);
-      setExpr(raging()?"furious":"scream"); shake=3.5; squelch=.03+S.pressure/100*.04;
-      screamSnd(); say(raging()?"outburst":S.anger>=68?"angry2":"wrong");
-      setHint("אין שם חצ'קון! אתם סתם מכאיבים לו","bad");
+      /* Squeezing skin with no pimple: pain/anger scale with pressure, but
+         a scream needs genuinely hard pressure (>=82) sustained briefly —
+         accumulated pain alone never does it. A momentary background touch
+         stays mild; high pain only deepens the grimace. */
+      S.wrongHard = S.pressure>=82 ? (S.wrongHard||0)+dt : 0;
+      const screamWorthy = S.wrongHard>=.35;
+      const hurting = S.pressure>=55 || S.pain>=78;
+      const k = clamp(S.pressure/100,0,1);
+      addPain((2+14*k*k)*sens*dt);
+      addAnger((1+6.5*k*k)*sens*dt);
+      setExpr(raging()?"furious":screamWorthy?"scream":hurting?"grimace":"mild");
+      shake = screamWorthy?3.5:hurting?1.8:.7;
+      squelch = S.pressure>=55 ? .03+S.pressure/100*.04 : 0;
+      if (screamWorthy) screamSnd(true);
+      else if (S.pressure>=55 && Math.random()<dt*.9) yelpSnd();
+      else if (Math.random()<dt*.4) whimperSnd();
+      say(raging()?"outburst":S.anger>=68?"angry2":"wrong");
+      setHint(screamWorthy ? "אין שם חצ'קון! אתם סתם מכאיבים לו"
+        : "אין שם חצ'קון — עברו לחצ'קון וצבטו בעדינות","bad");
     } else if (S.squeezing && S.active && S.pressure>7){
       const p=S.active, zone=p.zone, gold=p.gold;
       const t=TYPE[p.type];
@@ -6602,15 +6639,23 @@ function step(dt){
         p.progress += t.rate*rateMul*1.35*dt;
         addPain((excess*.88 + (S.pressure>95?16:0)) * sens * t.painMul * hairPain * dt);
         addAnger((3+excess*.24)*sens*dt);
-        setExpr(raging()?"furious":"scream"); shake = 2.5 + excess/9; squelch+=.03;
-        screamSnd();
+        /* Just past the green zone only hurts a bit (grimace + yelp),
+           however much pain he has accumulated. A full scream needs really
+           hard pressure right now: well past the zone or near-max. */
+        const screamWorthy = excess>=11 || S.pressure>=93;
+        setExpr(raging()?"furious":screamWorthy?"scream":"grimace");
+        shake = (screamWorthy?2.5:1.5) + excess/9; squelch+=.03;
+        if (screamWorthy) screamSnd(true);
+        else if (Math.random()<dt*1.4) yelpSnd();
         say(raging() ? "outburst"
           : S.anger>=88 ? "furious"
-          : S.pain>72||S.pressure>94 ? "extreme" : "high");
+          : screamWorthy && (S.pain>72||S.pressure>94) ? "extreme"
+          : screamWorthy ? "high" : "toohard");
         setHint(S.cfg.outcome==="boom" && S.pain>70
           ? "הראש שלו עומד להתפוצץ!!! שחררו!"
           : S.anger>=75 ? "חזק מדי!! הוא רותח מעצבים!"
-          : "חזק מדי!! הוא צורח!","bad");
+          : screamWorthy ? "חזק מדי!! הוא צורח!"
+          : "קצת חזק מדי — רדו חזרה לאזור הירוק","bad");
       }
       if (p.mile<MILESTONES.length && p.progress>=MILESTONES[p.mile]){
         p.mile++; creakSnd(p.progress>85);
