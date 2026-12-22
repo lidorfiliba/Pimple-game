@@ -132,9 +132,9 @@
   #splatCanvas{z-index:6} #fxCanvas{z-index:30}
   .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
   .speech{
-    position:absolute;top:12px;inset-inline-start:12px;z-index:35;max-width:72%;
+    position:absolute;top:12px;inset-inline-start:12px;z-index:35;max-width:64%;
     background:#fff;color:#17352e;border:3px solid #17352e;border-radius:16px;
-    padding:8px 13px;font-weight:900;font-size:clamp(16px,4.6vw,22px);line-height:1.2;
+    padding:7px 12px;font-weight:900;font-size:clamp(14px,3.8vw,20px);line-height:1.2;
     box-shadow:0 4px 0 rgba(23,53,46,.4);transform-origin:bottom right;
   }
   .speech:after{content:"";position:absolute;bottom:-13px;inset-inline-end:26px;border:7px solid transparent;
@@ -165,25 +165,25 @@
   @keyframes shout{from{transform:scale(1) rotate(-1.5deg)}to{transform:scale(1.09) rotate(1.5deg)}}
 
   /* pimples: layered, glossy, inflamed */
-  .pimple{position:absolute;z-index:10;width:34px;height:34px;margin:-17px 0 0 -17px;
+  .pimple{position:absolute;z-index:10;width:26px;height:26px;margin:-13px 0 0 -13px;
     pointer-events:none;will-change:transform}
-  .pimple .halo{position:absolute;inset:-11px;border-radius:47% 53% 55% 45%/52% 46% 54% 48%;
-    background:radial-gradient(circle, rgba(226,44,26,.42) 0%, rgba(226,44,26,.22) 48%, rgba(226,44,26,.07) 68%, transparent 78%);
+  .pimple .halo{position:absolute;inset:-9px;border-radius:47% 53% 55% 45%/52% 46% 54% 48%;
+    background:radial-gradient(circle, rgba(226,70,44,.30) 0%, rgba(226,70,44,.15) 48%, rgba(226,70,44,.05) 68%, transparent 78%);
     animation:pulse 1.15s ease-in-out infinite;will-change:transform,opacity}
   @keyframes pulse{0%,100%{transform:scale(.9);opacity:.8}50%{transform:scale(1.1);opacity:1}}
   .pimple .stretch{position:absolute;inset:-4px;border-radius:50%;opacity:0;
     background:radial-gradient(circle, transparent 52%, rgba(255,240,220,.85) 68%, rgba(255,240,220,.25) 82%, transparent 92%)}
-  .pimple .bump{position:absolute;inset:3px;border-radius:48% 52% 50% 50%/56% 54% 46% 44%;
+  .pimple .bump{position:absolute;inset:4px;border-radius:48% 52% 50% 50%/56% 54% 46% 44%;
     background:
-      radial-gradient(circle at 34% 24%, rgba(255,255,255,.9) 0 7%, rgba(255,255,255,0) 24%),
-      radial-gradient(circle at 40% 32%, #ffb59e 0%, #f96a50 42%, #e03c24 74%, #b01e0e 100%);
-    box-shadow:inset 0 -7px 10px rgba(110,8,0,.55), inset 3px 5px 8px rgba(255,205,180,.6),
-      inset -4px -3px 7px rgba(140,20,5,.45), 0 5px 7px rgba(90,10,0,.45);will-change:transform}
-  .pimple .head-dot{position:absolute;left:50%;top:47%;width:16px;height:16px;margin:-8px 0 0 -8px;
+      radial-gradient(circle at 36% 26%, rgba(255,255,255,.55) 0 6%, rgba(255,255,255,0) 22%),
+      radial-gradient(circle at 42% 34%, #f2a184 0%, #e2704f 46%, #c94a30 78%, #a83a26 100%);
+    box-shadow:inset 0 -4px 6px rgba(110,20,5,.38), inset 2px 3px 5px rgba(255,205,180,.45),
+      0 2px 4px rgba(90,20,5,.30);will-change:transform}
+  .pimple .head-dot{position:absolute;left:50%;top:47%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;
     border-radius:50% 50% 52% 48%;
     background:
       radial-gradient(circle at 36% 28%, #ffffff 0 18%, rgba(255,255,255,0) 44%),
-      radial-gradient(circle at 44% 40%, #fffdf0 0%, #ffef9e 48%, #f2cd45 86%, #d9a51f 100%);
+      radial-gradient(circle at 44% 40%, #fffdf0 0%, #f7e7ae 52%, #e8cd76 86%, #cfa94a 100%);
     box-shadow:0 2px 5px rgba(120,70,0,.5), 0 0 7px rgba(255,220,90,.7),
       inset 0 -3px 4px rgba(160,110,0,.5), inset 2px 3px 4px rgba(255,255,255,.8);
     will-change:transform}
@@ -203,28 +203,28 @@
     border-radius:50% 50% 55% 45%/60% 60% 40% 40%;
     background:radial-gradient(circle at 36% 28%, #fff 0 22%, #fff3b0 55%, #eec93e 100%);
     box-shadow:0 1px 3px rgba(140,100,0,.5)}
-  .pimple.cyst{width:50px;height:50px;margin:-25px 0 0 -25px}
-  .pimple.cyst .head-dot{width:20px;height:20px;margin:-10px 0 0 -10px}
-  .pimple.cyst.spent{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .pimple.cyst{width:38px;height:38px;margin:-19px 0 0 -19px}
+  .pimple.cyst .head-dot{width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
+  .pimple.cyst.spent{width:32px;height:32px;margin:-16px 0 0 -16px}
   .pimple.cyst.spent .head-dot{width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
-  .pimple.inflamed{width:42px;height:42px;margin:-21px 0 0 -21px}
+  .pimple.inflamed{width:33px;height:33px;margin:-16.5px 0 0 -16.5px}
   .pimple.inflamed .head-dot{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;opacity:.75}
   .pimple.inflamed .bump{background:
       radial-gradient(circle at 36% 28%, rgba(255,255,255,.65) 0 8%, rgba(255,255,255,0) 26%),
       radial-gradient(circle at 42% 36%, #ff8a70 0%, #e83a22 48%, #b81f10 82%, #8a1206 100%)}
-  .pimple.double{width:44px;height:40px;margin:-20px 0 0 -22px}
+  .pimple.double{width:35px;height:32px;margin:-16px 0 0 -17.5px}
   .pimple.double .head-dot{margin-left:-13px}
-  .pimple .head-dot2{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 2px;
+  .pimple .head-dot2{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 1px;
     border-radius:50%;
     background:radial-gradient(circle at 38% 30%, #fff 0 16%, rgba(255,255,255,0) 42%),
       radial-gradient(circle at 44% 40%, #fffbe8 0%, #ffec9e 55%, #e8bd2e 100%);
     box-shadow:0 0 6px rgba(255,220,90,.8), inset 0 -3px 4px rgba(160,110,0,.45)}
-  .pimple .ring{position:absolute;inset:-14px;border-radius:50%;opacity:0;
+  .pimple .ring{position:absolute;inset:-13px;border-radius:50%;opacity:0;
     -webkit-mask:radial-gradient(circle, transparent 61%, #000 63%, #000 74%, transparent 76%);
             mask:radial-gradient(circle, transparent 61%, #000 63%, #000 74%, transparent 76%)}
   .pimple.active .ring{opacity:1}
   .pimple.active .halo{animation:none}
-  .crater{position:absolute;z-index:9;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  .crater{position:absolute;z-index:9;width:27px;height:27px;margin:-13.5px 0 0 -13.5px;border-radius:50%;
     pointer-events:none;animation:crater-in .3s ease-out;
     background:
       radial-gradient(circle at 50% 50%, #7a1408 0 9%, #c22e1c 16%, rgba(226,60,40,.75) 30%, rgba(226,60,40,.34) 52%, rgba(226,60,40,.1) 70%, transparent 82%)}
@@ -345,7 +345,7 @@
     border-radius:50% 50% 55% 45%/60% 60% 40% 40%;
     background:radial-gradient(circle at 36% 28%,#ff9d8a,#c40f00 78%)}
   .pimple.jiggle{animation:jiggle .34s ease-in-out}
-  @keyframes jiggle{0%{margin-top:-17px}30%{margin-top:-12px}55%{margin-top:-20px}80%{margin-top:-14px}100%{margin-top:-17px}}
+  @keyframes jiggle{0%{margin-top:-13px}30%{margin-top:-9px}55%{margin-top:-16px}80%{margin-top:-11px}100%{margin-top:-13px}}
   .residue{position:absolute;z-index:9;width:58px;height:46px;margin:-23px 0 0 -29px;border-radius:48% 52% 55% 45%;
     pointer-events:none;
     background:radial-gradient(ellipse at 40% 34%,rgba(255,250,214,.98) 0 14%,rgba(250,230,140,.92) 34%,rgba(238,205,74,.62) 58%,rgba(214,178,44,.28) 76%,transparent 84%);
@@ -489,7 +489,7 @@
   body.playing .icon-btn{min-height:32px;height:32px;min-width:32px;
     font-size:11.5px;padding:0 6px}
   body.playing .level-progress{height:6px;margin:0 2px 4px}
-  body.playing .stage{width:min(100%,560px,calc((100dvh - 344px)*.8));
+  body.playing .stage{width:min(100%,660px,calc((100dvh - 292px)*.8));
     min-width:min(240px,100%);border-width:5px;border-radius:22px}
   body.playing .toolbar{margin-top:6px;gap:5px}
   body.playing .tool-btn{padding:3px 2px 2px;border-radius:14px}
@@ -517,7 +517,7 @@
   /* Wide screens (Fold unfolded, tablet, desktop): tools + meters move
      to a side column so the mirror can grow to the full height too. */
   @media (min-width:720px){
-    body.playing .wrap{max-width:1180px;padding:8px 12px}
+    body.playing .wrap{max-width:1300px;padding:8px 12px}
     body.playing #game{display:grid!important;
       grid-template-columns:minmax(0,1fr) 302px;column-gap:12px;align-items:start}
     body.playing .hud{grid-column:1/-1}
@@ -525,7 +525,7 @@
     body.playing .icon-btn{min-height:36px;height:36px;font-size:13px;padding:0 9px}
     body.playing .level-progress{grid-column:1/-1}
     body.playing .stage-outer{grid-column:1;grid-row:3/span 5}
-    body.playing .stage{width:min(100%,560px,calc((100dvh - 92px)*.8));min-width:200px}
+    body.playing .stage{width:min(100%,800px,calc((100dvh - 84px)*.8));min-width:200px}
     body.playing .toolbar,body.playing .squeeze-mode,body.playing .meters,
     body.playing .hint,body.playing .inspect-card{grid-column:2}
     body.playing .toolbar{margin-top:0}
@@ -575,15 +575,15 @@
     background:radial-gradient(120% 90% at 50% 0%,#1d5a4c 0%,#0d2b26 62%,#071d19 100%);
     color:#eafaf3;padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #introOverlay.on{display:flex}
-  .intro-shell{margin:auto;width:min(680px,100%);display:flex;flex-direction:column;align-items:center;gap:8px;max-height:100%}
-  .intro-top{width:min(100%,calc((100dvh - 196px)*.8));min-width:min(300px,100%);
+  .intro-shell{margin:auto;width:min(920px,100%);--scene-w:min(100%,calc((100dvh - 172px)*.8));display:flex;flex-direction:column;align-items:center;gap:8px;max-height:100%}
+  .intro-top{width:var(--scene-w);min-width:min(300px,100%);
     display:flex;align-items:center;justify-content:space-between;gap:10px}
   .intro-title{font-family:"Secular One","Rubik",sans-serif;font-size:clamp(19px,5vw,26px);line-height:1.1}
   .intro-title .pop{color:#ffb020}
   .intro-dots{display:flex;gap:6px}
   .intro-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28);display:block}
   .intro-dots i.on{background:#ffb020;transform:scale(1.25)}
-  .intro-scene{position:relative;width:min(100%,calc((100dvh - 196px)*.8));min-width:min(300px,100%);
+  .intro-scene{position:relative;width:var(--scene-w);min-width:min(300px,100%);
     aspect-ratio:4/5;border:5px solid #17352e;border-radius:26px;overflow:hidden;background:#f6d7ae;
     box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 0 0 4px rgba(255,255,255,.25);touch-action:none;user-select:none;-webkit-user-select:none}
   .intro-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -606,7 +606,7 @@
   .intro-flash span{font-family:"Secular One","Rubik",sans-serif;font-size:clamp(38px,11vw,64px);color:#ffb020;
     text-shadow:0 4px 0 #17352e,0 10px 28px rgba(0,0,0,.55);transform:rotate(-3deg)}
   /* chase HUD + controls */
-  .chase-hud{width:min(100%,calc((100dvh - 196px)*.8));min-width:min(300px,100%);display:none;
+  .chase-hud{width:var(--scene-w);min-width:min(300px,100%);display:none;
     align-items:center;gap:8px;font-weight:900;font-size:13px}
   #introOverlay.chasing .chase-hud{display:flex}
   #introOverlay.chasing .intro-dots{display:none}
@@ -616,10 +616,10 @@
     background:linear-gradient(90deg,#ff5a4e,#ffb020);transition:width .3s}
   .chase-hud .time{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);
     border-radius:999px;padding:3px 10px}
-  .chase-controls{width:min(100%,calc((100dvh - 196px)*.8));min-width:min(300px,100%);display:none;
+  .chase-controls{width:var(--scene-w);min-width:min(300px,100%);display:none;
     align-items:center;justify-content:space-between;gap:12px}
   #introOverlay.chasing .chase-controls{display:flex}
-  .joy-base{position:relative;flex:0 0 auto;width:104px;height:104px;border-radius:50%;
+  .joy-base{position:relative;flex:0 0 auto;width:98px;height:98px;border-radius:50%;
     background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.4);touch-action:none}
   .joy-base:before,.joy-base:after{content:"";position:absolute;background:rgba(255,255,255,.22);border-radius:999px}
   .joy-base:before{left:50%;top:10px;bottom:10px;width:3px;margin-left:-1.5px}
@@ -628,10 +628,27 @@
     background:radial-gradient(circle at 36% 30%,#ffd9d4,#ff5a4e 62%,#c22e1c);border:3px solid #17352e;
     box-shadow:0 4px 0 rgba(0,0,0,.45);pointer-events:none;z-index:2}
   .chase-hint{flex:1;text-align:center;font-weight:800;font-size:13.5px;line-height:1.45;color:#cdeee2}
-  .jump-btn{flex:0 0 auto;width:104px;height:104px;border-radius:50%;border:3px solid #17352e;
+  .jump-btn{flex:0 0 auto;width:98px;height:98px;border-radius:50%;border:3px solid #17352e;
     background:radial-gradient(circle at 36% 28%,#ffe9a8,#ffb020 62%,#d98a00);color:#4a3200;
-    font-family:"Secular One","Rubik",sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.5);touch-action:none}
+    font-family:"Secular One","Rubik",sans-serif;font-size:21px;box-shadow:0 6px 0 rgba(0,0,0,.5);touch-action:none}
   .jump-btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+  .duck-btn{flex:0 0 auto;width:84px;height:84px;border-radius:50%;border:3px solid #17352e;
+    background:radial-gradient(circle at 36% 28%,#b8f0e2,#2ec4a6 62%,#0d7a64);color:#06382e;
+    font-family:"Secular One","Rubik",sans-serif;font-size:19px;line-height:1.05;
+    box-shadow:0 6px 0 rgba(0,0,0,.5);touch-action:none}
+  .duck-btn:active,.duck-btn.held{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.5);
+    background:radial-gradient(circle at 36% 28%,#8fe3cf,#17a98a 62%,#0a6352)}
+  @media (min-width:760px){
+    .intro-shell{--scene-w:min(100%,calc((100dvh - 186px)*1.28))}
+    .intro-scene{aspect-ratio:32/25}
+  }
+  @media (max-width:480px){
+    .joy-base{width:88px;height:88px}
+    .jump-btn{width:88px;height:88px;font-size:19px}
+    .duck-btn{width:76px;height:76px;font-size:17px}
+    .chase-hint{font-size:12px}
+    .chase-controls{gap:7px}
+  }
   .story-foot{font-weight:800;color:#cdeee2;font-size:14px;text-align:center;min-height:20px}
   #introOverlay.chasing .story-foot{display:none}
   .chase-paused{position:absolute;inset:0;z-index:9;display:none;place-items:center;background:rgba(9,32,27,.62)}
@@ -713,13 +730,13 @@
         <button class="quality-btn" type="button" data-quality="high" aria-pressed="false">גבוהה</button>
         <button class="quality-btn" type="button" data-quality="medium" aria-pressed="false">בינונית</button>
       </div>
-      <p class="quality-note">גבוהה: מרדף תלת־ממדי מלא עם צללים רכים, עור עם נקבוביות וברק שומני, שיער מפורט בקווצות ותאורה קולנועית. במצב אוטומטי המשחק מוריד איכות לבד אם הטלפון מתקשה, כדי שלא ייתקע באמצע מרדף או צביטה.</p>
+      <p class="quality-note">גבוהה: מרדף תלת־ממדי מלא עם צללים רכים, עור עם נקבוביות וברק שומני, שיער מלא וטבעי ותאורה קולנועית. במצב אוטומטי המשחק מוריד איכות לבד אם הטלפון מתקשה, כדי שלא ייתקע באמצע מרדף או צביטה.</p>
     </section>
 
     <section class="how">
       <h2>איך משחקים?</h2>
       <ol>
-        <li><b>המרדף:</b> המשחק נפתח בספה — בת הזוג קולטת חצ'קון, הוא בורח, ואתם שולטים בה בתופסת אמיתית בבית ובגינה. גררו את הג'ויסטיק או את המסך כדי לרוץ, קפצו מעל ספה, שולחן וכיסאות, ותפסו אותו כדי להתחיל בטיפול. במחשב: חצים / WASD ורווח לקפיצה.</li>
+        <li><b>המרדף:</b> המשחק נפתח בספה — בת הזוג קולטת חצ'קון, הוא בורח, ואתם שולטים בה בתופסת אמיתית בבית גדול: סלון, מטבח, חדר שינה, חדר כביסה, אמבטיה, חדר עבודה וגינה. גררו את הג'ויסטיק או את המסך כדי לרוץ, קפצו מעל ספה, מיטה ושולחנות, התכופפו וגלגלו מתחת לשולחנות ולמזנון, והיזהרו — בדרך הוא מפיל אגרטל, כיסא, סיר ועוד דברים שבירים שצריך להתחמק מהם. כשסוגרים עליו היא קופצת עליו, ומתחיל הטיפול. במחשב: חצים / WASD, רווח לקפיצה, Shift לגלגול.</li>
         <li><b>מגע ובדיקה:</b> געו בחצ'קון כדי לשמוע את הסיפור שלו — כמה ימים הוא שם, מה גרם לו ומה כדאי לעשות. אפשר גם סתם ללחוץ ולהציק לו. הוא לא יאהב את זה.</li>
         <li><b>פינצטה:</b> לפעמים יש שערה תקועה בחצ'קון. תפסו אותה ומשכו לאט החוצה — אחרת הצביטה תכאב הרבה יותר.</li>
         <li><b>צביטה:</b> ברירת המחדל היא <b>שתי אצבעות בו־זמנית</b> משני צידי החצ'קון — סגירה מעלה את הלחץ ופתיחה מורידה אותו מיד, בדיוק לפי המרחק בין האצבעות. אפשר לעבור למצב <b>אצבע אחת</b> בבורר שמתחת לכלי הטיפול; במחשב העכבר ממשיך לעבוד בלחיצה והחזקה. הישארו ב<b>אזור הירוק</b> (ובמרכזו <span class="gold-t"><b>אזור הזהב</b></span>) והמוגלה תצא לאט לאט, כמו חוט. אל תמהרו.</li>
@@ -747,7 +764,7 @@
       טקסטורות הבית והגינה (רצפת עץ, דשא, בד, טיח):
       <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a>, ברישיון CC0.
       מנוע התלת־ממד: three.js, ברישיון MIT.</p>
-    <p class="version">גרסה 3.4 · המרדף בתלת־ממד מלא: דמויות מונפשות, בית וגינה עם טקסטורות אמיתיות, צללים ומצלמה שעוקבת — באותה תאורה כמו הפרצוף. בורר איכות עם התאמה אוטומטית לביצועים</p>
+    <p class="version">גרסה 3.5 · בית גדול למרדף רציני: עוד חדרים וגינה, התכופפות וגלגול מתחת לרהיטים, חפצים שבירים שהוא מפיל בדרך, וקפיצה עליו בתפיסה. שיער מלא וטבעי, חצ'קונים קטנים ומציאותיים, וחלון טיפול גדול ונוח יותר</p>
   </main>
 
   <!-- ======= GAME ======= -->
@@ -922,7 +939,8 @@
     <div class="story-foot" id="storyFoot">הסיפור מתחיל…</div>
     <div class="chase-controls">
       <div class="joy-base" id="joyBase" aria-label="ג'ויסטיק תנועה"><div class="joy-knob" id="joyKnob"></div></div>
-      <div class="chase-hint">גררו את הג'ויסטיק או את המסך כדי לרוץ<br>במחשב: חצים / WASD ורווח לקפיצה</div>
+      <div class="chase-hint">גררו כדי לרוץ<br>קפיצה מעל · גלגול מתחת<br>היזהרו ממה שהוא מפיל!</div>
+      <button class="duck-btn" id="duckBtn" type="button" aria-label="התכופפות וגלגול מתחת לרהיטים">גלגול!</button>
       <button class="jump-btn" id="jumpBtn" type="button" aria-label="קפיצה מעל רהיטים">קפיצה!</button>
     </div>
   </div>
@@ -5401,9 +5419,6 @@ function applyQuality(){
         }
       }
     }
-    if (GL3D.hairStrands)
-      GL3D.hairStrands.geometry.setDrawRange(0,
-        qHigh()?GL3D.hairStrandCount:Math.floor(GL3D.hairStrandCount*.36));
     size3D();
   }
   if (typeof chaseApplyQuality==="function") chaseApplyQuality();
@@ -5446,7 +5461,7 @@ const GL3D = { ready:false, loading:false, failed:false, renderer:null, scene:nu
   head:null, inner:null, morphMeshes:[], eyes:[], weights:{}, browL:null, browR:null, browMat:null,
   skinMat:null, scleraMats:[], shirtMat:null, collarMat:null, baseTint:null, red:null,
   hairMat:null, hairCap:null, hairTufts:null, hairSides:null, pimpleGroup:null, pimpleSrc:null,
-  keyLight:null, backdrop:null, hairStrands:null, hairStrandMat:null, hairStrandCount:0,
+  keyLight:null, backdrop:null, hairLocks:null,
   skinBump:null, haloTex:null,
   lastW:0, lastH:0 };
 function glStatus(t){ const el=$("glStatus"); if (el) el.textContent=t; }
@@ -5537,18 +5552,28 @@ function skinDetailMaps(){
   return {bump,rough};
 }
 function hairBumpTex(){
+  /* luminance streaks multiplied by the character's hair colour: thousands
+     of fine flowing strands inside one solid, full head of hair */
   return canvasTex(512,512,(x,s)=>{
-    x.fillStyle="#808080"; x.fillRect(0,0,s,s);
+    x.fillStyle="#d9d9d9"; x.fillRect(0,0,s,s);
     const rnd=seeded(424242);
-    for (let i=0;i<2600;i++){
-      const px=rnd()*s,py=rnd()*s,l=26+rnd()*60,wob=(rnd()-.5)*10;
-      x.strokeStyle=rnd()<.5?"rgba(40,40,40,.6)":"rgba(215,215,215,.55)";
-      x.lineWidth=.9+rnd()*1.3;
+    for (let i=0;i<5200;i++){
+      const px=rnd()*s,py=rnd()*s,l=34+rnd()*86,wob=(rnd()-.5)*16;
+      const v=rnd();
+      x.strokeStyle=v<.42?"rgba(88,88,88,.55)":v<.8?"rgba(150,150,150,.5)":"rgba(255,255,255,.62)";
+      x.lineWidth=.7+rnd()*1.5;
       x.beginPath(); x.moveTo(px,py);
-      x.quadraticCurveTo(px+wob,py+l*.55,px+wob*.4,py+l);
+      x.quadraticCurveTo(px+wob,py+l*.55,px+wob*.35,py+l);
       x.stroke();
     }
-  },4);
+    for (let i=0;i<260;i++){ /* soft clump shading so locks read as volume */
+      const px=rnd()*s,py=rnd()*s,r=14+rnd()*38;
+      const g=x.createRadialGradient(px,py,0,px,py,r);
+      g.addColorStop(0,rnd()<.5?"rgba(70,70,70,.20)":"rgba(255,255,255,.18)");
+      g.addColorStop(1,"rgba(128,128,128,0)");
+      x.fillStyle=g; x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+    }
+  },3);
 }
 function fabricBumpTex(){
   return canvasTex(256,256,(x,s)=>{
@@ -5624,9 +5649,9 @@ function haloTexture(){
   if (GL3D.haloTex) return GL3D.haloTex;
   const t=canvasTex(256,256,(x,s)=>{
     const g=x.createRadialGradient(128,128,8,128,128,128);
-    g.addColorStop(0,"rgba(226,52,30,.62)");
-    g.addColorStop(.45,"rgba(226,52,30,.34)");
-    g.addColorStop(.75,"rgba(226,52,30,.10)");
+    g.addColorStop(0,"rgba(226,64,38,.44)");
+    g.addColorStop(.45,"rgba(226,64,38,.22)");
+    g.addColorStop(.75,"rgba(226,64,38,.06)");
     g.addColorStop(1,"rgba(226,52,30,0)");
     x.fillStyle=g; x.fillRect(0,0,s,s);
     const rnd=seeded(13579);
@@ -5644,53 +5669,41 @@ function haloTexture(){
   GL3D.haloTex=t;
   return t;
 }
-/* thousands of individual hair strands flowing over the cap, drawn as
-   line segments with per-strand brightness; medium tier draws a subset */
-function buildHairStrands(inner){
-  const N=2600, SEG=2;
-  const pos=new Float32Array(N*SEG*2*3);
-  const col=new Float32Array(N*SEG*2*3);
-  const rnd=seeded(24680);
-  const C={x:0,y:1.660,z:-0.019}, R={x:0.0985,y:0.118,z:0.109};
-  const tilt=-0.34, ct=Math.cos(tilt), st=Math.sin(tilt);
-  let v=0;
-  for (let i=0;i<N;i++){
-    const az=(rnd()*2-1)*Math.PI;              /* 0 = front hairline */
-    const front=Math.cos(az);
-    const phiMax=front>0 ? 0.92+0.34*Math.abs(Math.sin(az)) : 1.88;
-    const phi=phiMax*Math.pow(rnd(),0.72);
-    const dx=Math.sin(phi)*Math.sin(az), dy=Math.cos(phi), dz=Math.sin(phi)*Math.cos(az);
-    let px=C.x+dx*R.x, py=C.y+dy*R.y, pz=C.z+dz*R.z;
-    /* match the cap's backward tilt */
-    const ry=py-C.y, rz=pz-C.z;
-    py=C.y+ry*ct-rz*st; pz=C.z+ry*st+rz*ct;
-    /* flow: away from the crown, swept back, drooping with gravity */
-    let fx=dx*.85, fy=dy-.55, fz=dz*.85-.5;
-    const fl=Math.hypot(fx,fy,fz)||1; fx/=fl; fy/=fl; fz/=fl;
-    const len=0.02+rnd()*0.026+(front<0?0.012:0);
-    const curl=(rnd()-.5)*0.008;
-    const mx=px+fx*len*.52+dx*.0035, my=py+fy*len*.52+dy*.0035, mz=pz+fz*len*.52+dz*.0035;
-    const ex=px+fx*len+curl, ey=py+fy*len-len*.38, ez=pz+fz*len;
-    const bright=0.42+rnd()*0.62;              /* vertex colour = shade */
-    const warm=0.92+rnd()*0.14;
-    const pts=[[px,py,pz],[mx,my,mz],[mx,my,mz],[ex,ey,ez]];
-    for (let k=0;k<4;k++){
-      pos[v*3]=pts[k][0]; pos[v*3+1]=pts[k][1]; pos[v*3+2]=pts[k][2];
-      const b=bright*(k<2?0.78:1);
-      col[v*3]=Math.min(1,b*warm); col[v*3+1]=b*0.94; col[v*3+2]=b*0.86;
-      v++;
-    }
+/* full, natural hair built from overlapping sculpted locks over the cap:
+   swept top, a real fringe along the hairline, sides and back. The fine
+   strand detail lives in the texture, so it never reads as straw lines. */
+function buildHairLocks(inner){
+  const grp=new THREE.Group();
+  const lock=(x,y,z,sx,sy,sz,rx,rz)=>{
+    const m=new THREE.Mesh(new THREE.SphereGeometry(1,22,16),GL3D.hairMat);
+    m.position.set(x,y,z); m.scale.set(sx,sy,sz);
+    m.rotation.set(rx||0,0,rz||0);
+    m.frustumCulled=false; m.castShadow=true;
+    grp.add(m); return m;
+  };
+  /* swept-back top, two overlapping layers for volume */
+  for (let i=-3;i<=3;i++){
+    lock(i*.0245,1.760-Math.abs(i)*.007,.002-Math.abs(i)*.005,
+         .031,.021,.078,.38,-i*.10);
+    lock(i*.026,1.744-Math.abs(i)*.008,-.030-Math.abs(i)*.004,
+         .033,.022,.072,.30,-i*.12);
   }
-  const geo=new THREE.BufferGeometry();
-  geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
-  geo.setAttribute("color",new THREE.BufferAttribute(col,3));
-  GL3D.hairStrandMat=new THREE.LineBasicMaterial({
-    vertexColors:true,transparent:true,opacity:.88});
-  GL3D.hairStrands=new THREE.LineSegments(geo,GL3D.hairStrandMat);
-  GL3D.hairStrands.frustumCulled=false;
-  GL3D.hairStrandCount=v;
-  geo.setDrawRange(0,qHigh()?v:Math.floor(v*.36));
-  inner.add(GL3D.hairStrands);
+  /* fringe: tips resting on the forehead, irregular like real hair */
+  for (let i=-3;i<=3;i++){
+    const edge=Math.abs(i)===3;
+    lock(i*.0235,1.722-(edge?.014:0)+((i+3)%2)*.004,.070-Math.abs(i)*.010,
+         .027,.032,.036,.58,-i*.14);
+  }
+  lock(0,1.736,.058,.052,.030,.044,.5,0);            /* front sweep */
+  [-1,1].forEach(side=>{
+    lock(side*.089,1.692,.006,.025,.054,.064,.08,-side*.16);   /* sides */
+    lock(side*.083,1.630,.040,.016,.036,.027,.1,-side*.1);     /* sideburns */
+    lock(side*.072,1.728,-.052,.034,.040,.058,.3,-side*.2);    /* back corners */
+  });
+  lock(0,1.694,-.094,.084,.064,.036,.22,0);          /* back */
+  lock(0,1.748,-.062,.070,.040,.052,.42,0);          /* crown */
+  GL3D.hairLocks=grp;
+  inner.add(grp);
 }
 function buildFaceExtras(inner){
   /* the CC0 head ships bald and brow-less: add brows (they carry the anger),
@@ -5702,28 +5715,9 @@ function buildFaceExtras(inner){
                [0.014,0.002,-0.004],[0.0235,-0.004,-0.012]]
       .map(p=>[side*p[0],p[1],p[2]]);
     const grp=new THREE.Group();
-    const m=tubeFromPoints(pts,0.0036,GL3D.browMat);
-    m.scale.set(1,0.7,0.55);
+    const m=tubeFromPoints(pts,0.0044,GL3D.browMat);
+    m.scale.set(1,0.62,0.5);
     grp.add(m);
-    /* individual brow hairs angled along the brow */
-    const rnd=seeded(side>0?777:888), HN=150;
-    const hp=new Float32Array(HN*2*3), hc=new Float32Array(HN*2*3);
-    for (let i=0;i<HN;i++){
-      const t=rnd(), bx=side*(-0.0235+0.047*t);
-      const by=0.0045*Math.sin(t*Math.PI)-0.002*t+(rnd()-.5)*0.0035;
-      const bz=0.0095-0.02*t+(rnd()-.5)*0.002;
-      const ang=side*(0.5+0.7*t), hl=0.0035+rnd()*0.003;
-      hp.set([bx,by,bz,bx+Math.sin(ang)*hl,by+Math.cos(ang)*hl*.62,bz+0.0012],i*6);
-      const b=0.5+rnd()*0.55;
-      hc.set([b,b*.94,b*.86,b,b*.94,b*.86],i*6);
-    }
-    const hg=new THREE.BufferGeometry();
-    hg.setAttribute("position",new THREE.BufferAttribute(hp,3));
-    hg.setAttribute("color",new THREE.BufferAttribute(hc,3));
-    const hairs=new THREE.LineSegments(hg,
-      new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.9}));
-    hairs.frustumCulled=false;
-    grp.add(hairs);
     grp.position.set(side*0.0345,1.657,0.062);
     grp.userData={x:side*0.0345,y:1.657};
     inner.add(grp);
@@ -5742,11 +5736,12 @@ function buildFaceExtras(inner){
   });
   /* hair: the model ships bald. A tilted cap + tufts (spiky/wavy/grey) or
      side patches only (bald), coloured per character in applyChar3D. */
-  GL3D.hairMat=new THREE.MeshPhysicalMaterial({color:0x4a2c17,roughness:.6,
-    bumpMap:hairBumpTex(),bumpScale:.5,clearcoat:.22,clearcoatRoughness:.5,
-    sheen:.85,sheenRoughness:.45,sheenColor:new THREE.Color(0xa06a3a),envMapIntensity:.65});
+  const hairTex=hairBumpTex();
+  GL3D.hairMat=new THREE.MeshPhysicalMaterial({color:0x4a2c17,roughness:.54,
+    map:hairTex,bumpMap:hairTex,bumpScale:.32,clearcoat:.16,clearcoatRoughness:.55,
+    sheen:.8,sheenRoughness:.5,sheenColor:new THREE.Color(0x7a4c26),envMapIntensity:.38});
   if ("anisotropy" in GL3D.hairMat) GL3D.hairMat.anisotropy=.6;
-  const hairGeo=new THREE.SphereGeometry(1,40,26,0,Math.PI*2,0,Math.PI*.55);
+  const hairGeo=new THREE.SphereGeometry(1,44,28,0,Math.PI*2,0,Math.PI*.58);
   { /* gentle noise so the cap reads as hair, not a helmet */
     const pos=hairGeo.attributes.position, v=new THREE.Vector3();
     for (let i=0;i<pos.count;i++){
@@ -5757,20 +5752,20 @@ function buildFaceExtras(inner){
     hairGeo.computeVertexNormals();
   }
   GL3D.hairCap=new THREE.Mesh(hairGeo,GL3D.hairMat);
-  GL3D.hairCap.scale.set(0.0975,0.117,0.108);
-  GL3D.hairCap.position.set(0,1.660,-0.019);
-  GL3D.hairCap.rotation.x=-0.34;
+  GL3D.hairCap.scale.set(0.0995,0.119,0.110);
+  GL3D.hairCap.position.set(0,1.662,-0.018);
+  GL3D.hairCap.rotation.x=-0.30;
   GL3D.hairCap.frustumCulled=false;
   GL3D.hairCap.castShadow=true;
   inner.add(GL3D.hairCap);
-  buildHairStrands(inner);
+  buildHairLocks(inner);
   GL3D.hairTufts=new THREE.Group();
-  for (let i=0;i<11;i++){
-    const a=(i/10-0.5)*1.7;
-    const tuft=new THREE.Mesh(new THREE.ConeGeometry(0.015,0.042,10),GL3D.hairMat);
-    tuft.position.set(Math.sin(a)*0.068,1.750-Math.abs(a)*0.014,0.024-Math.abs(a)*0.028);
-    tuft.rotation.set(-0.55-Math.abs(a)*0.25,0,-a*0.5);
-    tuft.frustumCulled=false;
+  for (let i=-3;i<=3;i++){ /* swept-up spikes as soft locks, never cones */
+    const tuft=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),GL3D.hairMat);
+    tuft.position.set(i*.025,1.782-Math.abs(i)*.009,.016-Math.abs(i)*.008);
+    tuft.scale.set(.026,.046,.034);
+    tuft.rotation.set(-.62-Math.abs(i)*.08,0,-i*.16);
+    tuft.frustumCulled=false; tuft.castShadow=true;
     GL3D.hairTufts.add(tuft);
   }
   inner.add(GL3D.hairTufts);
@@ -5819,17 +5814,23 @@ function applyChar3D(){
   if (GL3D.skinMat) GL3D.skinMat.color.copy(GL3D.baseTint);
   if (GL3D.browMat) GL3D.browMat.color.set(c.hairStyle==="grey"?"#bdbdbd":c.hair);
   if (GL3D.hairMat) GL3D.hairMat.color.set(c.hair);
-  if (GL3D.hairStrandMat){
-    GL3D.hairStrandMat.color.set(c.hairStyle==="grey"?"#d8d8d8":c.hair);
-    GL3D.hairStrands.visible=c.hairStyle!=="bald";
-  }
   if (GL3D.hairCap){
     const bald=c.hairStyle==="bald";
     GL3D.hairCap.visible=!bald;
-    GL3D.hairTufts.visible=c.hairStyle==="spiky";
+    if (GL3D.hairLocks){
+      GL3D.hairLocks.visible=!bald;
+      const thin=c.hairStyle==="grey"?.8:1;   /* grandpa: thinner on top */
+      GL3D.hairLocks.scale.set(1,thin,1);
+      GL3D.hairLocks.position.y=c.hairStyle==="grey"?1.662*(1-thin):0;
+      GL3D.hairLocks.rotation.z=0;
+      GL3D.hairLocks.position.x=c.hairStyle==="wavy"?.008:0;
+    }
+    GL3D.hairTufts.visible=c.hairStyle==="spiky"||c.hairStyle==="wavy";
+    GL3D.hairTufts.position.set(c.hairStyle==="wavy"?.030:0,
+                                c.hairStyle==="wavy"?-.034:0,0);
     GL3D.hairSides.visible=bald||c.hairStyle==="grey";
-    GL3D.hairCap.rotation.x=c.hairStyle==="wavy"?-0.20:-0.34;
-    GL3D.hairCap.position.y=c.hairStyle==="wavy"?1.654:1.660;
+    GL3D.hairCap.rotation.x=c.hairStyle==="wavy"?-0.20:-0.30;
+    GL3D.hairCap.position.y=c.hairStyle==="wavy"?1.656:1.662;
   }
   if (GL3D.shirtMat) GL3D.shirtMat.color.set(c.shirt);
   if (GL3D.collarMat) GL3D.collarMat.color.set(c.shirtDark);
@@ -5971,15 +5972,15 @@ const PIMPLE_MATS={};
 function pimpleMats(){
   if (PIMPLE_MATS.dome) return PIMPLE_MATS;
   const phys=(color,rough,emissive)=>new THREE.MeshPhysicalMaterial({
-    color,roughness:rough,clearcoat:.85,clearcoatRoughness:.28,
-    bumpMap:GL3D.skinBump||null,bumpScale:.3,
-    sheen:.7,sheenRoughness:.5,sheenColor:new THREE.Color(0xff8a66),
-    emissive,emissiveIntensity:.35,envMapIntensity:1.0,
-    specularIntensity:.8,ior:1.38});
-  PIMPLE_MATS.base=phys(0xd96a52,.58,0x2e0a04);
-  PIMPLE_MATS.dome=phys(0xe57a5c,.34,0x2e0803);
-  PIMPLE_MATS.domeHot=phys(0xdd3c22,.38,0x380a04);
-  PIMPLE_MATS.head=phys(0xf2cf5e,.26,0x4a3606);
+    color,roughness:rough,clearcoat:.55,clearcoatRoughness:.42,
+    bumpMap:GL3D.skinBump||null,bumpScale:.25,
+    sheen:.65,sheenRoughness:.55,sheenColor:new THREE.Color(0xff9a76),
+    emissive,emissiveIntensity:.16,envMapIntensity:.8,
+    specularIntensity:.65,ior:1.38});
+  PIMPLE_MATS.base=phys(0xda7a5c,.62,0x2e0a04);
+  PIMPLE_MATS.dome=phys(0xe08a68,.46,0x2e0803);
+  PIMPLE_MATS.domeHot=phys(0xd95a3c,.48,0x380a04);
+  PIMPLE_MATS.head=phys(0xf0dc9a,.38,0x4a3606);
   PIMPLE_MATS.head.transparent=true; PIMPLE_MATS.head.opacity=.97;
   PIMPLE_MATS.headDark=phys(0x2e1d12,.4,0x000000);
   PIMPLE_MATS.halo=new THREE.MeshBasicMaterial({map:haloTexture(),
@@ -5999,34 +6000,34 @@ function spotToFace(p){
 function buildPimple3D(p){
   const M=pimpleMats();
   const g=new THREE.Group();
-  const size=p.type==="cyst"?1.5:p.type==="inflamed"?1.28:p.type==="double"?1.18:1;
-  const base=new THREE.Mesh(new THREE.SphereGeometry(0.0098,24,16),M.base);
-  base.scale.set(1.08,1.08,0.5); base.position.z=0.0008;
+  const size=p.type==="cyst"?1.42:p.type==="inflamed"?1.22:p.type==="double"?1.12:1;
+  const base=new THREE.Mesh(new THREE.SphereGeometry(0.0074,24,16),M.base);
+  base.scale.set(1.12,1.12,0.34); base.position.z=0.0002;
   g.add(base);
-  const dome=new THREE.Mesh(new THREE.SphereGeometry(0.0086,28,20),
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(0.0059,28,20),
     p.type==="inflamed"?M.domeHot:M.dome);
-  dome.scale.set(1,1,0.82); dome.position.z=0.0034;
+  dome.scale.set(1,1,0.62); dome.position.z=0.0016;
   g.add(dome);
   const heads=[];
   const mkHead=(hx,hy,r,mat)=>{
     const hd=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),mat);
-    hd.scale.set(1,1,0.9); hd.position.set(hx,hy,0.0094);
+    hd.scale.set(1,1,0.72); hd.position.set(hx,hy,0.0052);
     g.add(hd); heads.push(hd);
   };
-  if (p.type==="black") mkHead(0,0,0.0036,M.headDark);
-  else if (p.type==="double"){ mkHead(-0.0048,0.0012,0.0046,M.head); mkHead(0.0048,-0.0012,0.0046,M.head); }
-  else if (p.type==="inflamed") mkHead(0,0.001,0.0034,M.head);
-  else mkHead(0,0.0008,0.0043,M.head);
-  const halo=new THREE.Mesh(new THREE.PlaneGeometry(0.052,0.052),M.halo);
+  if (p.type==="black") mkHead(0,0,0.0026,M.headDark);
+  else if (p.type==="double"){ mkHead(-0.0036,0.001,0.0032,M.head); mkHead(0.0036,-0.001,0.0032,M.head); }
+  else if (p.type==="inflamed") mkHead(0,0.0008,0.0025,M.head);
+  else mkHead(0,0.0006,0.0031,M.head);
+  const halo=new THREE.Mesh(new THREE.PlaneGeometry(0.040,0.040),M.halo);
   halo.position.z=0.0012; halo.renderOrder=1;
   g.add(halo);
-  const strand=new THREE.Mesh(new THREE.SphereGeometry(0.0033,18,14),M.head);
-  strand.position.set(0,0,0.011); strand.visible=false;
+  const strand=new THREE.Mesh(new THREE.SphereGeometry(0.0027,18,14),M.head);
+  strand.position.set(0,0,0.007); strand.visible=false;
   g.add(strand);
   g.traverse(o=>{ o.frustumCulled=false; o.castShadow=true; });
   halo.castShadow=false;
   const {pos,normal}=spotToFace(p);
-  g.position.copy(pos).addScaledVector(normal,-0.0012);
+  g.position.copy(pos).addScaledVector(normal,-0.0018);
   g.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
   g.userData={size,dome,heads,base,halo,strand};
   GL3D.pimpleGroup.add(g);
@@ -6045,12 +6046,12 @@ function syncPimples3D(){
     if (!p.mesh3d) p.mesh3d=buildPimple3D(p);
     const m=p.mesh3d, prog=p.progress/100;
     const press=(S.active===p&&S.squeezing)?S.pressure/100:0;
-    const s=m.userData.size*(p.dense||1)*(1+prog*.30+press*.05);
+    const s=m.userData.size*(p.dense||1)*(1+prog*.24+press*.04);
     m.visible=true;
-    m.scale.set(s,s,s*(1+prog*.75));
-    const hs=1+prog*1.15;
-    m.userData.heads.forEach(h=>h.scale.set(hs,hs,0.9*hs));
-    m.userData.dome.scale.set(1+prog*.18,1+prog*.18,0.82+prog*.35);
+    m.scale.set(s,s,s*(1+prog*.6));
+    const hs=1+prog*.95;
+    m.userData.heads.forEach(h=>h.scale.set(hs,hs,0.72*hs));
+    m.userData.dome.scale.set(1+prog*.15,1+prog*.15,0.62+prog*.34);
     if (m.userData.halo){
       const hp=1+prog*.55+press*.3;
       m.userData.halo.scale.set(hp,hp,1);
@@ -6063,7 +6064,7 @@ function syncPimples3D(){
         const k=(prog-.42)/.58;
         st.scale.set(0.75+k*.5,0.75+k*1.9,0.75+k*1.5);
         st.position.set(Math.sin(performance.now()/240+p.x*4)*0.0012*k,
-                        -0.0055*k,0.0115+k*0.004);
+                        -0.0055*k,0.0075+k*0.004);
       }
     }
   });
@@ -6107,9 +6108,9 @@ function apply3D(dx,dy,tilt){
   head.rotation.x=clamp(S.pressure/100*.05+(expr==="faint"?.12:0)
     +Math.sin(now/3100)*0.006,0,.16);
   if (GL3D.backdrop) GL3D.backdrop.position.x=-dx*0.00012;
-  if (GL3D.hairStrands&&GL3D.hairStrands.visible)
-    GL3D.hairStrands.rotation.z=Math.sin(now/1900)*0.004
-      +(raging()?Math.sin(now/90)*0.006:0);
+  if (GL3D.hairLocks&&GL3D.hairLocks.visible&&char().hairStyle!=="wavy")
+    GL3D.hairLocks.rotation.z=Math.sin(now/1900)*0.0022
+      +(raging()?Math.sin(now/90)*0.0035:0);
   head.rotation.y=clamp(dx*.004,-.06,.06)
     + (raging()?Math.sin(now/68)*.05:anger<30&&!S.squeezing?Math.sin(now/2400)*.02:0);
   head.scale.set(1,1-S.pressure/100*.03,1);
@@ -7988,13 +7989,13 @@ function buildChaseHouse(scene,T){
         tealFabric=chMat(0x15919c,.94,{map:T.fabric,bumpMap:T.fabric,bumpScale:.35}),
         tealDark=chMat(0x0b5a62,.94,{map:T.fabric});
   /* floors: wood inside, lawn outside, stone strip under the door wall */
-  const floor=chMesh(scene,new THREE.PlaneGeometry(640/90,608/90),
-    chMat(0xffffff,.55,{map:T.wood,normalMap:T.woodN,normalScale:new THREE.Vector2(.7,.7)}),0,0,cZ(496),false);
+  const floor=chMesh(scene,new THREE.PlaneGeometry(1280/90,608/90),
+    chMat(0xffffff,.55,{map:T.wood,normalMap:T.woodN,normalScale:new THREE.Vector2(.7,.7)}),cX(320),0,cZ(496),false);
   floor.rotation.x=-Math.PI/2;
-  const lawn=chMesh(scene,new THREE.PlaneGeometry(640/90,196/90),
-    chMat(0xffffff,.95,{map:T.grass}),0,-.012,cZ(96),false);
+  const lawn=chMesh(scene,new THREE.PlaneGeometry(1280/90,344/90),
+    chMat(0xffffff,.95,{map:T.grass}),cX(320),-.012,cZ(22),false);
   lawn.rotation.x=-Math.PI/2;
-  chRect(scene,0,156,640,44,.04,chMat(0xc9b18c,.9));
+  chRect(scene,-320,156,1280,44,.04,chMat(0xc9b18c,.9));
   /* rug under couch + coffee table */
   const rug=chMesh(scene,new THREE.PlaneGeometry(430/90,240/90),
     chMat(0xffffff,.96,{map:T.rug}),cX(386),.012,cZ(560),false);
@@ -8004,8 +8005,24 @@ function buildChaseHouse(scene,T){
   chBox(scene,452/90,wallH,.16,cX(226),wallH/2,wallZ,wallMat);
   chBox(scene,124/90,wallH,.16,cX(578),wallH/2,wallZ,wallMat);
   chBox(scene,64/90,wallH-2.08,.16,cX(484),2.08+(wallH-2.08)/2,wallZ,wallMat);
-  chBox(scene,.16,wallH,608/90,cX(2),wallH/2,cZ(496),wallMat);
-  chBox(scene,.16,wallH,608/90,cX(638),wallH/2,cZ(496),wallMat);
+  chBox(scene,320/90,wallH,.16,cX(-160),wallH/2,wallZ,wallMat);   /* bedroom north */
+  chBox(scene,120/90,wallH,.16,cX(700),wallH/2,wallZ,wallMat);    /* bathroom north */
+  chBox(scene,136/90,wallH,.16,cX(892),wallH/2,wallZ,wallMat);
+  chBox(scene,64/90,wallH-2.08,.16,cX(792),2.08+(wallH-2.08)/2,wallZ,wallMat);
+  /* partition walls with real door gaps, so the chase loops room to room:
+     west gaps y 380-470 + 640-720, east gaps y 300-390 + 620-700 */
+  [[0,192,380],[0,470,640],[0,720,800],
+   [640,192,300],[640,390,620],[640,700,800]].forEach(function(seg){
+    chBox(scene,.16,wallH,(seg[2]-seg[1])/90,cX(seg[0]),wallH/2,cZ((seg[1]+seg[2])/2),wallMat);
+  });
+  /* outer walls */
+  chBox(scene,.16,wallH,608/90,cX(-318),wallH/2,cZ(496),wallMat);
+  chBox(scene,.16,wallH,608/90,cX(958),wallH/2,cZ(496),wallMat);
+  /* door frames on the partition gaps */
+  [[0,380],[0,470],[0,640],[0,720],[640,300],[640,390],[640,620],[640,700]]
+  .forEach(function(j){
+    chBox(scene,.22,2.12,.09,cX(j[0]),1.06,cZ(j[1]),woodDark,false);
+  });
   /* skirting + picture rail trim */
   chBox(scene,452/90,.12,.2,cX(226),.06,wallZ,woodDark,false);
   chBox(scene,124/90,.12,.2,cX(578),.06,wallZ,woodDark,false);
@@ -8021,8 +8038,20 @@ function buildChaseHouse(scene,T){
   chSph(doorPivot,.04,-54/90,1.02,.07,chMat(0xffb020,.35,{metalness:.7}),1,1,1,false);
   doorPivot.rotation.y=-.5;
   CH3.door=doorPivot;
+  /* second garden door (bathroom side) so garden loops re-enter elsewhere */
+  chBox(scene,.09,2.12,.22,cX(760),1.06,wallZ,woodDark);
+  chBox(scene,.09,2.12,.22,cX(824),1.06,wallZ,woodDark);
+  chBox(scene,73/90,.1,.22,cX(792),2.12,wallZ,woodDark);
+  const door2Pivot=new THREE.Group();
+  door2Pivot.position.set(cX(820),0,wallZ); scene.add(door2Pivot);
+  chBox(door2Pivot,58/90,2.04,.055,-29/90,1.02,0,woodMid);
+  chBox(door2Pivot,42/90,.78,.02,-29/90,1.52,.04,woodDark,false);
+  chBox(door2Pivot,42/90,.78,.02,-29/90,.56,.04,woodDark,false);
+  chSph(door2Pivot,.04,-54/90,1.02,.07,chMat(0xffb020,.35,{metalness:.7}),1,1,1,false);
+  door2Pivot.rotation.y=-.5;
+  CH3.door2=door2Pivot; CH3.door2Ang=-.5;
   /* windows in the north wall: warm evening glass, frames, curtains */
-  [[150,300],[330,300]].forEach(function(win){
+  [[150,300],[330,300],[-170,300],[892,300]].forEach(function(win){
     const wx=cX(win[0]);
     chBox(scene,1.35,1.25,.06,wx,1.62,wallZ+.03,
       chMat(0x2b4a6e,.15,{emissive:0x87b5d9,emissiveIntensity:.55}),false);
@@ -8217,19 +8246,230 @@ function buildChaseHouse(scene,T){
   const toyBlock=chBox(scene,.34,.34,.34,cX(211),.17,cZ(663),chMat(0x2b5fc7,.7));
   toyBlock.rotation.y=.5;
   chSph(scene,.12,cX(216),.12,cZ(690),chMat(0x22b573,.55),1,1,1);
+
+  /* ---- west wing: bedroom (north) + laundry hall (south) ---- */
+  const bedRug=chMesh(scene,new THREE.PlaneGeometry(250/90,190/90),
+    chMat(0xa92f4f,.96,{map:T.fabric}),cX(-170),.012,cZ(345),false);
+  bedRug.rotation.x=-Math.PI/2;
+  chRect(scene,-300,230,130,130,.34,woodDark,.06);              /* bed frame */
+  chRect(scene,-300,222,130,26,.95,woodDark,.06);               /* headboard */
+  const mattress=chBox(scene,1.32,.22,1.34,cX(-235),.5,cZ(298),cream);
+  const blanket=chBox(scene,1.36,.13,.92,cX(-235),.6,cZ(322),
+    chMat(0xff8fb2,.95,{map:T.fabric,bumpMap:T.fabric,bumpScale:.3}));
+  blanket.rotation.x=.05;
+  [-268,-202].forEach(function(px){
+    const pil=chBox(scene,.52,.15,.36,cX(px),.66,cZ(252),white);
+    pil.rotation.x=-.28;
+  });
+  chRect(scene,-120,200,100,50,2.05,woodMid);                   /* wardrobe */
+  chBox(scene,.03,1.7,.04,cX(-70),1.05,cZ(252),woodDark,false);
+  chSph(scene,.035,cX(-78),1.05,cZ(256),steel,1,1,1,false);
+  chSph(scene,.035,cX(-62),1.05,cZ(256),steel,1,1,1,false);
+  chRect(scene,-162,232,40,40,.55,woodMid);                     /* nightstand */
+  chCyl(scene,.05,.07,.3,cX(-142),.72,cZ(252),steel,12);
+  chCyl(scene,.13,.18,.22,cX(-142),.96,cZ(252),
+    chMat(0xffe2ae,.9,{emissive:0xffc98a,emissiveIntensity:.7,side:THREE.DoubleSide}),18);
+  /* vanity desk he can duck under + stool */
+  chRect(scene,-302,402,86,48,.06,woodMid,.72);
+  [[-294,410],[-224,410],[-294,442],[-224,442]].forEach(function(l){
+    chBox(scene,.07,.72,.07,cX(l[0]),.36,cZ(l[1]),woodDark);
+  });
+  chBox(scene,.62,.8,.05,cX(-259),1.28,cZ(406),woodDark,false);
+  chMesh(scene,new THREE.PlaneGeometry(.52,.7),
+    chMat(0xd8f2f7,.06,{metalness:.9,envMapIntensity:1.6}),cX(-259),1.28,cZ(409),false);
+  chCyl(scene,.24,.24,.09,cX(-259),.48,cZ(478),wineFabric,20);
+  chCyl(scene,.05,.07,.44,cX(-259),.22,cZ(478),woodDark,10);
+  /* laundry: washer + dryer, ironing board (duck), basket, shelf, boxes */
+  [[-260,0xdfe9e6],[-170,0xcfe0da]].forEach(function(wm){
+    chRect(scene,wm[0]-40,500,80,80,1.0,chMat(wm[1],.4,{metalness:.2}));
+    const drum=chCyl(scene,.3,.3,.05,cX(wm[0]),.52,cZ(582),
+      chMat(0x2b4a6e,.15,{metalness:.6}),26);
+    drum.rotation.x=Math.PI/2;
+    chCyl(scene,.07,.07,.04,cX(wm[0]-24),.88,cZ(582),cabDark,14).rotation.x=Math.PI/2;
+  });
+  const ironTop=chBox(scene,1.55,.05,.42,cX(-190),.82,cZ(660),
+    chMat(0x57b8e8,.9,{map:T.fabric}));
+  [[-238,1],[-142,-1]].forEach(function(lg){
+    const leg=chBox(scene,.05,.86,.36,cX(lg[0]),.4,cZ(660),steel);
+    leg.rotation.z=lg[1]*.42;
+  });
+  chBox(scene,.3,.16,.2,cX(-150),.93,cZ(660),chMat(0xff5a4e,.5),false); /* iron */
+  chRect(scene,-92,618,62,62,.52,chMat(0xf6ead2,.9,{map:T.fabric}));    /* laundry basket */
+  chSph(scene,.3,cX(-61),.56,cZ(649),chMat(0xff8fb2,.95,{map:T.fabric}),1,.55,1,false);
+  chSph(scene,.26,cX(-44),.54,cZ(636),chMat(0x8fd0e8,.95,{map:T.fabric}),1,.5,1,false);
+  chRect(scene,-312,700,52,92,1.8,woodDark);                    /* hall shelf */
+  for(let i=0;i<3;i++) chBox(scene,.5,.05,.92,cX(-286),.45+i*.55,cZ(746),woodMid,false);
+  chRect(scene,-128,718,76,72,.7,cardMat);
+  const hallBox=chRect(scene,-116,730,54,52,.48,cardMat,.7); hallBox.rotation.y=-.2;
+
+  /* ---- east wing: bathroom (north) + study (south) ---- */
+  const bathFloor=chMesh(scene,new THREE.PlaneGeometry(320/90,278/90),
+    chMat(0xffffff,.4,{map:T.tile}),cX(800),.014,cZ(331),false);
+  bathFloor.rotation.x=-Math.PI/2;
+  chRect(scene,660,222,142,98,.58,white);                       /* tub */
+  const tubWater=chMesh(scene,new THREE.PlaneGeometry(1.34,.86),
+    chMat(0x57b8e8,.1,{transparent:true,opacity:.82}),cX(731),.56,cZ(271),false);
+  tubWater.rotation.x=-Math.PI/2;
+  chCyl(scene,.035,.035,.34,cX(676),.78,cZ(271),steel,10);
+  chSph(scene,.11,cX(706),.62,cZ(252),chMat(0xffd23e,.55),1,.85,1.15,false); /* duck */
+  chSph(scene,.07,cX(706),.72,cZ(240),chMat(0xffd23e,.55),1,1,1,false);
+  const beak=chMesh(scene,new THREE.ConeGeometry(.045,.1,12),
+    chMat(0xff8a2a,.55),cX(706),.71,cZ(231),false);
+  beak.rotation.x=-Math.PI/2;
+  chRect(scene,830,200,120,60,.9,cabMat);                       /* sink counter */
+  chRect(scene,826,196,128,68,.06,white,.9);
+  chCyl(scene,.2,.15,.14,cX(890),.99,cZ(230),white,22);
+  const bathFaucet=chMesh(scene,new THREE.TorusGeometry(.11,.02,10,20,Math.PI),
+    steel,cX(890),1.14,cZ(212));
+  bathFaucet.rotation.y=Math.PI/2;
+  chBox(scene,.8,1.0,.05,cX(890),1.72,cZ(196),woodDark,false);
+  chMesh(scene,new THREE.PlaneGeometry(.7,.9),
+    chMat(0xd8f2f7,.06,{metalness:.9,envMapIntensity:1.6}),cX(890),1.72,cZ(199),false);
+  chRect(scene,882,302,58,66,.44,white);                        /* toilet */
+  chCyl(scene,.27,.22,.16,cX(911),.5,cZ(338),white,20);
+  chRect(scene,884,296,54,22,.62,white,.44);
+  chBox(scene,.04,1.9,1.05,cX(762),.98,cZ(412),
+    chMat(0xbfe8f2,.08,{transparent:true,opacity:.38,metalness:.4}),false); /* shower glass */
+  chCyl(scene,.16,.2,.05,cX(706),1.92,cZ(412),steel,18);
+  const bathMat=chMesh(scene,new THREE.PlaneGeometry(120/90,44/90),
+    chMat(0xff8fb2,.96,{map:T.fabric}),cX(731),.02,cZ(346),false);
+  bathMat.rotation.x=-Math.PI/2;
+  /* study: big desk (duck under), chair, bookshelf, beanbag, spare bed */
+  const studyRug=chMesh(scene,new THREE.PlaneGeometry(260/90,220/90),
+    chMat(0x2b5fc7,.96,{map:T.fabric}),cX(800),.012,cZ(650),false);
+  studyRug.rotation.x=-Math.PI/2;
+  chRect(scene,680,520,162,70,.07,woodMid,.74);
+  [[692,532],[830,532],[692,578],[830,578]].forEach(function(l){
+    chBox(scene,.08,.74,.08,cX(l[0]),.37,cZ(l[1]),woodDark);
+  });
+  chBox(scene,.86,.54,.04,cX(761),1.12,cZ(540),chMat(0x14181a,.4),false);
+  chMesh(scene,new THREE.PlaneGeometry(.78,.46),
+    chMat(0x9fd8f2,.3,{emissive:0x6fb8d9,emissiveIntensity:.7}),cX(761),1.12,cZ(543),false);
+  chBox(scene,.7,.04,.26,cX(761),.83,cZ(572),chMat(0x2a3236,.5),false);
+  const deskLamp=chCyl(scene,.16,.22,.26,cX(820),1.06,cZ(540),
+    chMat(0xffe2ae,.9,{emissive:0xffc98a,emissiveIntensity:.8,side:THREE.DoubleSide}),18);
+  deskLamp.castShadow=false;
+  const studyChair=new THREE.Group();
+  studyChair.position.set(cX(765),0,cZ(628)); studyChair.rotation.y=.5; scene.add(studyChair);
+  chBox(studyChair,.5,.08,.5,0,.48,0,wineFabric);
+  chBox(studyChair,.5,.62,.08,0,.86,-.24,wineDark);
+  chCyl(studyChair,.04,.04,.46,0,.23,0,steel,10);
+  chCyl(studyChair,.3,.34,.05,0,.03,0,steel,18);
+  chRect(scene,884,500,64,180,1.85,woodDark);                   /* study bookshelf */
+  for(let shelf=0;shelf<3;shelf++){
+    const sy=.34+shelf*.55;
+    chBox(scene,.62,.04,1.86,cX(884),sy,cZ(590),woodMid,false);
+    let bz2=cZ(512);
+    while(bz2<cZ(664)){
+      const bw=.05+rnd()*.05, bh=.3+rnd()*.15;
+      chBox(scene,.34,bh,bw,cX(908),sy+bh/2+.02,bz2+bw/2,
+        chMat(bookCols[Math.floor(rnd()*bookCols.length)],.85),false);
+      bz2+=bw+.012;
+    }
+  }
+  const bean=chSph(scene,.52,cX(712),.3,cZ(722),
+    chMat(0xffb020,.95,{map:T.fabric,bumpMap:T.fabric,bumpScale:.3}),1,.62,1);
+  bean.rotation.y=.4;
+  chRect(scene,806,694,144,96,.32,woodDark,.06);                /* spare bed */
+  chBox(scene,1.5,.2,.96,cX(878),.46,cZ(742),cream);
+  const spareBlanket=chBox(scene,1.54,.12,.62,cX(878),.56,cZ(758),
+    chMat(0x8fd0e8,.95,{map:T.fabric}));
+  spareBlanket.rotation.x=.04;
+
+  /* ---- knockable props: he drops these while fleeing (see HAZARD_DEFS) ---- */
+  CH3.hazardProps=HAZARD_DEFS.map(function(def){
+    const g=new THREE.Group();
+    g.position.set(cX(def.x),0,cZ(def.y));
+    scene.add(g);
+    const steelM=chMat(0xb9c4c9,.3,{metalness:.85});
+    if(def.kind==="vase"){
+      chCyl(g,.17,.2,.62,0,.31,0,woodDark,14);                  /* pedestal */
+      chCyl(g,.13,.19,.52,0,.88,0,chMat(0x2b5fc7,.22),20);
+      chCyl(g,.08,.12,.2,0,1.22,0,chMat(0x57b8e8,.22),18);
+      [-.12,0,.12].forEach(function(fx,i){
+        chCyl(g,.014,.014,.42,fx,1.42,0,leafMat,6);
+        chSph(g,.085,fx*1.7,1.66,(i-1)*.06,
+          chMat([0xff5a4e,0xffb020,0xff8fb2][i],.6),1,1,1,false);
+      });
+    } else if(def.kind==="chair"){
+      chBox(g,.46,.06,.46,0,.46,0,tealFabric);
+      chBox(g,.46,.58,.06,0,.8,-.21,tealDark);
+      [[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]].forEach(function(l){
+        chBox(g,.05,.46,.05,l[0],.23,l[1],woodDark);
+      });
+      g.rotation.y=-.7;
+    } else if(def.kind==="pot"){
+      chCyl(g,.3,.26,.42,0,.21,0,steelM,24);
+      chCyl(g,.31,.31,.05,0,.45,0,chMat(0x8a959b,.3,{metalness:.85}),24);
+      chSph(g,.06,0,.52,0,chMat(0x22282b,.5),1,1,1,false);
+      [-.36,.36].forEach(function(hx){
+        const hd=chMesh(g,new THREE.TorusGeometry(.09,.022,8,16,Math.PI),steelM,hx,.34,0);
+        hd.rotation.z=hx<0?Math.PI/2:-Math.PI/2;
+      });
+      const soup=chMesh(g,new THREE.CircleGeometry(.27,22),
+        chMat(0xe86a2a,.35),0,.43,0,false);
+      soup.rotation.x=-Math.PI/2;
+    } else if(def.kind==="books"){
+      for(let i=0;i<5;i++){
+        const bk=chBox(g,.52-i*.04,.09,.38-i*.02,(rnd()-.5)*.06,.05+i*.095,(rnd()-.5)*.05,
+          chMat(bookCols[i%bookCols.length],.85));
+        bk.rotation.y=(rnd()-.5)*.5;
+      }
+    } else if(def.kind==="plant"){
+      chCyl(g,.26,.19,.4,0,.2,0,chMat(0xc2543a,.85),18);
+      chCyl(g,.04,.06,.55,0,.65,0,chMat(0x5b3a1e,.9),8);
+      for(let i=0;i<7;i++){
+        const a=i/7*Math.PI*2;
+        const leaf=chSph(g,.26,Math.cos(a)*.26,1.0+((i*31)%30)/100,Math.sin(a)*.26,
+          i%2?leafMat:leafMat2,1.5,.3,.5);
+        leaf.rotation.set(Math.sin(a)*.7,-a,Math.cos(a)*.7);
+      }
+    } else if(def.kind==="basket"){
+      chCyl(g,.34,.27,.5,0,.25,0,chMat(0xf6ead2,.9,{map:T.fabric}),18);
+      chSph(g,.27,-.08,.52,0,chMat(0x8fd0e8,.95,{map:T.fabric}),1,.55,1,false);
+      chSph(g,.24,.14,.54,.08,chMat(0xff8fb2,.95,{map:T.fabric}),1,.5,1,false);
+      chSph(g,.2,0,.58,-.14,white,1,.5,1,false);
+    } else if(def.kind==="bottles"){
+      chBox(g,.62,.05,.4,0,.03,0,woodMid,false);
+      [[-.2,0xff5a4e,.42],[0,0x57b8e8,.5],[.2,0xffb020,.38]].forEach(function(b){
+        chCyl(g,.09,.1,b[2],b[0],.05+b[2]/2,0,chMat(b[1],.35),16);
+        chCyl(g,.04,.04,.09,b[0],.1+b[2],0,white,12);
+      });
+    } else if(def.kind==="blocks"){
+      [[0,0,0xff5a4e,.2],[-.3,.12,0x2b5fc7,.9],[.28,-.1,0xffb020,.5],
+       [-.12,-.3,0x22b573,1.3],[.14,.3,0xa92f4f,.1]].forEach(function(b){
+        const blk=chBox(g,.3,.3,.3,b[0],.15,b[1],chMat(b[2],.7));
+        blk.rotation.y=b[3];
+      });
+      chSph(g,.17,.42,.17,.34,chMat(0xff8fb2,.55),1,1,1);
+    } else if(def.kind==="bucket"){
+      chCyl(g,.3,.23,.46,0,.23,0,chMat(0x2b5fc7,.5),20);
+      const water=chMesh(g,new THREE.CircleGeometry(.27,22),
+        chMat(0x57b8e8,.1,{transparent:true,opacity:.85}),0,.44,0,false);
+      water.rotation.x=-Math.PI/2;
+      const mop=chCyl(g,.025,.025,1.25,.22,.85,0,woodMid,8);
+      mop.rotation.z=-.42;
+      chSph(g,.15,.48,.32,0,chMat(0xe8e2d4,.95),1,1.25,1,false);
+    }
+    g.userData.homeY=g.rotation.y;
+    return g;
+  });
+
   /* ---- garden: fence, trees, bush, path, flowers, grass blades ---- */
   const fenceMat=chMat(0x8a5a33,.85);
   const picketGeo=new THREE.BoxGeometry(.17,1.05,.045);
-  const pickets=new THREE.InstancedMesh(picketGeo,fenceMat,34);
+  const pickets=new THREE.InstancedMesh(picketGeo,fenceMat,70);
   const dummy=new THREE.Object3D();
-  for(let i=0;i<34;i++){
-    dummy.position.set(cX(12+i*18.6),.52,cZ(34));
+  for(let i=0;i<70;i++){
+    dummy.position.set(cX(-308+i*18.6),.52,cZ(-118));
     dummy.rotation.set(0,0,(rnd()-.5)*.03);
     dummy.updateMatrix(); pickets.setMatrixAt(i,dummy.matrix);
   }
   pickets.castShadow=true; pickets.receiveShadow=true; scene.add(pickets);
-  chBox(scene,640/90,.09,.05,0,.78,cZ(38),fenceMat,false);
-  chBox(scene,640/90,.09,.05,0,.34,cZ(38),fenceMat,false);
+  chBox(scene,1280/90,.09,.05,cX(320),.78,cZ(-114),fenceMat,false);
+  chBox(scene,1280/90,.09,.05,cX(320),.34,cZ(-114),fenceMat,false);
+  chBox(scene,.06,.95,282/90,cX(-316),.48,cZ(23),fenceMat,false);
+  chBox(scene,.06,.95,282/90,cX(956),.48,cZ(23),fenceMat,false);
   function tree(gx,gy,s){
     const g=new THREE.Group(); g.position.set(cX(gx),0,cZ(gy)); g.scale.setScalar(s);
     scene.add(g);
@@ -8251,6 +8491,51 @@ function buildChaseHouse(scene,T){
   }
   tree(110,96,1.15);
   tree(596,84,.9);
+  tree(-228,-30,1.25);
+  tree(196,-58,1.0);
+  tree(896,36,1.1);
+  tree(-84,104,.85);
+  /* trampoline (jump), garden table (duck under), doghouse (duck), pool */
+  const tramp=new THREE.Group(); tramp.position.set(cX(-118),0,cZ(-8)); scene.add(tramp);
+  chCyl(tramp,.78,.78,.07,0,.52,0,chMat(0x22282b,.7),30);
+  const trampRim=chMesh(tramp,new THREE.TorusGeometry(.78,.07,10,36),
+    chMat(0x2b5fc7,.7),0,.55,0);
+  trampRim.rotation.x=Math.PI/2;
+  [[-.55,-.55],[.55,-.55],[-.55,.55],[.55,.55]].forEach(function(l){
+    chCyl(tramp,.035,.035,.52,l[0],.26,l[1],steel,8);
+  });
+  chCyl(scene,.55,.55,.06,cX(182),.78,cZ(-24),white,26);        /* garden table */
+  chCyl(scene,.05,.07,.78,cX(182),.39,cZ(-24),steel,10);
+  chCyl(scene,.04,.04,1.7,cX(182),1.55,cZ(-24),woodDark,8);
+  const umbrella=chMesh(scene,new THREE.ConeGeometry(1.15,.42,10),
+    chMat(0xff5a4e,.9,{map:T.fabric,flatShading:true}),cX(182),2.28,cZ(-24));
+  [[128,-62],[238,12]].forEach(function(chp){
+    chBox(scene,.44,.06,.44,cX(chp[0]),.44,cZ(chp[1]),tealFabric);
+    chBox(scene,.44,.52,.06,cX(chp[0]),.74,cZ(chp[1]-20),tealDark);
+  });
+  const dog=new THREE.Group(); dog.position.set(cX(872),0,cZ(6)); scene.add(dog);
+  chBox(dog,.95,.72,.85,0,.36,0,woodMid);
+  const dogRoof=chMesh(dog,new THREE.ConeGeometry(.78,.5,4),chMat(0xa92f4f,.85),0,.97,0);
+  dogRoof.rotation.y=Math.PI/4; dogRoof.scale.set(1,1,.9);
+  chBox(dog,.42,.5,.04,0,.27,.44,chMat(0x2a1a12,.9),false);
+  const pool=chCyl(scene,.85,.9,.42,cX(692),.21,cZ(84),chMat(0x57b8e8,.5),28);
+  const poolWater=chMesh(scene,new THREE.CircleGeometry(.78,28),
+    chMat(0x9fe0f7,.08,{transparent:true,opacity:.9}),cX(692),.42,cZ(84),false);
+  poolWater.rotation.x=-Math.PI/2;
+  /* swing frame, west garden */
+  [[-292,-84],[-196,-84]].forEach(function(sp){
+    const legL=chCyl(scene,.04,.04,1.9,cX(sp[0]),.92,cZ(sp[1]-16),steel,8);
+    legL.rotation.x=.3;
+    const legR=chCyl(scene,.04,.04,1.9,cX(sp[0]),.92,cZ(sp[1]+16),steel,8);
+    legR.rotation.x=-.3;
+  });
+  const swingBar=chCyl(scene,.04,.04,1.15,cX(-244),1.84,cZ(-84),steel,8);
+  swingBar.rotation.z=Math.PI/2;
+  [-262,-226].forEach(function(sx){
+    chCyl(scene,.012,.012,.95,cX(sx-13),1.36,cZ(-84),steel,6);
+    chCyl(scene,.012,.012,.95,cX(sx+13),1.36,cZ(-84),steel,6);
+    chBox(scene,.34,.05,.3,cX(sx),.88,cZ(-84),chMat(0xffb020,.7),false);
+  });
   /* round bush he can hide behind (slow zone) */
   [[522,96,.78],[492,84,.55],[552,84,.55],[522,118,.6]].forEach(function(b,i){
     const m=chMesh(scene,new THREE.IcosahedronGeometry(b[2],2),
@@ -8270,16 +8555,16 @@ function buildChaseHouse(scene,T){
   });
   /* flower beds along the fence + instanced grass tufts (detail tier) */
   const flowerCols=[0xff5a4e,0xffb020,0xff8fb2,0xffffff,0xa92f4f];
-  for(let i=0;i<26;i++){
-    const fx=30+rnd()*580, fy=52+rnd()*26;
+  for(let i=0;i<44;i++){
+    const fx=-300+rnd()*1240, fy=-104+rnd()*26;
     chCyl(detail,.012,.016,.22,cX(fx),.11,cZ(fy),leafMat,6);
     chSph(detail,.05,cX(fx),.25,cZ(fy),
       chMat(flowerCols[i%5],.6),1,.75,1,false);
   }
   const tuftGeo=new THREE.ConeGeometry(.07,.3,6);
-  const tufts=new THREE.InstancedMesh(tuftGeo,chMat(0x3f9a55,.95,{flatShading:true}),420);
-  for(let i=0;i<420;i++){
-    dummy.position.set(cX(14+rnd()*612),.13,cZ(46+rnd()*118));
+  const tufts=new THREE.InstancedMesh(tuftGeo,chMat(0x3f9a55,.95,{flatShading:true}),640);
+  for(let i=0;i<640;i++){
+    dummy.position.set(cX(-304+rnd()*1248),.13,cZ(-104+rnd()*262));
     dummy.rotation.set((rnd()-.5)*.35,rnd()*3,(rnd()-.5)*.35);
     const sc=.7+rnd()*1.1; dummy.scale.set(sc,sc,sc);
     dummy.updateMatrix(); tufts.setMatrixAt(i,dummy.matrix);
@@ -8289,7 +8574,7 @@ function buildChaseHouse(scene,T){
   /* drifting dust motes in the window light (detail tier) */
   const moteN=130, motePos=new Float32Array(moteN*3);
   for(let i=0;i<moteN;i++){
-    motePos[i*3]=cX(60+rnd()*520);
+    motePos[i*3]=cX(-260+rnd()*1160);
     motePos[i*3+1]=.4+rnd()*2.1;
     motePos[i*3+2]=cZ(220+rnd()*480);
   }
@@ -8443,7 +8728,7 @@ function initChase3D(){
     });
     skyTex.wrapS=skyTex.wrapT=THREE.ClampToEdgeWrapping;
     scene.background=skyTex;
-    scene.fog=new THREE.Fog(0xd8ecd9,17,36);
+    scene.fog=new THREE.Fog(0xd8ecd9,20,46);
     if(THREE.RoomEnvironment&&THREE.PMREMGenerator){
       const pm=new THREE.PMREMGenerator(renderer);
       scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
@@ -8456,9 +8741,9 @@ function initChase3D(){
     sun.position.set(6.5,9,3.5);
     sun.castShadow=true;
     sun.shadow.mapSize.set(qHigh()?2048:1024,qHigh()?2048:1024);
-    sun.shadow.camera.left=-6.5; sun.shadow.camera.right=6.5;
-    sun.shadow.camera.top=7; sun.shadow.camera.bottom=-7;
-    sun.shadow.camera.near=1; sun.shadow.camera.far=26;
+    sun.shadow.camera.left=-11; sun.shadow.camera.right=11;
+    sun.shadow.camera.top=11; sun.shadow.camera.bottom=-11;
+    sun.shadow.camera.near=1; sun.shadow.camera.far=34;
     sun.shadow.bias=-0.0004; sun.shadow.normalBias=.03;
     scene.add(sun); scene.add(sun.target);
     const fill=new THREE.DirectionalLight(0xbfe0ff,.5);
@@ -8472,9 +8757,9 @@ function initChase3D(){
     });
     /* hedge + neighbour roofs behind the fence, for depth */
     const hedgeMat=chMat(0x2c6e3e,.95,{flatShading:true});
-    for(let i=0;i<7;i++){
+    for(let i=0;i<11;i++){
       const h=chMesh(scene,new THREE.IcosahedronGeometry(1.15,1),hedgeMat,
-        -4.2+i*1.4,.75,cZ(-6),false);
+        cX(-280+i*124),.75,cZ(-140),false);
       h.scale.y=.72;
     }
     /* actors */
@@ -8606,6 +8891,7 @@ function updateStory3D(dt){
   if(!CH3.ready) return;
   IN.storyT+=dt;
   const t=IN.storyT, man=CH3.man, partner=CH3.partner;
+  man.tilt.scale.y=1; partner.tilt.scale.y=1;
   if(man.mixer) man.mixer.update(dt);
   if(partner.mixer) partner.mixer.update(dt);
   updateDust(dt);
@@ -8692,13 +8978,19 @@ function actorChasePose(actor,e,dt,isMan,dist){
   const sp=Math.hypot(e.vx,e.vy);
   const speedK=clamp(sp/255,0,1.35);
   const caught=IN.phase==="caught";
-  let clip,ts=1,lean=speedK*.13;
+  let clip,ts=1,lean=speedK*.13,crouch=1;
   if(caught){
-    clip=isMan?"Defeat":"Victory";
-    ts=isMan?.75:1;
-    lean=isMan?-.06:.05;
+    if(isMan){ clip="Defeat"; ts=.75; lean=-1.38*IN.manFall; }
+    else if(IN.catchT<.62){ clip="Jump"; lean=.52; }
+    else { clip="Victory"; lean=.08; }
+  } else if(e.rollT>0){
+    clip="Roll"; ts=2.25; lean=.1;
   } else if(e.z>0){
     clip="Jump";
+  } else if(e.ducking){
+    clip=sp>42?"Walk":"Idle";
+    ts=clamp(sp/130,.7,1.4);
+    lean=.58; crouch=.74;
   } else if(isMan&&IN.dashT>0){
     clip="Roll"; ts=2.3; lean=.1;
   } else if(sp>150){
@@ -8712,14 +9004,17 @@ function actorChasePose(actor,e,dt,isMan,dist){
   }
   if(actor.current!==clip){
     const once=clip==="Roll"||clip==="Jump";
-    setActorClip(actor,clip,clip==="Jump"?.08:.16,
-      {once:once,clamp:clip==="Jump",timeScale:ts,force:clip==="Roll"});
+    if(clip==="Roll") setActorClip(actor,clip,.07,{once:true,timeScale:ts,force:true});
+    else setActorClip(actor,clip,clip==="Jump"?.08:.16,
+      {once:once,clamp:clip==="Jump",timeScale:ts});
   } else if(actor.actions[clip]&&clip!=="Jump"){
     actor.actions[clip].timeScale=ts;
   }
   /* jump clip is scrubbed by the physics arc so feet leave/land on time */
   let height=e.z/90;
-  if(e.z>0&&actor.actions.Jump){
+  if(caught&&isMan) height=.60*IN.manFall;
+  else if(caught&&!isMan) height=IN.catchH/90+(IN.catchT>=.62?.17:0);
+  else if(e.z>0&&actor.actions.Jump){
     const prog=clamp((435-e.vz)/870,0,1);
     const act=actor.actions.Jump;
     act.paused=true;
@@ -8729,7 +9024,7 @@ function actorChasePose(actor,e,dt,isMan,dist){
     actor.actions.Jump.paused=false;
   }
   if(actor.mixer) actor.mixer.update(dt);
-  return {height:height,lean:lean,speedK:speedK};
+  return {height:height,lean:lean,speedK:speedK,crouch:crouch};
 }
 function renderChase(dt,dist){
   const p=IN.player,m=IN.man;
@@ -8748,19 +9043,27 @@ function renderChase(dt,dist){
   CH3.headPartner=angleLerp(CH3.headPartner,headFor(p,m,CH3.headPartner),Math.min(1,dt*13));
   placeActor(CH3.man,m.x,m.y,manPose.height,CH3.headMan,manPose.lean);
   placeActor(CH3.partner,p.x,p.y,parPose.height,CH3.headPartner,parPose.lean);
+  CH3.man.tilt.scale.y=manPose.crouch||1;
+  CH3.partner.tilt.scale.y=parPose.crouch||1;
   /* door swings for whoever bursts through it */
   const nearDoor=Math.min(
     Math.hypot(m.x-484,m.y-190),Math.hypot(p.x-484,p.y-190));
   const doorTarget=nearDoor<95?-1.9:-.5;
   CH3.doorAng+=(doorTarget-CH3.doorAng)*Math.min(1,dt*5);
   if(CH3.door) CH3.door.rotation.y=CH3.doorAng;
+  const nearDoor2=Math.min(
+    Math.hypot(m.x-792,m.y-190),Math.hypot(p.x-792,p.y-190));
+  const door2Target=nearDoor2<95?-1.9:-.5;
+  CH3.door2Ang=(CH3.door2Ang===undefined?-.5:CH3.door2Ang)+
+    (door2Target-(CH3.door2Ang===undefined?-.5:CH3.door2Ang))*Math.min(1,dt*5);
+  if(CH3.door2) CH3.door2.rotation.y=CH3.door2Ang;
   if(CH3.tvMat) CH3.tvMat.emissiveIntensity=.68+Math.sin(IN.time*13)*.05;
   if(CH3.motes) CH3.motes.rotation.y=Math.sin(IN.time*.12)*.02;
   /* following camera: midpoint, pulls back as they separate */
   const tx=cX(p.x*.55+m.x*.45), tz=cZ(p.y*.55+m.y*.45);
-  const sep=clamp(d,0,640);
-  const dist3=clamp(5.05+sep*.0048,5.05,8.1);
-  const camTgt=V3(clamp(tx,-2.3,2.3),.55,clamp(tz,-3.5,3.1));
+  const sep=clamp(d,0,900);
+  const dist3=IN.phase==="caught"?4.3:clamp(5.45+sep*.0048,5.45,8.8);
+  const camTgt=V3(clamp(tx,-6.1,6.1),.55,clamp(tz,-5.1,3.5));
   const camPos=V3(camTgt.x*.82,dist3*.9,camTgt.z+dist3);
   dampCamera(dt,camPos,camTgt,IN.phase==="caught"?2.4:4.6);
   sizeChase3D();
@@ -8778,27 +9081,92 @@ const IN = {
   gardenAt:9, gardenCd:0, dashT:0, dashDir:{x:1,y:0}, dashCd:0, panicCd:0, jumpCd:0,
   tangent:1, tangentT:0, stuckT:0, manDir:{x:1,y:0}, lastManPos:null, lineCd:0, nearCd:0,
   stepAcc:0, manStepAcc:0, tiredSaid:0, dust:[], hudT:0, storyT:0,
+  duckHeld:false, stumbleT:0, stumbleCd:0, hazardCd:0, hazards:[], roomAt:13,
+  catchT:0, catchFrom:null, catchImpact:false, catchH:0, manFall:0,
 };
+/* jump:true = leap over it; duck:true = roll/crouch under it (some allow both).
+   The house is three wings wide now: bedroom+laundry | living+kitchen |
+   bathroom+study, with a big garden to the north and two garden doors. */
 const CHASE_OBSTACLES = [
-  {x:0,y:164,w:452,h:28}, {x:516,y:164,w:124,h:28},              /* house wall, door gap */
-  {x:14,y:200,w:204,h:54,jump:true}, {x:14,y:262,w:84,h:92},     /* kitchen counter, fridge */
-  {x:14,y:600,w:72,h:72,jump:true},                               /* boxes */
+  {x:-320,y:164,w:772,h:28}, {x:516,y:164,w:244,h:28}, {x:824,y:164,w:136,h:28},
+  /* partition walls with door gaps */
+  {x:-9,y:192,w:18,h:188}, {x:-9,y:470,w:18,h:170}, {x:-9,y:720,w:18,h:80},
+  {x:631,y:192,w:18,h:108}, {x:631,y:390,w:18,h:230}, {x:631,y:700,w:18,h:100},
+  /* kitchen + living (centre) */
+  {x:14,y:200,w:204,h:54,jump:true}, {x:14,y:262,w:84,h:92},
+  {x:14,y:600,w:72,h:72,jump:true},
   {x:52,y:452,w:36,h:36,jump:true}, {x:236,y:452,w:36,h:36,jump:true},
   {x:130,y:400,w:36,h:36,jump:true}, {x:130,y:542,w:36,h:36,jump:true},
-  {x:78,y:438,w:158,h:96,jump:true},                              /* dining table */
+  {x:78,y:438,w:158,h:96,jump:true,duck:true},                    /* dining table */
   {x:252,y:436,w:268,h:108,jump:true},                            /* couch */
-  {x:306,y:568,w:160,h:58,jump:true},                             /* coffee table */
+  {x:306,y:568,w:160,h:58,jump:true,duck:true},                   /* coffee table */
   {x:532,y:436,w:92,h:96,jump:true},                              /* armchair */
   {x:592,y:560,w:48,h:132},                                       /* bookshelf */
   {x:206,y:736,w:228,h:52},                                       /* TV stand */
   {x:548,y:700,w:64,h:64,jump:true},                              /* plant */
-  {x:92,y:70,w:36,h:44},                                          /* tree trunk */
   {x:540,y:308,w:60,h:42,jump:true},                              /* mirror stool */
+  /* bedroom */
+  {x:-300,y:222,w:130,h:138,jump:true},                            /* bed */
+  {x:-120,y:200,w:100,h:50},                                      /* wardrobe */
+  {x:-162,y:232,w:40,h:40,jump:true},                             /* nightstand */
+  {x:-302,y:402,w:86,h:48,duck:true},                             /* vanity desk */
+  {x:-283,y:454,w:48,h:48,jump:true},                             /* vanity stool */
+  /* laundry hall */
+  {x:-300,y:500,w:80,h:80}, {x:-210,y:500,w:80,h:80},             /* washer+dryer */
+  {x:-262,y:638,w:144,h:44,duck:true},                            /* ironing board */
+  {x:-92,y:618,w:62,h:62,jump:true},                              /* laundry basket */
+  {x:-312,y:700,w:52,h:92},                                       /* hall shelf */
+  {x:-128,y:718,w:76,h:72,jump:true},                             /* boxes */
+  /* bathroom */
+  {x:660,y:222,w:142,h:98,jump:true},                             /* tub */
+  {x:830,y:200,w:120,h:60},                                       /* sink counter */
+  {x:882,y:296,w:58,h:72,jump:true},                              /* toilet */
+  {x:656,y:360,w:110,h:104},                                      /* shower */
+  /* study */
+  {x:680,y:520,w:162,h:70,duck:true},                             /* big desk */
+  {x:738,y:600,w:54,h:56,jump:true},                              /* study chair */
+  {x:884,y:500,w:64,h:180},                                       /* bookshelf */
+  {x:664,y:674,w:96,h:96,jump:true},                              /* beanbag */
+  {x:806,y:694,w:144,h:96,jump:true},                             /* spare bed */
+  /* garden */
+  {x:92,y:70,w:36,h:44}, {x:578,y:58,w:36,h:44},
+  {x:-246,y:-56,w:36,h:44}, {x:178,y:-84,w:36,h:44},
+  {x:878,y:10,w:36,h:44}, {x:-102,y:78,w:36,h:44},
+  {x:-188,y:-78,w:140,h:140,jump:true},                           /* trampoline */
+  {x:128,y:-78,w:108,h:108,duck:true},                            /* garden table */
+  {x:824,y:-42,w:96,h:96,duck:true},                              /* doghouse */
+  {x:616,y:8,w:152,h:152,jump:true},                              /* pool */
+  {x:-300,y:-106,w:112,h:44,jump:true},                           /* swing */
+  /* standing knockable props (see HAZARD_DEFS) */
+  {x:544,y:594,w:36,h:36,jump:true,duck:true},
+  {x:-76,y:538,w:36,h:36,jump:true,duck:true},
+  {x:234,y:284,w:36,h:36,jump:true,duck:true},
+  {x:840,y:606,w:36,h:36,jump:true,duck:true},
+  {x:600,y:412,w:36,h:36,jump:true,duck:true},
+  {x:-84,y:448,w:36,h:36,jump:true,duck:true},
+  {x:804,y:416,w:36,h:36,jump:true,duck:true},
+  {x:542,y:74,w:36,h:36,jump:true,duck:true},
+  {x:-300,y:594,w:36,h:36,jump:true,duck:true},
 ];
 const CHASE_SLOW = [
   {x:522,y:96,rx:68,ry:40},    /* garden bush */
   {x:185,y:665,rx:62,ry:42},   /* scattered toys */
   {x:150,y:362,rx:54,ry:28},   /* kitchen spill */
+  {x:731,y:346,rx:62,ry:26},   /* bath mat */
+  {x:-170,y:345,rx:120,ry:92}, /* bedroom rug (soft, slow-ish) */
+];
+/* props he knocks over while fleeing: breakable / dangerous floor hazards
+   the player must jump over, roll through carefully, or run around */
+const HAZARD_DEFS = [
+  {kind:"vase",    x:562,y:612,r:56,name:"האגרטל", warn:"זהירות! האגרטל נפל — שברי זכוכית!"},
+  {kind:"chair",   x:-58,y:556,r:50,name:"הכיסא",  warn:"הוא הפיל כיסא בדרך!"},
+  {kind:"pot",     x:252,y:302,r:52,name:"הסיר",   warn:"הסיר נפל! מרק רותח על הרצפה!"},
+  {kind:"books",   x:858,y:624,r:48,name:"הספרים", warn:"הוא הפיל ערימת ספרים!"},
+  {kind:"plant",   x:618,y:430,r:48,name:"העציץ",  warn:"העציץ התהפך! אדמה בכל מקום!"},
+  {kind:"basket",  x:-66,y:466,r:48,name:"סל הכביסה", warn:"סל הכביסה התהפך!"},
+  {kind:"bottles", x:822,y:434,r:50,name:"הבקבוקים", warn:"בקבוקי שמפו על הרצפה — חלקלק!"},
+  {kind:"blocks",  x:560,y:92, r:52,name:"הקוביות", warn:"הוא פיזר קוביות בגינה!"},
+  {kind:"bucket",  x:-282,y:612,r:54,name:"דלי המים", warn:"דלי המים נשפך! הרצפה חלקה!"},
 ];
 function introLater(fn,ms){ IN.timers.push(setTimeout(fn,ms)); }
 function introSnd(fn){ try{ fn(); }catch(e){} }
@@ -8871,7 +9239,16 @@ function playIntro(onDone){
   introLater(startChase,at+820);
 }
 function chaseEntity(x,y){ return {x:x,y:y,vx:0,vy:0,z:0,vz:0,dir:1,moving:false,
-  bob:Math.random()*6,landT:0,swingDur:0}; }
+  bob:Math.random()*6,landT:0,swingDur:0,ducking:false,rollT:0,rollDir:{x:1,y:0}}; }
+function startRoll(e,dx,dy,isMan){
+  if (e.rollT>0 || e.z>0) return false;
+  const l=Math.hypot(dx,dy)||1;
+  e.rollDir={x:dx/l,y:dy/l};
+  e.rollT=.42; e.ducking=true;
+  spawnDust(e.x,e.y,6);
+  introSnd(()=>noiseHit(.2,"bandpass",520,.07,0,1500,1.2));
+  return true;
+}
 function startChase(){
   IN.phase="chase"; IN.paused=false;
   $("storyBubble").style.display="none"; $("storyCaption").style.display="none";
@@ -8887,6 +9264,17 @@ function startChase(){
   IN.gardenAt=3.4; IN.gardenCd=0; IN.dashT=0; IN.dashCd=0; IN.panicCd=0; IN.jumpCd=0;
   IN.tangent=1; IN.tangentT=2.6; IN.stuckT=0; IN.lastManPos=null; IN.manDir={x:1,y:-.3};
   IN.lineCd=0; IN.nearCd=0; IN.tiredSaid=0; IN.dust=[];
+  IN.duckHeld=false; IN.stumbleT=0; IN.stumbleCd=0; IN.hazardCd=2.5;
+  IN.roomAt=13; IN.catchT=0; IN.catchFrom=null; IN.catchImpact=false;
+  IN.catchH=0; IN.manFall=0;
+  IN.hazards=HAZARD_DEFS.map(function(def,i){
+    return {def:def,state:"idle",t:0,dirx:1,diry:0,cd:0,hitDone:false};
+  });
+  if (CH3.hazardProps) CH3.hazardProps.forEach(function(g,i){
+    g.rotation.set(0,g.userData.homeY||0,0);
+    g.position.set(cX(HAZARD_DEFS[i].x),0,cZ(HAZARD_DEFS[i].y));
+    g.visible=true;
+  });
   CH3.headPartner=Math.atan2(462-112,362-696);
   CH3.headMan=Math.atan2(-.8,-.45);
   if (CH3.ready){
@@ -8894,7 +9282,7 @@ function startChase(){
     CH3.camPos.set(CH3.camTgt.x*.82,7.6,CH3.camTgt.z+7.2);
   }
   IN.keys.clear(); resetJoy();
-  setChaseLine("בת הזוג","בוא הנה! זה לטובתך!","אתם בת הזוג — רוצו אחריו ותפסו אותו. קפצו מעל ספה, שולחן וכיסאות!",true);
+  setChaseLine("בת הזוג","בוא הנה! זה לטובתך!","רוצו אחריו בבית ובגינה. קפצו מעל רהיטים, גלגלו מתחת לשולחנות, והיזהרו ממה שהוא מפיל!",true);
   renderChase(0);
   IN.lastT=performance.now();
   cancelAnimationFrame(IN.raf);
@@ -8919,6 +9307,10 @@ function chaseLoop(t){
 }
 function slowFactor(e){
   if (e.z>14) return 1;
+  for (const hz of IN.hazards){
+    if (hz.state!=="active" || e.rollT>0) continue;
+    if (Math.hypot(e.x-hz.def.x,e.y-hz.def.y)<hz.def.r) return .55;
+  }
   for (const s of CHASE_SLOW){
     const dx=(e.x-s.x)/s.rx, dy=(e.y-s.y)/s.ry;
     if (dx*dx+dy*dy<1) return .46;
@@ -8934,9 +9326,10 @@ function pointInObstacle(x,y,pad,onlySolid){
 }
 function collide(e){
   const r=23;
-  e.x=clamp(e.x,26,614); e.y=clamp(e.y,64,774);
+  e.x=clamp(e.x,-294,934); e.y=clamp(e.y,-92,774);
   for (const o of CHASE_OBSTACLES){
     if (o.jump && e.z>20) continue;
+    if (o.duck && (e.ducking || e.rollT>0)) continue;
     const cx=clamp(e.x,o.x,o.x+o.w), cy=clamp(e.y,o.y,o.y+o.h);
     let dx=e.x-cx, dy=e.y-cy;
     const d2=dx*dx+dy*dy;
@@ -8951,7 +9344,7 @@ function collide(e){
       else if (m===top) e.y=o.y-r; else e.y=o.y+o.h+r;
     }
   }
-  e.x=clamp(e.x,26,614); e.y=clamp(e.y,64,774);
+  e.x=clamp(e.x,-294,934); e.y=clamp(e.y,-92,774);
 }
 function entityJump(e,isMan){
   if (e.z>0) return false;
@@ -8999,10 +9392,8 @@ function manDesiredDir(dt){
         const oa=k/8*Math.PI*2;
         if (!pointInObstacle(fx+Math.cos(oa)*62,fy+Math.sin(oa)*62,10,false)) score+=13;
       }
-      if (fx<80) score-=(80-fx)*2.4; if (fx>560) score-=(fx-560)*2.4;
-      if (fy<110) score-=(110-fy)*1.8; if (fy>700) score-=(fy-700)*2.4;
-      if (fy<306) score-=(306-fy)*1.5;                  /* stay in the main room while fleeing */
-      if (fx<118 && fy<392) score-=70;
+      if (fx<-240) score-=(-240-fx)*2.4; if (fx>880) score-=(fx-880)*2.4;
+      if (fy<-40) score-=(-40-fy)*1.8; if (fy>700) score-=(fy-700)*2.4;
       score+=(cand.x*vel.x+cand.y*vel.y)*24;
       score+=(cand.x*tang.x+cand.y*tang.y)*11;
       score+=Math.sin(IN.time*2.6+i)*3;
@@ -9012,7 +9403,7 @@ function manDesiredDir(dt){
     /* keep big furniture between them: orbit the couch/table so she has
        to jump over it or loop around, like real tag */
     if (dist<320){
-      const shields=[{x:386,y:492,r:205},{x:157,y:486,r:155},{x:386,y:600,r:150}];
+      const shields=[{x:386,y:492,r:205},{x:157,y:486,r:155},{x:386,y:600,r:150},{x:-235,y:291,r:150},{x:761,y:555,r:145},{x:731,y:271,r:135},{x:-118,y:-8,r:130},{x:182,y:-24,r:120}];
       let shieldDir=null,shieldScore=-1e9;
       shields.forEach(sh=>{
         const px=sh.x-p.x, py=sh.y-p.y, pl=Math.hypot(px,py)||1;
@@ -9033,8 +9424,12 @@ function manDesiredDir(dt){
   dir={x:dir.x/dl,y:dir.y/dl};
   /* obstacle avoidance: probe ahead, pick the clearest turn */
   const probe=pointInObstacle(m.x+dir.x*60,m.y+dir.y*60,16,false);
-  if (probe && m.z===0){
-    if (probe.jump && IN.jumpCd<=0 && dist<175){
+  if (probe && m.z===0 && m.rollT<=0){
+    if (probe.duck && IN.jumpCd<=0 && dist<210 &&
+        (!probe.jump || Math.random()<.55)){
+      startRoll(m,dir.x,dir.y,true); IN.jumpCd=1.15;
+      if (Math.random()<.6) setChaseLine(char().name,"מתחת לשולחן! לא תתפסי אותי!");
+    } else if (probe.jump && IN.jumpCd<=0 && dist<175){
       entityJump(m,true); IN.jumpCd=1.1;
       setChaseLine(char().name,"הספה לא תעצור אותי!");
     } else {
@@ -9051,25 +9446,176 @@ function manDesiredDir(dt){
   }
   return {dir:dir,dist:dist,away:away};
 }
+function routeWaypoints(tx,ty){
+  /* path through partition door gaps between the three wings */
+  const m=IN.man, pts=[];
+  const zone=x=>x<0?0:(x>640?2:1);
+  let z=zone(m.x); const tz=zone(tx);
+  const gaps={0:[425,680],1:[345,660]}; /* west|centre, centre|east */
+  while (z!==tz){
+    const step=tz>z?1:-1;
+    const boundary=step>0?(z===0?0:640):(z===2?640:0);
+    const gl=gaps[step>0?z:z-1];
+    const gy=Math.abs(gl[0]-m.y)+Math.abs(gl[0]-ty)<
+             Math.abs(gl[1]-m.y)+Math.abs(gl[1]-ty)?gl[0]:gl[1];
+    pts.push([boundary+(step>0?-56:56),gy]);
+    pts.push([boundary+(step>0?56:-56),gy]);
+    z+=step;
+  }
+  pts.push([tx,ty]);
+  return pts;
+}
 function maybeGardenEscape(dist){
   const m=IN.man;
   if (IN.mode!=="flee" || IN.time<IN.gardenAt || m.y<215) return;
-  const cornered=(m.x<100||m.x>540||m.y>680) && dist<190;
+  const cornered=(m.x<-220||m.x>860||m.y>680) && dist<210;
   if (dist<108 && !cornered) return;
   IN.mode="garden";
-  const farLeft=IN.player.x>320;
-  IN.waypoints=[[484,240],[484,148],[farLeft?388:584,118],[484,132]];
-  setChaseLine(char().name,"החוצה! לגינה!","הוא בורח לגינה — אחריו דרך הדלת!",true);
+  const doors=[484,792];
+  const nearDoor=Math.abs(m.x-doors[0])<Math.abs(m.x-doors[1])?0:1;
+  const a=doors[nearDoor], b=doors[1-nearDoor];
+  IN.waypoints=routeWaypoints(a,252).slice(0,-1)
+    .concat([[a,148],[a,86],[b,66],[b,148],[b,258]]);
+  setChaseLine(char().name,"החוצה! לגינה!","הוא בורח לגינה — אחריו דרך הדלת, הוא יחזור מהדלת השנייה!",true);
   introSnd(()=>{ tone(880,1320,.18,"sine",.06); tone(1174,1568,.2,"sine",.05,.16); });
+}
+function maybeRoomEscape(dist){
+  const m=IN.man;
+  if (IN.mode!=="flee" || IN.time<IN.roomAt || m.y<215) return;
+  IN.roomAt=IN.time+rand(13,19);
+  if (dist>330) return; /* she is far: no need to relocate */
+  const spots=[[-110,392],[-185,655],[800,345],[800,648],[320,648],[150,330]];
+  let best=null,bestScore=-1e9;
+  spots.forEach(function(sp){
+    const dP=Math.hypot(sp[0]-IN.player.x,sp[1]-IN.player.y);
+    const dM=Math.hypot(sp[0]-m.x,sp[1]-m.y);
+    const sc=dP-dM*.35+(dM>260?160:0);
+    if (sc>bestScore){ bestScore=sc; best=sp; }
+  });
+  if (!best || Math.hypot(best[0]-m.x,best[1]-m.y)<240) return;
+  IN.mode="room";
+  IN.waypoints=routeWaypoints(best[0],best[1]);
+  setChaseLine(char().name,pick(["לחדר השני!","את לא תמצאי אותי שם!","מחבוא חדש!"]),
+    "הוא דוהר לחדר אחר בבית — אחריו דרך הדלתות!");
+}
+function hazardSound(kind){
+  introSnd(()=>{
+    if (kind==="vase"||kind==="bottles"){
+      noiseHit(.28,"highpass",2600,.22,0,5200);
+      tone(3200,2400,.16,"sine",.07); tone(4100,3000,.12,"sine",.05,.05);
+    } else if (kind==="pot"){
+      tone(620,590,.5,"square",.09); tone(930,880,.38,"square",.06,.02);
+      noiseHit(.3,"bandpass",1800,.14,0,700,3);
+    } else if (kind==="bucket"){
+      noiseHit(.45,"lowpass",900,.2,0,300);
+      tone(300,140,.3,"sine",.1);
+    } else if (kind==="chair"){
+      noiseHit(.22,"lowpass",500,.24,0,160);
+      tone(140,70,.25,"sine",.16);
+    } else {
+      noiseHit(.2,"lowpass",700,.16,0,240);
+      tone(180,90,.2,"triangle",.1);
+    }
+  });
+}
+function updateHazards(dt){
+  const p=IN.player,m=IN.man;
+  IN.hazardCd-=dt; IN.stumbleCd-=dt;
+  IN.hazards.forEach(function(hz,i){
+    const def=hz.def, prop=CH3.hazardProps?CH3.hazardProps[i]:null;
+    if (hz.cd>0) hz.cd-=dt;
+    if (hz.state==="idle"){
+      const dMan=Math.hypot(m.x-def.x,m.y-def.y);
+      const mSpeed=Math.hypot(m.vx,m.vy);
+      if (dMan<54 && mSpeed>115 && m.z<16 && IN.hazardCd<=0 && hz.cd<=0 &&
+          IN.time>3){
+        hz.state="falling"; hz.t=0; hz.hitDone=false;
+        const l=Math.hypot(m.vx,m.vy)||1;
+        hz.dirx=m.vx/l; hz.diry=m.vy/l;
+        IN.hazardCd=4.2;
+        hazardSound(def.kind);
+        spawnDust(def.x,def.y,12,def.kind==="vase"?"#bfe0f7":"rgba(255,244,220,.85)");
+        setChaseLine(char().name,pick(["אופס!","זה לא אני!","סליחה! זהירות!"]),
+          def.warn,true);
+        buzz(30);
+      }
+    } else if (hz.state==="falling"){
+      hz.t+=dt;
+      const k=Math.min(1,hz.t/.38), e=k*k;
+      if (prop){
+        prop.rotation.x=hz.diry*e*1.42;
+        prop.rotation.z=-hz.dirx*e*1.42;
+        prop.position.set(cX(def.x+hz.dirx*e*30),0,cZ(def.y+hz.diry*e*30));
+      }
+      if (k>=1){ hz.state="active"; hz.t=0; }
+    } else if (hz.state==="active"){
+      hz.t+=dt;
+      const dP=Math.hypot(p.x-def.x,p.y-def.y);
+      if (dP>=def.r) hz.hitDone=false;
+      if (dP<def.r && p.z<14 && p.rollT<=0 && !p.ducking &&
+          !hz.hitDone && IN.stumbleCd<=0){
+        hz.hitDone=true;
+        IN.stumbleT=.62; IN.stumbleCd=2.6;
+        p.vx*=.22; p.vy*=.22;
+        spawnDust(p.x,p.y,10);
+        hazardSound(def.kind);
+        buzz([60,40,60]);
+        setChaseLine("בת הזוג","איי! "+def.name+"!",
+          "נתקלתם במה שהוא הפיל. קפצו מעל או גלגלו דרך המפגע הבא!",true);
+      }
+      if (hz.t>11){ hz.state="resetting"; hz.t=0; }
+    } else if (hz.state==="resetting"){
+      hz.t+=dt;
+      const k=Math.min(1,hz.t/.7), e=1-k;
+      if (prop){
+        prop.rotation.x=hz.diry*e*1.42;
+        prop.rotation.z=-hz.dirx*e*1.42;
+        prop.position.set(cX(def.x+hz.dirx*e*30),0,cZ(def.y+hz.diry*e*30));
+      }
+      if (k>=1){
+        hz.state="idle"; hz.cd=5;
+        if (prop){ prop.rotation.set(0,prop.userData.homeY||0,0);
+          prop.position.set(cX(def.x),0,cZ(def.y)); }
+      }
+    }
+  });
 }
 function updateChase(dt){
   const p=IN.player,m=IN.man;
-  if (IN.phase==="caught"){ updateDust(dt); renderChase(dt); return; }
+  if (IN.phase==="caught"){
+    IN.catchT+=dt;
+    const cf=IN.catchFrom||{px:p.x,py:p.y,mx:m.x,my:m.y};
+    const leap=Math.min(1,IN.catchT/.62);
+    const e=leap*leap*(3-2*leap);
+    /* she flies through the air and lands right on him */
+    p.x=cf.px+(cf.mx+cf.ox-cf.px)*e;
+    p.y=cf.py+(cf.my+cf.oy-cf.py)*e;
+    IN.catchH=Math.sin(leap*Math.PI)*104;
+    p.z=IN.catchH;
+    p.vx=(cf.mx-cf.px)*2; p.vy=(cf.my-cf.py)*2;
+    if (leap>=1 && !IN.catchImpact){
+      IN.catchImpact=true;
+      spawnDust(m.x,m.y,26,"rgba(255,176,32,.9)");
+      spawnDust(m.x,m.y,16);
+      introSnd(()=>{ noiseHit(.24,"lowpass",420,.26,0,140);
+        tone(160,60,.3,"sine",.2); buzz([70,40,110]); });
+      setChaseLine(char().name,"אוף! נתפסתי…","היא קפצה עליו! עכשיו למראה — מתחילים בטיפול.",true);
+    }
+    IN.manFall=clamp((IN.catchT-.58)/.5,0,1);
+    if (IN.manFall>0){
+      m.x=cf.mx-cf.ox*1.7*IN.manFall;
+      m.y=cf.my-cf.oy*1.7*IN.manFall;
+    }
+    m.vx=m.vy=0;
+    updateDust(dt);
+    renderChase(dt,0);
+    return;
+  }
   IN.time+=dt;
   IN.lineCd-=dt; IN.nearCd-=dt; IN.dashCd-=dt; IN.panicCd-=dt; IN.jumpCd-=dt;
   if (IN.gardenCd>0) IN.gardenCd-=dt;
   /* stamina: running and dashing wear him down, so the catch always comes */
-  if (m.moving) IN.stamina=clamp(IN.stamina-dt*1.28,0,100);
+  if (m.moving) IN.stamina=clamp(IN.stamina-dt*1.45,0,100);
   if (IN.stamina<56 && IN.tiredSaid===0){ IN.tiredSaid=1;
     setChaseLine(char().name,"אני… לא בנוי למרדפים…","הוא מתחיל להתעייף. עוד קצת!"); }
   if (IN.stamina<27 && IN.tiredSaid===1){ IN.tiredSaid=2;
@@ -9081,24 +9627,27 @@ function updateChase(dt){
   if (IN.keys.has("up")) iy-=1; if (IN.keys.has("down")) iy+=1;
   const il=Math.hypot(ix,iy);
   if (il>1){ ix/=il; iy/=il; }
-  const pSpeed=240*slowFactor(p)*(p.z>0?1.1:1);
+  if (IN.stumbleT>0) IN.stumbleT-=dt;
+  p.ducking=p.rollT>0||IN.duckHeld;
+  let pSpeed=247*slowFactor(p)*(p.z>0?1.1:1);
+  if (IN.stumbleT>0) pSpeed*=.2;
+  else if (IN.duckHeld && p.rollT<=0 && p.z===0) pSpeed*=.58;
   const accel=p.z>0?3.2:8.6;
-  p.vx+=(ix*pSpeed-p.vx)*Math.min(1,accel*dt);
-  p.vy+=(iy*pSpeed-p.vy)*Math.min(1,accel*dt);
+  if (p.rollT>0){
+    p.vx=p.rollDir.x*338*slowFactor(p);
+    p.vy=p.rollDir.y*338*slowFactor(p);
+  } else {
+    p.vx+=(ix*pSpeed-p.vx)*Math.min(1,accel*dt);
+    p.vy+=(iy*pSpeed-p.vy)*Math.min(1,accel*dt);
+  }
 
   /* --- fleeing man AI --- */
   const brain=manDesiredDir(dt);
   maybeGardenEscape(brain.dist);
-  if (IN.mode==="garden" && p.y<196 && m.y<210 && IN.waypoints.length>1){
-    IN.waypoints=[[484,148],[484,256]];
-    setChaseLine(char().name,"היא אחריי! חזרה פנימה!");
-  }
-  if (IN.mode==="garden" && !IN.waypoints.length){
-    IN.mode="return";
-    IN.waypoints=[[484,148],[484,256]];
-    setChaseLine(char().name,"קר בחוץ! חוזר פנימה!");
-  } else if (IN.mode==="return" && !IN.waypoints.length){
-    IN.mode="flee"; IN.gardenAt=IN.time+17;
+  maybeRoomEscape(brain.dist);
+  if ((IN.mode==="garden"||IN.mode==="room") && !IN.waypoints.length){
+    if (IN.mode==="garden") IN.gardenAt=IN.time+17;
+    IN.mode="flee";
   }
   /* dodge dash when she closes in */
   if (brain.dist<138 && m.z===0 && IN.stamina>7 &&
@@ -9112,8 +9661,8 @@ function updateChase(dt){
       const fx=m.x+ddx*120, fy=m.y+ddy*120;
       let sc=Math.hypot(fx-p.x,fy-p.y);
       if (pointInObstacle(m.x+ddx*58,m.y+ddy*58,14,false)) sc-=220;
-      if (fx<70||fx>570) sc-=140;
-      if (fy<250||fy>716) sc-=140;
+      if (fx<-250||fx>890) sc-=140;
+      if (fy<-50||fy>716) sc-=140;
       if (sc>bestDashScore){ bestDashScore=sc; bestDash={x:ddx,y:ddy}; }
     });
     IN.dashDir=bestDash;
@@ -9134,7 +9683,9 @@ function updateChase(dt){
   let mSpeed=254*stamF*distF*slowFactor(m)*(m.z>0?1.08:1);
   if (IN.mode==="garden") mSpeed*=1.07;
   let mvx,mvy;
-  if (IN.dashT>0){
+  if (m.rollT>0){
+    mvx=m.rollDir.x*330*slowFactor(m); mvy=m.rollDir.y*330*slowFactor(m);
+  } else if (IN.dashT>0){
     IN.dashT-=dt;
     const ds=344*(.78+.22*(IN.stamina/100))*slowFactor(m);
     mvx=IN.dashDir.x*ds; mvy=IN.dashDir.y*ds;
@@ -9145,6 +9696,7 @@ function updateChase(dt){
 
   /* --- integrate + collide --- */
   [p,m].forEach(e=>{
+    if (e.rollT>0){ e.rollT-=dt; if (e.rollT<=0 && e===m) e.ducking=false; }
     e.x+=e.vx*dt; e.y+=e.vy*dt;
     collide(e);
     if (e.z>0 || e.vz>0){
@@ -9181,6 +9733,7 @@ function updateChase(dt){
     setChaseLine("בת הזוג","כמעט!");
     introSnd(()=>tone(740,990,.14,"triangle",.08));
   }
+  updateHazards(dt);
   updateDust(dt);
   renderChase(dt,dist);
   IN.hudT-=dt;
@@ -9189,17 +9742,22 @@ function updateChase(dt){
     $("chaseStamFill").style.width=IN.stamina+"%";
     $("chaseTime").textContent=fmtTime(IN.time);
   }
-  if (dist<44 && Math.abs(m.z-p.z)<34) caughtMan();
+  /* catch: close on the ground, or leap onto him mid-jump */
+  if ((dist<46 && Math.abs(m.z-p.z)<36) ||
+      (p.z>24 && p.vz<90 && dist<86 && m.z<30)) caughtMan();
 }
 function caughtMan(){
+  if (IN.phase==="caught") return;
   IN.phase="caught";
-  IN.player.vx=IN.player.vy=IN.man.vx=IN.man.vy=0;
+  const p=IN.player,m=IN.man;
+  const dx=p.x-m.x, dy=p.y-m.y, dl=Math.hypot(dx,dy)||1;
+  IN.catchFrom={px:p.x,py:p.y,mx:m.x,my:m.y,ox:dx/dl*17,oy:dy/dl*17};
+  IN.catchT=0; IN.catchImpact=false; IN.catchH=0; IN.manFall=0;
   IN.man.dir=IN.player.x<IN.man.x?-1:1;
   IN.player.dir=IN.man.x<IN.player.x?-1:1;
-  resetJoy(); IN.keys.clear();
-  spawnDust(IN.man.x,IN.man.y-40,16,"rgba(255,176,32,.9)");
-  spawnDust(IN.man.x,IN.man.y,10);
-  setChaseLine("בת הזוג","נתפסת!","עכשיו למראה. בלי לזוז — מתחילים בטיפול.",true);
+  resetJoy(); IN.keys.clear(); IN.duckHeld=false;
+  $("duckBtn").classList.remove("held");
+  setChaseLine("בת הזוג","נתפסת!","היא קופצת עליו!",true);
   introSnd(()=>{ tone(523,523,.16,"triangle",.14); tone(659,659,.16,"triangle",.14,.15);
     tone(784,784,.16,"triangle",.14,.3); tone(1046,1318,.42,"triangle",.16,.45);
     noiseHit(.16,"lowpass",500,.12,0,180); buzz([50,40,90]); });
@@ -9210,7 +9768,7 @@ function caughtMan(){
     $("introOverlay").classList.remove("on","chasing");
     const done=IN.onDone; IN.onDone=null;
     if (done) done();
-  },2100);
+  },2750);
 }
 /* --- chase controls: joystick / drag anywhere / keyboard --- */
 function resetJoy(){
@@ -9255,11 +9813,30 @@ $("jumpBtn").addEventListener("pointerdown",e=>{
   e.preventDefault();
   if (IN.active && IN.phase==="chase" && !IN.paused) entityJump(IN.player,false);
 });
+function duckPress(){
+  if (!IN.active || IN.phase!=="chase" || IN.paused) return;
+  IN.duckHeld=true;
+  $("duckBtn").classList.add("held");
+  const p=IN.player;
+  const ix=IN.joy.x*IN.joy.mag, iy=IN.joy.y*IN.joy.mag;
+  const sp=Math.hypot(p.vx,p.vy);
+  if (p.z===0 && (sp>72 || Math.hypot(ix,iy)>.3)){
+    const dx=Math.hypot(ix,iy)>.3?ix:p.vx, dy=Math.hypot(ix,iy)>.3?iy:p.vy;
+    startRoll(p,dx,dy,false);
+  }
+}
+function duckRelease(){
+  IN.duckHeld=false;
+  $("duckBtn").classList.remove("held");
+}
+$("duckBtn").addEventListener("pointerdown",e=>{ e.preventDefault(); duckPress(); });
+["pointerup","pointercancel","pointerleave"].forEach(ev=>
+  $("duckBtn").addEventListener(ev,duckRelease));
 function setChasePaused(on){
   if (IN.phase!=="chase") return;
   IN.paused=on;
   $("chasePaused").classList.toggle("on",on);
-  if (on){ resetJoy(); IN.keys.clear(); }
+  if (on){ resetJoy(); IN.keys.clear(); duckRelease(); }
   IN.lastT=performance.now();
 }
 $("chaseResumeBtn").onclick=()=>{ clickSnd(); setChasePaused(false); };
@@ -9271,11 +9848,16 @@ window.addEventListener("keydown",e=>{
   if (IN.paused) return;
   if (map[e.code]){ IN.keys.add(map[e.code]); e.preventDefault(); }
   else if (e.code==="Space"){ e.preventDefault(); if (!e.repeat) entityJump(IN.player,false); }
+  else if (e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyC"||e.code==="KeyX"){
+    e.preventDefault(); if (!e.repeat) duckPress();
+  }
 });
 window.addEventListener("keyup",e=>{
   const map={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",
              ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down"};
   if (map[e.code]) IN.keys.delete(map[e.code]);
+  if (e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyC"||e.code==="KeyX")
+    duckRelease();
 });
 
 
