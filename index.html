@@ -473,6 +473,64 @@
   .ach.got .medal{background:var(--gold);color:#4a3200;box-shadow:0 2px 0 rgba(23,53,46,.4)}
   .version{text-align:center;color:var(--muted);font-size:11.5px;font-weight:700;margin:14px 0 0}
 
+  /* ---------- big-stage game layout ----------
+     The mirror is the game: it takes (almost) the full width and every
+     pixel of height the compacted HUD/tools/meters can spare, so two
+     fingers have real room around a pimple. The 4/5 aspect is kept, so
+     pimple spots (% of stage), the 2D face and the 3D camera stay in
+     exact alignment and pinch accuracy is unchanged. The ~344px
+     reserved in the stage width is the measured height of the compact
+     chrome above/below it, keeping pressure meter + tools on screen. */
+  body.playing .wrap{max-width:660px;padding:5px 8px 6px}
+  body.playing .hud{flex-wrap:nowrap;gap:4px;margin-bottom:4px;position:relative}
+  body.playing .hud .pill{font-size:10.5px;padding:3px 5px}
+  body.playing .hud .pill.combo{position:absolute;top:calc(100% + 14px);
+    inset-inline-end:2px;z-index:6}
+  body.playing .icon-btn{min-height:32px;height:32px;min-width:32px;
+    font-size:11.5px;padding:0 6px}
+  body.playing .level-progress{height:6px;margin:0 2px 4px}
+  body.playing .stage{width:min(100%,560px,calc((100dvh - 344px)*.8));
+    min-width:min(240px,100%);border-width:5px;border-radius:22px}
+  body.playing .toolbar{margin-top:6px;gap:5px}
+  body.playing .tool-btn{padding:3px 2px 2px;border-radius:14px}
+  body.playing .tool-btn .ticon{height:19px}
+  body.playing .tool-btn .ticon svg{height:19px}
+  body.playing .tool-btn .tname{font-size:12.5px}
+  body.playing .tool-btn .tsub{font-size:9px}
+  body.playing .squeeze-mode{margin-top:5px;padding:3px 6px;border-radius:14px}
+  body.playing .squeeze-mode-label{font-size:12.5px}
+  body.playing .squeeze-segmented{padding:2px}
+  body.playing .mode-btn{min-height:29px;font-size:13px;padding:4px 6px}
+  body.playing .meters{margin-top:6px;padding:7px 12px 8px;border-radius:16px}
+  body.playing .meter-row{margin:2px 0;gap:7px}
+  body.playing .meter-row .lbl{flex-basis:38px;font-size:14px}
+  body.playing .meter-row .val{flex-basis:70px;font-size:11.5px}
+  body.playing .track{height:19px}
+  body.playing .meters .meter-row:first-child .track{height:23px}
+  body.playing .objectives{display:flex;align-items:center;gap:6px;margin-top:4px}
+  body.playing .obj-head{flex:0 1 76px;margin:0;font-size:11px;line-height:1.25}
+  body.playing .obj-chips{flex:1;gap:4px}
+  body.playing .obj-chip{padding:4px 6px;font-size:10.5px}
+  body.playing .obj-chip .prog{display:inline;margin-inline-start:4px;font-size:10px}
+  body.playing .hint{margin-top:4px;min-height:19px;font-size:14px}
+  body.playing .inspect-card{margin-top:8px}
+  /* Wide screens (Fold unfolded, tablet, desktop): tools + meters move
+     to a side column so the mirror can grow to the full height too. */
+  @media (min-width:720px){
+    body.playing .wrap{max-width:1180px;padding:8px 12px}
+    body.playing #game{display:grid!important;
+      grid-template-columns:minmax(0,1fr) 302px;column-gap:12px;align-items:start}
+    body.playing .hud{grid-column:1/-1}
+    body.playing .hud .pill{font-size:12px;padding:5px 8px}
+    body.playing .icon-btn{min-height:36px;height:36px;font-size:13px;padding:0 9px}
+    body.playing .level-progress{grid-column:1/-1}
+    body.playing .stage-outer{grid-column:1;grid-row:3/span 5}
+    body.playing .stage{width:min(100%,560px,calc((100dvh - 92px)*.8));min-width:200px}
+    body.playing .toolbar,body.playing .squeeze-mode,body.playing .meters,
+    body.playing .hint,body.playing .inspect-card{grid-column:2}
+    body.playing .toolbar{margin-top:0}
+  }
+
   /* ---------- overlay ---------- */
   /* End/pause overlays scroll fully on phones; the primary button sticks to the
      bottom of the scroll area so "next level" is always reachable. */
@@ -7166,6 +7224,7 @@ $("startBtn").onclick=()=>{
   S.score=0;
   $("menu").style.display="none";
   $("game").style.display="block";
+  document.body.classList.add("playing"); /* big-stage layout */
   setupLevel();
   window.scrollTo(0,0);
 };
@@ -7178,6 +7237,7 @@ function toMenu(){
   $("overlay").classList.remove("on");
   $("game").style.display="none";
   $("menu").style.display="block";
+  document.body.classList.remove("playing");
   S.playing=false; S.levelIdx=Math.min(S.levelIdx,LEVELS.length-1);
   updateSqueezeLoop(0,0);
   renderMenu();
